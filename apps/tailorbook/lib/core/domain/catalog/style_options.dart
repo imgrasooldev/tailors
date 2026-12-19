@@ -47,7 +47,12 @@ abstract final class StyleGroups {
 
   static const neckline = StyleGroup(
     'neckline',
-    LocalizedText('Neckline', ur: 'گلے کا ڈیزائن', ar: 'خط العنق', hi: 'गला डिज़ाइन'),
+    LocalizedText(
+      'Neckline',
+      ur: 'گلے کا ڈیزائن',
+      ar: 'خط العنق',
+      hi: 'गला डिज़ाइन',
+    ),
     [
       StyleOption('round', LocalizedText('Round', ur: 'گول')),
       StyleOption('v_neck', LocalizedText('V-neck', ur: 'وی گلا')),
@@ -65,7 +70,10 @@ abstract final class StyleGroups {
     LocalizedText('Sleeves', ur: 'آستین', ar: 'الأكمام', hi: 'आस्तीन'),
     [
       StyleOption('full', LocalizedText('Full', ur: 'پوری')),
-      StyleOption('three_quarter', LocalizedText('Three-quarter', ur: 'تین چوتھائی')),
+      StyleOption(
+        'three_quarter',
+        LocalizedText('Three-quarter', ur: 'تین چوتھائی'),
+      ),
       StyleOption('half', LocalizedText('Half', ur: 'آدھی')),
       StyleOption('cap', LocalizedText('Cap', ur: 'کیپ')),
       StyleOption('sleeveless', LocalizedText('Sleeveless', ur: 'بغیر آستین')),
@@ -107,7 +115,10 @@ abstract final class StyleGroups {
       StyleOption('front_two', LocalizedText('Two front', ur: 'دو سامنے')),
       StyleOption('side_one', LocalizedText('One side', ur: 'ایک سائیڈ')),
       StyleOption('side_two', LocalizedText('Two side', ur: 'دو سائیڈ')),
-      StyleOption('front_side', LocalizedText('Front + side', ur: 'سامنے + سائیڈ')),
+      StyleOption(
+        'front_side',
+        LocalizedText('Front + side', ur: 'سامنے + سائیڈ'),
+      ),
       StyleOption('flap', LocalizedText('Flap', ur: 'فلیپ')),
       StyleOption('welt', LocalizedText('Welt / Jetted', ur: 'ویلٹ')),
     ],
@@ -143,7 +154,10 @@ abstract final class StyleGroups {
     LocalizedText('Trouser front', ur: 'پینٹ ڈیزائن', ar: 'نمط البنطال'),
     [
       StyleOption('flat', LocalizedText('Flat front', ur: 'سادہ')),
-      StyleOption('single_pleat', LocalizedText('Single pleat', ur: 'ایک پلیٹ')),
+      StyleOption(
+        'single_pleat',
+        LocalizedText('Single pleat', ur: 'ایک پلیٹ'),
+      ),
       StyleOption('double_pleat', LocalizedText('Double pleat', ur: 'دو پلیٹ')),
       StyleOption('elastic', LocalizedText('Elastic waist', ur: 'الاسٹک')),
     ],
@@ -178,7 +192,10 @@ abstract final class StyleGroups {
       StyleOption('one', LocalizedText('Single button', ur: 'ایک بٹن')),
       StyleOption('two', LocalizedText('Two buttons', ur: 'دو بٹن')),
       StyleOption('three', LocalizedText('Three buttons', ur: 'تین بٹن')),
-      StyleOption('double_breasted', LocalizedText('Double-breasted', ur: 'ڈبل بریسٹ')),
+      StyleOption(
+        'double_breasted',
+        LocalizedText('Double-breasted', ur: 'ڈبل بریسٹ'),
+      ),
       StyleOption('fabric', LocalizedText('Fabric covered', ur: 'کپڑے والے')),
       StyleOption('metal', LocalizedText('Metal / Fancy', ur: 'فینسی')),
     ],
@@ -196,7 +213,12 @@ abstract final class StyleGroups {
 
   static const embroidery = StyleGroup(
     'embroidery',
-    LocalizedText('Embroidery / Work', ur: 'کڑھائی', ar: 'التطريز', hi: 'कढ़ाई'),
+    LocalizedText(
+      'Embroidery / Work',
+      ur: 'کڑھائی',
+      ar: 'التطريز',
+      hi: 'कढ़ाई',
+    ),
     [
       StyleOption('none', LocalizedText('None', ur: 'کوئی نہیں')),
       StyleOption('thread', LocalizedText('Thread work', ur: 'دھاگے کا کام')),
@@ -204,7 +226,10 @@ abstract final class StyleGroups {
       StyleOption('sequins', LocalizedText('Sequins', ur: 'ستارے')),
       StyleOption('mirror', LocalizedText('Mirror work', ur: 'شیشے کا کام')),
       StyleOption('lace', LocalizedText('Lace', ur: 'لیس')),
-      StyleOption('hand', LocalizedText('Hand embroidery', ur: 'ہاتھ کی کڑھائی')),
+      StyleOption(
+        'hand',
+        LocalizedText('Hand embroidery', ur: 'ہاتھ کی کڑھائی'),
+      ),
     ],
   );
 

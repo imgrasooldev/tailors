@@ -22,12 +22,7 @@ class LocalOrderRepository implements OrderRepository {
   Stream<T> _live<T>(Future<T> Function() load) => _db
       .customSelect(
         'SELECT 1',
-        readsFrom: {
-          _db.orders,
-          _db.orderItems,
-          _db.payments,
-          _db.customers,
-        },
+        readsFrom: {_db.orders, _db.orderItems, _db.payments, _db.customers},
       )
       .watch()
       .asyncMap((_) => load());
@@ -103,22 +98,19 @@ class LocalOrderRepository implements OrderRepository {
               )..where((t) => t.id.equals(id))).getSingleOrNull();
         final oldItems = existing == null
             ? const <OrderItemRow>[]
-            : await (_db.select(_db.orderItems)..where(
-                    (t) => t.orderId.equals(id) & t.deletedAt.isNull(),
-                  ))
+            : await (_db.select(_db.orderItems)
+                    ..where((t) => t.orderId.equals(id) & t.deletedAt.isNull()))
                   .get();
         final oldStages = {for (final i in oldItems) i.id: i.stage};
 
         // Pieces removed from the order become tombstones.
         final keptIds = d.items.map((i) => i.id).whereType<String>().toSet();
         for (final old in oldItems.where((i) => !keptIds.contains(i.id))) {
-          await (_db.update(_db.orderItems)..where((t) => t.id.equals(old.id)))
-              .write(
-                OrderItemsCompanion(
-                  deletedAt: Value(now),
-                  updatedAt: Value(now),
-                ),
-              );
+          await (_db.update(
+            _db.orderItems,
+          )..where((t) => t.id.equals(old.id))).write(
+            OrderItemsCompanion(deletedAt: Value(now), updatedAt: Value(now)),
+          );
         }
 
         final stages = <ProductionStage>[];
@@ -216,7 +208,10 @@ class LocalOrderRepository implements OrderRepository {
           await (_db.update(
             _db.orderItems,
           )..where((t) => t.id.equals(itemId))).write(
-            OrderItemsCompanion(stage: Value(stage.name), updatedAt: Value(now)),
+            OrderItemsCompanion(
+              stage: Value(stage.name),
+              updatedAt: Value(now),
+            ),
           );
           await _refreshStatus(item.orderId, now);
         }),
@@ -226,15 +221,14 @@ class LocalOrderRepository implements OrderRepository {
   Future<Result<void>> markDelivered(String orderId) => storage(
     () => _db.transaction(() async {
       final now = _clock.nowUtc();
-      await (_db.update(_db.orderItems)..where(
-            (t) => t.orderId.equals(orderId) & t.deletedAt.isNull(),
-          ))
-          .write(
-            OrderItemsCompanion(
-              stage: Value(ProductionStage.delivered.name),
-              updatedAt: Value(now),
-            ),
-          );
+      await (_db.update(
+        _db.orderItems,
+      )..where((t) => t.orderId.equals(orderId) & t.deletedAt.isNull())).write(
+        OrderItemsCompanion(
+          stage: Value(ProductionStage.delivered.name),
+          updatedAt: Value(now),
+        ),
+      );
       await (_db.update(_db.orders)..where((t) => t.id.equals(orderId))).write(
         OrdersCompanion(
           status: Value(OrderStatus.delivered.name),
@@ -264,32 +258,31 @@ class LocalOrderRepository implements OrderRepository {
       await (_db.update(_db.orders)..where((t) => t.id.equals(orderId))).write(
         OrdersCompanion(deletedAt: tombstone.$1, updatedAt: tombstone.$2),
       );
-      await (_db.update(_db.orderItems)
-            ..where((t) => t.orderId.equals(orderId)))
-          .write(
-            OrderItemsCompanion(
-              deletedAt: tombstone.$1,
-              updatedAt: tombstone.$2,
-            ),
-          );
-      await (_db.update(_db.payments)..where((t) => t.orderId.equals(orderId)))
-          .write(
-            PaymentsCompanion(deletedAt: tombstone.$1, updatedAt: tombstone.$2),
-          );
+      await (_db.update(
+        _db.orderItems,
+      )..where((t) => t.orderId.equals(orderId))).write(
+        OrderItemsCompanion(deletedAt: tombstone.$1, updatedAt: tombstone.$2),
+      );
+      await (_db.update(
+        _db.payments,
+      )..where((t) => t.orderId.equals(orderId))).write(
+        PaymentsCompanion(deletedAt: tombstone.$1, updatedAt: tombstone.$2),
+      );
     }),
   );
 
   @override
   Stream<List<ProductionCard>> watchProduction() => _live(() async {
-    final orders = await (_db.select(_db.orders)..where(
-          (t) =>
-              t.deletedAt.isNull() &
-              t.status.isNotIn([
-                OrderStatus.delivered.name,
-                OrderStatus.cancelled.name,
-              ]),
-        ))
-        .get();
+    final orders =
+        await (_db.select(_db.orders)..where(
+              (t) =>
+                  t.deletedAt.isNull() &
+                  t.status.isNotIn([
+                    OrderStatus.delivered.name,
+                    OrderStatus.cancelled.name,
+                  ]),
+            ))
+            .get();
     final assembled = await _assemble(orders);
     final cards = [
       for (final order in assembled)
@@ -324,7 +317,9 @@ class LocalOrderRepository implements OrderRepository {
     if (from != null) {
       select.where((t) => t.paidAt.isBiggerOrEqualValue(from.toUtc()));
     }
-    if (to != null) select.where((t) => t.paidAt.isSmallerThanValue(to.toUtc()));
+    if (to != null) {
+      select.where((t) => t.paidAt.isSmallerThanValue(to.toUtc()));
+    }
     return select.watch().map((rows) => rows.map(_payment).toList());
   }
 
@@ -378,10 +373,9 @@ class LocalOrderRepository implements OrderRepository {
       _db.orders,
     )..where((t) => t.id.equals(orderId))).getSingle();
     if (order.status == OrderStatus.cancelled.name) return;
-    final items = await (_db.select(_db.orderItems)..where(
-          (t) => t.orderId.equals(orderId) & t.deletedAt.isNull(),
-        ))
-        .get();
+    final items = await (_db.select(
+      _db.orderItems,
+    )..where((t) => t.orderId.equals(orderId) & t.deletedAt.isNull())).get();
     final status = OrderStatus.fromStages(
       items.map(
         (i) => Codecs.enumByName(
@@ -497,7 +491,11 @@ class LocalOrderRepository implements OrderRepository {
     customerId: r.customerId,
     orderId: r.orderId,
     amount: r.amount,
-    method: Codecs.enumByName(PaymentMethod.values, r.method, PaymentMethod.cash),
+    method: Codecs.enumByName(
+      PaymentMethod.values,
+      r.method,
+      PaymentMethod.cash,
+    ),
     kind: Codecs.enumByName(PaymentKind.values, r.kind, PaymentKind.payment),
     paidAt: r.paidAt,
     note: r.note,

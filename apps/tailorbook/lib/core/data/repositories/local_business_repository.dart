@@ -104,7 +104,11 @@ class LocalBusinessRepository implements BusinessRepository {
     currencyCode: r.currencyCode,
     currencySymbol: r.currencySymbol,
     currencyDecimals: r.currencyDecimals,
-    unit: Codecs.enumByName(MeasurementUnit.values, r.unit, MeasurementUnit.inch),
+    unit: Codecs.enumByName(
+      MeasurementUnit.values,
+      r.unit,
+      MeasurementUnit.inch,
+    ),
     taxPercent: r.taxPercent,
     orderPrefix: r.orderPrefix,
     nextOrderNumber: r.nextOrderNumber,
@@ -125,26 +129,26 @@ class Counters {
 
   Future<int> nextCustomerNumber() async {
     final row = await _ensureRow();
-    await (_db.update(_db.businessProfiles)
-          ..where((t) => t.id.equals(LocalBusinessRepository.rowId)))
-        .write(
-          BusinessProfilesCompanion(
-            nextCustomerNumber: Value(row.nextCustomerNumber + 1),
-          ),
-        );
+    await (_db.update(
+      _db.businessProfiles,
+    )..where((t) => t.id.equals(LocalBusinessRepository.rowId))).write(
+      BusinessProfilesCompanion(
+        nextCustomerNumber: Value(row.nextCustomerNumber + 1),
+      ),
+    );
     return row.nextCustomerNumber;
   }
 
   /// e.g. `ORD-1042`.
   Future<String> nextOrderNumber() async {
     final row = await _ensureRow();
-    await (_db.update(_db.businessProfiles)
-          ..where((t) => t.id.equals(LocalBusinessRepository.rowId)))
-        .write(
-          BusinessProfilesCompanion(
-            nextOrderNumber: Value(row.nextOrderNumber + 1),
-          ),
-        );
+    await (_db.update(
+      _db.businessProfiles,
+    )..where((t) => t.id.equals(LocalBusinessRepository.rowId))).write(
+      BusinessProfilesCompanion(
+        nextOrderNumber: Value(row.nextOrderNumber + 1),
+      ),
+    );
     return '${row.orderPrefix}${row.nextOrderNumber}';
   }
 

@@ -1,74 +1,122 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kit_app/kit_app.dart';
 import 'package:kit_core/kit_core.dart';
 import 'package:kit_sync/kit_sync.dart';
 import 'package:kit_ui/kit_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/presentation/labels.dart';
+import '../../../core/presentation/routes.dart';
+import '../../../core/presentation/shop/shop_context.dart';
+import '../../../core/presentation/theme/tailor_theme.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/presentation/failure_message.dart';
 import 'appearance_cubit.dart';
 import 'sync_status_cubit.dart';
 
+/// The "More" tab: the shop card, business tools contributed by other
+/// modules, appearance, and app sections (backup, lock, about…).
 class SettingsPage extends StatelessWidget {
   const new({required this.dataMode, this.sections = const [], super.key});
 
   final DataMode dataMode;
 
-  /// Blocks contributed by other modules (account, backup…). Settings shows
-  /// them without knowing what they are.
+  /// Blocks contributed by other modules (business, backup…). Settings shows
+  /// them without knowing what they are. Sections ordered below
+  /// [_earlyOrder] appear above Appearance.
   final List<SettingsSection> sections;
+
+  static const _earlyOrder = 10;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final appearance = context.watch<AppearanceCubit>();
+    final early = sections.where((s) => s.order < _earlyOrder);
+    final late = sections.where((s) => s.order >= _earlyOrder);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsTitle)),
+      appBar: AppBar(title: Text(l10n.navMore)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: maxContentWidth),
           child: ListView(
-            padding: Space.screen,
+            padding: const EdgeInsets.fromLTRB(
+              Space.md,
+              Space.sm,
+              Space.md,
+              Space.xxl,
+            ),
             children: [
+              const _ShopCard(),
+              for (final section in early) ...[
+                Space.gapLg,
+                _SectionTitle(section.title(context)),
+                section.builder(context),
+              ],
+              Space.gapLg,
               _SectionTitle(l10n.settingsAppearance),
-              _Labelled(
-                label: l10n.settingsTheme,
-                child: SegmentedButton<ThemeMode>(
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(
-                      value: ThemeMode.system,
-                      label: Text(l10n.themeSystem),
-                    ),
-                    ButtonSegment(
-                      value: ThemeMode.light,
-                      label: Text(l10n.themeLight),
-                    ),
-                    ButtonSegment(
-                      value: ThemeMode.dark,
-                      label: Text(l10n.themeDark),
-                    ),
-                  ],
-                  selected: {appearance.state.themeMode},
-                  onSelectionChanged: (modes) =>
-                      appearance.setThemeMode(modes.single),
-                ),
-              ),
-              Space.gapMd,
-              _Labelled(
-                label: l10n.settingsLanguage,
-                child: SegmentedButton<String>(
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(value: '', label: Text(l10n.languageSystem)),
-                    const ButtonSegment(value: 'en', label: Text('English')),
-                    const ButtonSegment(value: 'ur', label: Text('اردو')),
-                  ],
-                  selected: {appearance.state.locale?.languageCode ?? ''},
-                  onSelectionChanged: (codes) => appearance.setLocale(
-                    codes.single.isEmpty ? null : Locale(codes.single),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(Space.md),
+                  child: Column(
+                    children: [
+                      _Labelled(
+                        icon: Icons.contrast,
+                        label: l10n.settingsTheme,
+                        child: SegmentedButton<ThemeMode>(
+                          showSelectedIcon: false,
+                          segments: [
+                            ButtonSegment(
+                              value: ThemeMode.system,
+                              label: Text(l10n.themeSystem),
+                            ),
+                            ButtonSegment(
+                              value: ThemeMode.light,
+                              icon: const Icon(Icons.light_mode_outlined),
+                              label: Text(l10n.themeLight),
+                            ),
+                            ButtonSegment(
+                              value: ThemeMode.dark,
+                              icon: const Icon(Icons.dark_mode_outlined),
+                              label: Text(l10n.themeDark),
+                            ),
+                          ],
+                          selected: {appearance.state.themeMode},
+                          onSelectionChanged: (modes) =>
+                              appearance.setThemeMode(modes.single),
+                        ),
+                      ),
+                      Space.gapMd,
+                      _Labelled(
+                        icon: Icons.translate,
+                        label: l10n.settingsLanguage,
+                        child: SegmentedButton<String>(
+                          showSelectedIcon: false,
+                          segments: [
+                            ButtonSegment(
+                              value: '',
+                              label: Text(l10n.languageSystem),
+                            ),
+                            const ButtonSegment(
+                              value: 'en',
+                              label: Text('English'),
+                            ),
+                            const ButtonSegment(
+                              value: 'ur',
+                              label: Text('اردو'),
+                            ),
+                          ],
+                          selected: {
+                            appearance.state.locale?.languageCode ?? '',
+                          },
+                          onSelectionChanged: (codes) => appearance.setLocale(
+                            codes.single.isEmpty ? null : Locale(codes.single),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -80,7 +128,7 @@ class SettingsPage extends StatelessWidget {
                     DataMode.offline => Icons.phone_android,
                     DataMode.online => Icons.cloud_outlined,
                     DataMode.hybrid => Icons.cloud_sync_outlined,
-                  }),
+                  }, color: context.palette.success),
                   title: Text(switch (dataMode) {
                     DataMode.offline => l10n.dataModeOffline,
                     DataMode.online => l10n.dataModeOnline,
@@ -89,12 +137,88 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
               if (dataMode.usesOutbox) ...[Space.gapSm, const _SyncCard()],
-              for (final section in sections) ...[
+              for (final section in late) ...[
                 Space.gapLg,
                 _SectionTitle(section.title(context)),
                 section.builder(context),
               ],
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The shop's name and contact on a branded card; tap to edit the profile.
+class _ShopCard extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final profile = context.shop.profile;
+    final palette = context.palette;
+    const onHero = Colors.white;
+    final subtitle = [
+      profile.ownerName,
+      profile.phone,
+      '${profile.currencyCode} · ${l10n.unit(profile.unit)}',
+    ].where((s) => s.trim().isNotEmpty).join('  ·  ');
+
+    return Semantics(
+      button: true,
+      child: InkWell(
+        borderRadius: Corners.lgBorder,
+        onTap: () => context.push(AppRoutes.businessProfile),
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: Corners.lgBorder,
+            gradient: LinearGradient(
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
+              colors: [palette.heroStart, palette.heroEnd],
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(Space.md + Space.xs),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 26,
+                  backgroundColor: onHero.withValues(alpha: 0.16),
+                  child: const Icon(Icons.storefront, color: onHero),
+                ),
+                const SizedBox(width: Space.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        profile.name.isEmpty ? l10n.appTitle : profile.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.titleLarge?.copyWith(color: onHero),
+                      ),
+                      if (subtitle.isNotEmpty)
+                        Text(
+                          subtitle,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.text.bodySmall?.copyWith(
+                            color: onHero.withValues(alpha: 0.8),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Icon(
+                  Icons.edit_outlined,
+                  color: onHero.withValues(alpha: 0.9),
+                  semanticLabel: l10n.actionEdit,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -152,17 +276,24 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: Space.sm),
+    padding: const EdgeInsetsDirectional.only(
+      start: Space.xs,
+      bottom: Space.sm,
+    ),
     child: Text(
       text,
-      style: context.text.titleSmall?.copyWith(color: context.colors.primary),
+      style: context.text.titleSmall?.copyWith(
+        color: context.colors.primary,
+        fontWeight: FontWeight.w700,
+      ),
     ),
   );
 }
 
 class _Labelled extends StatelessWidget {
-  const new({required this.label, required this.child});
+  const new({required this.icon, required this.label, required this.child});
 
+  final IconData icon;
   final String label;
   final Widget child;
 
@@ -170,7 +301,13 @@ class _Labelled extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(label, style: context.text.bodyMedium),
+      Row(
+        children: [
+          Icon(icon, size: 18, color: context.colors.onSurfaceVariant),
+          const SizedBox(width: Space.sm),
+          Text(label, style: context.text.bodyMedium),
+        ],
+      ),
       Space.gapSm,
       SizedBox(width: double.infinity, child: child),
     ],

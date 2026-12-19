@@ -23,7 +23,9 @@ class LocalExpenseRepository implements ExpenseRepository {
     if (from != null) {
       select.where((t) => t.spentAt.isBiggerOrEqualValue(from.toUtc()));
     }
-    if (to != null) select.where((t) => t.spentAt.isSmallerThanValue(to.toUtc()));
+    if (to != null) {
+      select.where((t) => t.spentAt.isSmallerThanValue(to.toUtc()));
+    }
     return select.watch().map((rows) => rows.map(toEntity).toList());
   }
 

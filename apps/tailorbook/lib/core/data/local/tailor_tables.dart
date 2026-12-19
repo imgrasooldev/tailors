@@ -20,8 +20,10 @@ class BusinessProfiles extends Table with SyncColumns {
   TextColumn get unit => text().withDefault(const Constant('inch'))();
   RealColumn get taxPercent => real().withDefault(const Constant(0))();
   TextColumn get orderPrefix => text().withDefault(const Constant('ORD-'))();
-  IntColumn get nextOrderNumber => integer().withDefault(const Constant(1001))();
-  IntColumn get nextCustomerNumber => integer().withDefault(const Constant(1))();
+  IntColumn get nextOrderNumber =>
+      integer().withDefault(const Constant(1001))();
+  IntColumn get nextCustomerNumber =>
+      integer().withDefault(const Constant(1))();
   IntColumn get defaultDeliveryDays =>
       integer().withDefault(const Constant(7))();
   TextColumn get invoiceTerms => text().withDefault(const Constant(''))();

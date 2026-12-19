@@ -4,8 +4,8 @@
 
 1. **One codebase, three data modes.** Offline, online and hybrid apps share
    every screen, bloc and repository contract.
-2. **Readable in an afternoon.** A new developer opens `features/notes/` and
-   understands the whole pattern from one example.
+2. **Readable in an afternoon.** A new developer opens `core/` and
+   `features/customers/` and understands the whole pattern.
 3. **Hard to misuse.** Sealed types, typed failures and lints make the wrong
    thing fail to compile.
 
@@ -25,25 +25,35 @@ Dependencies point **inward**. The domain never imports Flutter, Drift, Dio or
 JSON. Data implements the domain's interfaces. Presentation only talks to the
 domain's interfaces.
 
-## A feature folder
+## TailorBook layout
+
+Business data (customers, measurements, orders, payments, expenses, the
+garment catalog) is shared by many screens, so it lives once in `lib/core/`
+and features stay thin presentation layers on top of it:
 
 ```text
-features/notes/
+lib/core/
 ├── domain/
-│   ├── entities/note.dart, note_draft.dart     (validation lives in NoteDraft)
-│   └── repositories/note_repository.dart       (interface)
+│   ├── catalog/      garment_library, measurement_fields, style_options
+│   ├── entities/     customer, measurement, order, payment, business_profile…
+│   └── repositories/ interfaces (CustomerRepository, OrderRepository…)
 ├── data/
-│   ├── local/notes_table.dart, note_local_source.dart
-│   ├── remote/note_dto.dart, note_remote_source.dart
-│   ├── repositories/local_first_…, remote_first_…
-│   └── sync/note_sync_adapter.dart
+│   ├── local/        tailor_tables.dart (Drift), codecs.dart
+│   └── repositories/ local_*_repository.dart (offline, Drift)
+└── presentation/     theme, ShopCubit (profile + catalog), formats, shared
+                      widgets, routes.dart (AppRoutes), pdf_kit
+
+lib/features/customers/          (the reference feature)
 ├── presentation/
-│   ├── list/notes_cubit.dart, notes_state.dart
-│   ├── editor/note_editor_bloc.dart (+ event, state)
-│   ├── pages/…  widgets/…
-├── notes_routes.dart
-└── notes_module.dart        ← the only file that picks implementations
+│   ├── list/customers_cubit.dart
+│   ├── editor/customer_editor_cubit.dart
+│   ├── detail/customer_detail_cubit.dart
+│   └── pages/…  widgets/…
+└── customers_module.dart        ← registers cubits and routes
 ```
+
+Features never import each other; they navigate with `AppRoutes` and share
+data through the `lib/core` repositories, registered by `CoreModule`.
 
 Use cases are **not** created by default. Add `domain/usecases/` only when an
 operation coordinates several repositories or holds real business rules —
@@ -66,7 +76,7 @@ interface in the feature that needs it and wire the implementation in
 
 | Use | When |
 |---|---|
-| `Cubit` | Simple flows: load, filter, toggle (`NotesCubit`) |
+| `Cubit` | Simple flows: load, filter, toggle (`CustomersCubit`) |
 | `Bloc` | Events need concurrency control (`NoteEditorBloc` uses `droppable()` so double-taps save once) |
 
 Rules:

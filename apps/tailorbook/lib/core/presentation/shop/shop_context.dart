@@ -42,8 +42,7 @@ class ShopView {
   /// Inches → "38½" or "97.8" depending on the shop's unit.
   String measure(double inches) => MeasureFormat(unit).format(inches);
 
-  String date(DateTime utc) =>
-      DateFormat.yMMMd(language).format(utc.toLocal());
+  String date(DateTime utc) => DateFormat.yMMMd(language).format(utc.toLocal());
 
   String shortDate(DateTime utc) =>
       DateFormat.MMMd(language).format(utc.toLocal());

@@ -28,3 +28,7 @@ google-services.json
 # Flutter tool state
 .flutter-plugins
 .flutter-plugins-dependencies
+
+# Flutter crash logs and golden diff output
+flutter_*.log
+**/test/goldens/failures/

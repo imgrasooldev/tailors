@@ -1,0 +1,144 @@
+import 'package:kit_ui/kit_ui.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/domain/entities/order.dart';
+import '../../../../core/presentation/shop/shop_context.dart';
+import '../../../../core/presentation/theme/tailor_theme.dart';
+import '../../../../core/presentation/widgets/tailor_widgets.dart';
+import '../../../../l10n/l10n.dart';
+
+/// One order in a list: who, what, when, how far along and what is owed.
+class OrderCard extends StatelessWidget {
+  const new({
+    required this.order,
+    required this.now,
+    required this.onTap,
+    super.key,
+  });
+
+  final Order order;
+  final DateTime now;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final shop = context.shop;
+    final colors = context.colors;
+    final (statusBg, statusFg) = statusColors(context, order.status);
+    final garments = order.items.map((i) => i.garmentName).toSet().join(', ');
+
+    return Card(
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            Space.md,
+            Space.md,
+            Space.md,
+            Space.sm + Space.xs,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  CustomerAvatar(name: order.customerName, radius: 20),
+                  Space.gapSm,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          order.customerName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.text.titleMedium,
+                        ),
+                        Text(
+                          '${order.number} · ${l10n.commonPieces(order.pieces)}',
+                          style: context.text.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (order.isExpress) ...[
+                    Tooltip(
+                      message: l10n.orderExpress,
+                      child: Icon(
+                        Icons.bolt,
+                        color: context.palette.warning,
+                        size: 20,
+                      ),
+                    ),
+                    Space.gapXs,
+                  ],
+                  StatusPill(order.status),
+                ],
+              ),
+              if (garments.isNotEmpty) ...[
+                Space.gapSm,
+                Text(
+                  garments,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.bodyMedium,
+                ),
+              ],
+              if (order.status.isOpen) ...[
+                Space.gapSm,
+                ClipRRect(
+                  borderRadius: Corners.smBorder,
+                  child: LinearProgressIndicator(
+                    value: order.progress,
+                    minHeight: 6,
+                    color: statusFg,
+                    backgroundColor: statusBg.withValues(alpha: 0.6),
+                  ),
+                ),
+              ],
+              Space.gapSm,
+              Row(
+                children: [
+                  DueLabel(
+                    dueAt: order.dueAt,
+                    now: now,
+                    done: !order.status.isOpen,
+                  ),
+                  const Spacer(),
+                  if (order.balance > 0)
+                    Text(
+                      '${l10n.commonBalance} ${shop.money(order.balance)}',
+                      style: context.text.labelLarge?.copyWith(
+                        color: colors.error,
+                      ),
+                    )
+                  else
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.check_circle,
+                          size: 16,
+                          color: context.palette.success,
+                        ),
+                        const SizedBox(width: Space.xs),
+                        Text(
+                          l10n.orderPaidInFull,
+                          style: context.text.labelLarge?.copyWith(
+                            color: context.palette.success,
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

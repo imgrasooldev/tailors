@@ -95,7 +95,14 @@ const _trouser = [
   'waist', 'hip', 'trouser_length', 'inseam', 'thigh', 'knee', 'calf', //
   'bottom', 'front_rise', 'back_rise',
 ];
-const _shalwar = ['waist', 'hip', 'trouser_length', 'shalwar_ghair', 'asan', 'bottom'];
+const _shalwar = [
+  'waist',
+  'hip',
+  'trouser_length',
+  'shalwar_ghair',
+  'asan',
+  'bottom',
+];
 const _ladiesTop = [
   'shoulder', 'bust', 'under_bust', 'upper_waist', 'waist', 'hip', 'armhole', //
   'sleeve_length', 'bicep', 'wrist', 'front_neck_depth', 'back_neck_depth', //
@@ -111,7 +118,15 @@ const _robe = [
   'bicep', 'wrist', 'full_length', 'daman',
 ];
 
-const _kameezStyle = ['collar', 'placket', 'sleeve', 'cuff', 'pocket', 'daman', 'embroidery'];
+const _kameezStyle = [
+  'collar',
+  'placket',
+  'sleeve',
+  'cuff',
+  'pocket',
+  'daman',
+  'embroidery',
+];
 const _ladiesStyle = ['neckline', 'sleeve', 'daman', 'embroidery', 'lining'];
 const _shirtStyle = ['collar', 'cuff', 'pocket', 'placket', 'sleeve'];
 const _suitStyle = ['lapel', 'buttons', 'vent', 'pocket', 'lining'];
@@ -124,10 +139,21 @@ abstract final class GarmentLibrary {
     // ── Pakistani
     GarmentType(
       key: 'shalwar_kameez',
-      name: LocalizedText('Shalwar Kameez', ur: 'شلوار قمیض', ar: 'شلوار قميص', hi: 'सलवार कमीज़'),
+      name: LocalizedText(
+        'Shalwar Kameez',
+        ur: 'شلوار قمیض',
+        ar: 'شلوار قميص',
+        hi: 'सलवार कमीज़',
+      ),
       category: GarmentCategory.pakistani,
       audience: Audience.men,
-      fieldKeys: [..._kameez, 'trouser_length', 'shalwar_ghair', 'asan', 'bottom'],
+      fieldKeys: [
+        ..._kameez,
+        'trouser_length',
+        'shalwar_ghair',
+        'asan',
+        'bottom',
+      ],
       styleKeys: [..._kameezStyle, 'shalwar_style'],
     ),
     GarmentType(
@@ -148,7 +174,11 @@ abstract final class GarmentLibrary {
     ),
     GarmentType(
       key: 'kurta_pajama',
-      name: LocalizedText('Kurta Pajama', ur: 'کرتا پاجامہ', hi: 'कुर्ता पजामा'),
+      name: LocalizedText(
+        'Kurta Pajama',
+        ur: 'کرتا پاجامہ',
+        hi: 'कुर्ता पजामा',
+      ),
       category: GarmentCategory.pakistani,
       audience: Audience.men,
       fieldKeys: [..._kameez, 'trouser_length', 'bottom'],
@@ -156,7 +186,12 @@ abstract final class GarmentLibrary {
     ),
     GarmentType(
       key: 'waistcoat',
-      name: LocalizedText('Waistcoat', ur: 'واسکٹ', ar: 'صديري', hi: 'वेस्टकोट'),
+      name: LocalizedText(
+        'Waistcoat',
+        ur: 'واسکٹ',
+        ar: 'صديري',
+        hi: 'वेस्टकोट',
+      ),
       category: GarmentCategory.pakistani,
       audience: Audience.men,
       fieldKeys: ['neck', 'shoulder', 'chest', 'waist', 'hip', 'shirt_length'],
@@ -172,7 +207,11 @@ abstract final class GarmentLibrary {
     ),
     GarmentType(
       key: 'ladies_suit',
-      name: LocalizedText('Ladies Shalwar Kameez', ur: 'لیڈیز سوٹ', hi: 'लेडीज़ सूट'),
+      name: LocalizedText(
+        'Ladies Shalwar Kameez',
+        ur: 'لیڈیز سوٹ',
+        hi: 'लेडीज़ सूट',
+      ),
       category: GarmentCategory.pakistani,
       audience: Audience.women,
       fieldKeys: [..._ladiesTop, 'trouser_length', 'bottom'],
@@ -188,7 +227,11 @@ abstract final class GarmentLibrary {
     ),
     GarmentType(
       key: 'gharara',
-      name: LocalizedText('Gharara / Sharara', ur: 'غرارہ / شرارہ', hi: 'गरारा'),
+      name: LocalizedText(
+        'Gharara / Sharara',
+        ur: 'غرارہ / شرارہ',
+        hi: 'गरारा',
+      ),
       category: GarmentCategory.pakistani,
       audience: Audience.women,
       fieldKeys: ['waist', 'hip', 'trouser_length', 'knee', 'bottom'],
@@ -197,7 +240,11 @@ abstract final class GarmentLibrary {
     // ── Indian
     GarmentType(
       key: 'saree_blouse',
-      name: LocalizedText('Saree Blouse', ur: 'ساڑھی بلاؤز', hi: 'साड़ी ब्लाउज़'),
+      name: LocalizedText(
+        'Saree Blouse',
+        ur: 'ساڑھی بلاؤز',
+        hi: 'साड़ी ब्लाउज़',
+      ),
       category: GarmentCategory.indian,
       audience: Audience.women,
       fieldKeys: [
@@ -240,7 +287,15 @@ abstract final class GarmentLibrary {
       name: LocalizedText('Churidar', ur: 'چوڑی دار پاجامہ', hi: 'चूड़ीदार'),
       category: GarmentCategory.indian,
       audience: Audience.unisex,
-      fieldKeys: ['waist', 'hip', 'trouser_length', 'thigh', 'knee', 'calf', 'bottom'],
+      fieldKeys: [
+        'waist',
+        'hip',
+        'trouser_length',
+        'thigh',
+        'knee',
+        'calf',
+        'bottom',
+      ],
     ),
     GarmentType(
       key: 'nehru_jacket',
@@ -253,7 +308,11 @@ abstract final class GarmentLibrary {
     // ── Arabic
     GarmentType(
       key: 'thobe',
-      name: LocalizedText('Thobe / Kandura', ur: 'توب / کندورہ', ar: 'ثوب / كندورة'),
+      name: LocalizedText(
+        'Thobe / Kandura',
+        ur: 'توب / کندورہ',
+        ar: 'ثوب / كندورة',
+      ),
       category: GarmentCategory.arabic,
       audience: Audience.men,
       fieldKeys: _robe,
@@ -264,7 +323,15 @@ abstract final class GarmentLibrary {
       name: LocalizedText('Abaya', ur: 'عبایا', ar: 'عباية'),
       category: GarmentCategory.arabic,
       audience: Audience.women,
-      fieldKeys: ['shoulder', 'bust', 'hip', 'armhole', 'sleeve_length', 'wrist', 'full_length'],
+      fieldKeys: [
+        'shoulder',
+        'bust',
+        'hip',
+        'armhole',
+        'sleeve_length',
+        'wrist',
+        'full_length',
+      ],
       styleKeys: ['sleeve', 'embroidery'],
     ),
     GarmentType(
@@ -278,15 +345,31 @@ abstract final class GarmentLibrary {
     // ── Formal & office wear
     GarmentType(
       key: 'two_piece_suit',
-      name: LocalizedText('Two-piece Suit', ur: 'ٹو پیس سوٹ', ar: 'بدلة قطعتين'),
+      name: LocalizedText(
+        'Two-piece Suit',
+        ur: 'ٹو پیس سوٹ',
+        ar: 'بدلة قطعتين',
+      ),
       category: GarmentCategory.formal,
       audience: Audience.men,
-      fieldKeys: [..._jacket, 'trouser_length', 'inseam', 'thigh', 'knee', 'bottom', 'front_rise'],
+      fieldKeys: [
+        ..._jacket,
+        'trouser_length',
+        'inseam',
+        'thigh',
+        'knee',
+        'bottom',
+        'front_rise',
+      ],
       styleKeys: [..._suitStyle, 'trouser_style'],
     ),
     GarmentType(
       key: 'three_piece_suit',
-      name: LocalizedText('Three-piece Suit', ur: 'تھری پیس سوٹ', ar: 'بدلة ثلاث قطع'),
+      name: LocalizedText(
+        'Three-piece Suit',
+        ur: 'تھری پیس سوٹ',
+        ar: 'بدلة ثلاث قطع',
+      ),
       category: GarmentCategory.formal,
       audience: Audience.men,
       fieldKeys: [
@@ -368,7 +451,11 @@ abstract final class GarmentLibrary {
     ),
     GarmentType(
       key: 'trousers',
-      name: LocalizedText('Trousers / Chinos', ur: 'ٹراؤزر / چینو', ar: 'بنطال'),
+      name: LocalizedText(
+        'Trousers / Chinos',
+        ur: 'ٹراؤزر / چینو',
+        ar: 'بنطال',
+      ),
       category: GarmentCategory.westernMen,
       audience: Audience.unisex,
       fieldKeys: _trouser,
@@ -465,7 +552,11 @@ abstract final class GarmentLibrary {
     // ── Bridal
     GarmentType(
       key: 'bridal_lehenga',
-      name: LocalizedText('Bridal Lehenga', ur: 'برائیڈل لہنگا', hi: 'ब्राइडल लहंगा'),
+      name: LocalizedText(
+        'Bridal Lehenga',
+        ur: 'برائیڈل لہنگا',
+        hi: 'ब्राइडल लहंगा',
+      ),
       category: GarmentCategory.bridal,
       audience: Audience.women,
       fieldKeys: [
@@ -505,7 +596,14 @@ abstract final class GarmentLibrary {
       name: LocalizedText('Kids Frock', ur: 'بچوں کی فراک'),
       category: GarmentCategory.kids,
       audience: Audience.kids,
-      fieldKeys: ['shoulder', 'chest', 'waist', 'armhole', 'sleeve_length', 'full_length'],
+      fieldKeys: [
+        'shoulder',
+        'chest',
+        'waist',
+        'armhole',
+        'sleeve_length',
+        'full_length',
+      ],
       styleKeys: ['neckline', 'sleeve'],
     ),
     GarmentType(
@@ -513,7 +611,15 @@ abstract final class GarmentLibrary {
       name: LocalizedText('Kids Shalwar Kameez', ur: 'بچوں کا شلوار قمیض'),
       category: GarmentCategory.kids,
       audience: Audience.kids,
-      fieldKeys: ['neck', 'shoulder', 'chest', 'sleeve_length', 'shirt_length', 'trouser_length', 'bottom'],
+      fieldKeys: [
+        'neck',
+        'shoulder',
+        'chest',
+        'sleeve_length',
+        'shirt_length',
+        'trouser_length',
+        'bottom',
+      ],
       styleKeys: ['collar', 'sleeve'],
     ),
     GarmentType(
@@ -521,7 +627,16 @@ abstract final class GarmentLibrary {
       name: LocalizedText('School Uniform', ur: 'اسکول یونیفارم'),
       category: GarmentCategory.kids,
       audience: Audience.kids,
-      fieldKeys: ['neck', 'shoulder', 'chest', 'waist', 'sleeve_length', 'shirt_length', 'trouser_length', 'bottom'],
+      fieldKeys: [
+        'neck',
+        'shoulder',
+        'chest',
+        'waist',
+        'sleeve_length',
+        'shirt_length',
+        'trouser_length',
+        'bottom',
+      ],
       styleKeys: ['collar', 'sleeve', 'pocket'],
     ),
     // ── Uniforms
@@ -538,7 +653,14 @@ abstract final class GarmentLibrary {
       name: LocalizedText('Medical Scrubs', ur: 'ہسپتال یونیفارم'),
       category: GarmentCategory.uniform,
       audience: Audience.unisex,
-      fieldKeys: ['chest', 'waist', 'hip', 'shirt_length', 'trouser_length', 'inseam'],
+      fieldKeys: [
+        'chest',
+        'waist',
+        'hip',
+        'shirt_length',
+        'trouser_length',
+        'inseam',
+      ],
       styleKeys: ['neckline', 'pocket'],
     ),
     GarmentType(
@@ -546,7 +668,14 @@ abstract final class GarmentLibrary {
       name: LocalizedText('Coverall', ur: 'کورآل'),
       category: GarmentCategory.uniform,
       audience: Audience.unisex,
-      fieldKeys: ['chest', 'waist', 'hip', 'sleeve_length', 'full_length', 'inseam'],
+      fieldKeys: [
+        'chest',
+        'waist',
+        'hip',
+        'sleeve_length',
+        'full_length',
+        'inseam',
+      ],
       styleKeys: ['pocket'],
     ),
     // ── Sportswear
@@ -555,7 +684,15 @@ abstract final class GarmentLibrary {
       name: LocalizedText('Tracksuit', ur: 'ٹریک سوٹ', ar: 'بدلة رياضية'),
       category: GarmentCategory.sportswear,
       audience: Audience.unisex,
-      fieldKeys: ['chest', 'waist', 'hip', 'sleeve_length', 'shirt_length', 'trouser_length', 'bottom'],
+      fieldKeys: [
+        'chest',
+        'waist',
+        'hip',
+        'sleeve_length',
+        'shirt_length',
+        'trouser_length',
+        'bottom',
+      ],
       styleKeys: ['pocket'],
     ),
     GarmentType(
@@ -569,10 +706,20 @@ abstract final class GarmentLibrary {
     // ── Alterations
     GarmentType(
       key: 'alteration',
-      name: LocalizedText('Alteration / Repair', ur: 'آلٹریشن / مرمت', ar: 'تعديل / إصلاح'),
+      name: LocalizedText(
+        'Alteration / Repair',
+        ur: 'آلٹریشن / مرمت',
+        ar: 'تعديل / إصلاح',
+      ),
       category: GarmentCategory.alteration,
       audience: Audience.unisex,
-      fieldKeys: ['waist', 'hip', 'shirt_length', 'sleeve_length', 'trouser_length'],
+      fieldKeys: [
+        'waist',
+        'hip',
+        'shirt_length',
+        'sleeve_length',
+        'trouser_length',
+      ],
     ),
   ];
 

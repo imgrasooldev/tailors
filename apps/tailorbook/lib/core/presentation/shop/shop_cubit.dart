@@ -29,16 +29,15 @@ class ShopState extends Equatable {
 /// measurements the same way and sees garment changes instantly.
 class ShopCubit extends Cubit<ShopState> {
   new(this._business, this._garments) : super(const ShopState()) {
-    _subscription =
-        Rx.combineLatest2(
-          _business.watchProfile(),
-          _garments.watchCatalog(),
-          (profile, catalog) => ShopState(
-            profile: profile ?? const BusinessProfile(name: ''),
-            catalog: catalog,
-            isLoaded: true,
-          ),
-        ).listen(emit, onError: (Object _) {});
+    _subscription = Rx.combineLatest2(
+      _business.watchProfile(),
+      _garments.watchCatalog(),
+      (profile, catalog) => ShopState(
+        profile: profile ?? const BusinessProfile(name: ''),
+        catalog: catalog,
+        isLoaded: true,
+      ),
+    ).listen(emit, onError: (Object _) {});
   }
 
   final BusinessRepository _business;

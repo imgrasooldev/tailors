@@ -1,0 +1,14 @@
+{
+  "workshopTitle": "ورکشاپ",
+  "workshopInWorkshop": "ورکشاپ میں",
+  "workshopDueToday": "آج ڈیلیوری",
+  "workshopOverdue": "تاخیر شدہ",
+  "workshopColumnEmpty": "یہاں کچھ نہیں — کپڑا یہاں چھوڑیں",
+  "workshopEmptyTitle": "ورکشاپ خالی ہے",
+  "workshopEmptyMessage": "نئے آرڈرز کے کپڑے یہاں مرحلہ وار نظر آئیں گے۔",
+  "workshopNewOrder": "آرڈر بُک کریں",
+  "workshopMoved": "{piece} ← {stage}",
+  "workshopMoveNext": "{stage} پر لے جانے کے لیے ٹیپ کریں",
+  "workshopMoveTo": "منتقل کریں…",
+  "workshopOpenOrder": "آرڈر کھولیں"
+}

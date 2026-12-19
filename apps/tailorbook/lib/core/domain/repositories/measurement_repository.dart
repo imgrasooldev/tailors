@@ -7,7 +7,10 @@ abstract interface class MeasurementRepository {
   Stream<List<MeasurementRecord>> watchForCustomer(String customerId);
 
   /// Newest version for one garment, or [NotFoundFailure].
-  Future<Result<MeasurementRecord>> latest(String customerId, String garmentKey);
+  Future<Result<MeasurementRecord>> latest(
+    String customerId,
+    String garmentKey,
+  );
 
   /// Always stores a new version.
   Future<Result<MeasurementRecord>> save(MeasurementDraft draft);

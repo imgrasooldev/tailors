@@ -56,9 +56,9 @@ class LocalCustomerRepository implements CustomerRepository {
   @override
   Future<Result<Customer>> getCustomer(String id) async {
     final found = await storage(
-      () => (_db.select(
-        _t,
-      )..where((t) => t.id.equals(id) & t.deletedAt.isNull())).getSingleOrNull(),
+      () =>
+          (_db.select(_t)..where((t) => t.id.equals(id) & t.deletedAt.isNull()))
+              .getSingleOrNull(),
     );
     return switch (found) {
       Ok(value: final row?) => Result.ok(toEntity(row)),
@@ -100,7 +100,9 @@ class LocalCustomerRepository implements CustomerRepository {
                 isVip: Value(d.isVip),
                 birthday: Value(d.birthday),
                 // A family member never heads another family.
-                familyHeadId: Value(d.familyHeadId == id ? null : d.familyHeadId),
+                familyHeadId: Value(
+                  d.familyHeadId == id ? null : d.familyHeadId,
+                ),
                 relation: Value(d.relation.trim()),
               ),
             );
@@ -126,16 +128,27 @@ class LocalCustomerRepository implements CustomerRepository {
   }) => storage(() async {
     final digits = phone.replaceAll(RegExp(r'\D'), '');
     if (digits.length < 7) return const <Customer>[];
-    // Match on the last 10 digits so +92 300… equals 0300….
+    // Match on the last 10 digits so +92 300… equals 0300…. Stored numbers
+    // keep their formatting, so SQL narrows by the last digit and Dart
+    // compares the digits.
     final tail = digits.substring(digits.length > 10 ? digits.length - 10 : 0);
+    bool same(String? value) {
+      final d = (value ?? '').replaceAll(RegExp(r'\D'), '');
+      return d.length >= 7 && (d.endsWith(tail) || tail.endsWith(d));
+    }
+
+    final last = digits[digits.length - 1];
     final rows =
         await (_db.select(_t)..where(
               (t) =>
                   t.deletedAt.isNull() &
-                  (t.phone.like('%$tail') | t.whatsapp.like('%$tail')),
+                  (t.phone.like('%$last') | t.whatsapp.like('%$last')),
             ))
             .get();
-    return rows.where((r) => r.id != exceptId).map(toEntity).toList();
+    return rows
+        .where((r) => r.id != exceptId && (same(r.phone) || same(r.whatsapp)))
+        .map(toEntity)
+        .toList();
   });
 
   static Customer toEntity(CustomerRow r) => Customer(

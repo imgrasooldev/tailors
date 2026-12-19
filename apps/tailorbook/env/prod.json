@@ -1,13 +1,13 @@
 {
-  "APP_NAME": "Flutter Kit",
+  "APP_NAME": "TailorBook",
   "APP_ENV": "production",
   "DATA_MODE": "offline",
   "API_BASE_URL": "",
   "MOCK_SERVER": false,
   "APP_ID_SUFFIX": "",
-  "PRIVACY_POLICY_URL": "https://example.com/privacy",
-  "TERMS_URL": "https://example.com/terms",
+  "PRIVACY_POLICY_URL": "",
+  "TERMS_URL": "",
   "ENCRYPT_DATABASE": false,
-  "DEEP_LINK_HOST": "example.com",
+  "DEEP_LINK_HOST": "",
   "APP_STORE_ID": ""
 }

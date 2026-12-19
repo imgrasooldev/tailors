@@ -31,7 +31,12 @@ class LocalizedText extends Equatable {
   bool matches(String query) {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) return true;
-    return [en, ur, ar, hi].any((t) => t != null && t.toLowerCase().contains(q));
+    return [
+      en,
+      ur,
+      ar,
+      hi,
+    ].any((t) => t != null && t.toLowerCase().contains(q));
   }
 
   @override

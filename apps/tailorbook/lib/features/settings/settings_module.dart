@@ -19,6 +19,9 @@ class SettingsModule extends FeatureModule {
 
   static const path = '/settings';
 
+  /// Same name the onboarding module looks up.
+  static const localeSetterName = 'app.setLocale';
+
   @override
   String get name => 'settings';
 
@@ -31,7 +34,13 @@ class SettingsModule extends FeatureModule {
         final cubit = AppearanceCubit(di());
         unawaited(cubit.load());
         return cubit;
-      });
+      })
+      // Lets onboarding switch the language without importing this
+      // feature: looked up by name as a plain function type.
+      ..registerLazySingleton<Future<void> Function(Locale?)>(
+        () => di<AppearanceCubit>().setLocale,
+        instanceName: localeSetterName,
+      );
     if (config.dataMode.usesOutbox) {
       di.registerFactory(() => SyncStatusCubit(di()));
     }
@@ -40,9 +49,9 @@ class SettingsModule extends FeatureModule {
   @override
   ShellDestination get destination => ShellDestination(
     path: path,
-    icon: Icons.settings_outlined,
-    selectedIcon: Icons.settings,
-    label: (context) => context.l10n.navSettings,
+    icon: Icons.more_horiz,
+    selectedIcon: Icons.menu_open,
+    label: (context) => context.l10n.navMore,
   );
 
   @override

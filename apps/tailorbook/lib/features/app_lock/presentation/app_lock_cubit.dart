@@ -55,7 +55,7 @@ class AppLockCubit extends Cubit<AppLockState> {
   static const defaultTimeout = Duration(seconds: 30);
 
   /// Sensible choices for a "lock after" setting.
-  static const timeoutChoices = [
+  static const List<Duration> timeoutChoices = [
     Duration.zero,
     Duration(seconds: 30),
     Duration(minutes: 1),

@@ -1,0 +1,35 @@
+{
+  "dashboardNewOrder": "New order",
+  "dashboardAtAGlance": "At a glance",
+  "dashboardDueSoon": "Due soon",
+  "dashboardNothingDue": "Nothing due in the next few days.",
+  "dashboardOverdueTitle": "Late orders",
+  "dashboardPipelineTitle": "Workshop pipeline",
+  "dashboardWeekTitle": "Bookings this week",
+  "dashboardWeekSemantics": "{count, plural, =1{1 order booked this week} other{{count} orders booked this week}}",
+  "@dashboardWeekSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardGoodMorning": "Good morning",
+  "dashboardGoodAfternoon": "Good afternoon",
+  "dashboardGoodEvening": "Good evening",
+  "dashboardOfflineBadge": "Works offline",
+  "dashboardNewCustomer": "Customer",
+  "dashboardMeasure": "Measure",
+  "dashboardActiveOrders": "Active orders",
+  "dashboardDueToday": "Due today",
+  "dashboardOverdue": "Late",
+  "dashboardReady": "Ready to collect",
+  "dashboardMonthRevenue": "Collected this month",
+  "dashboardOutstanding": "Still to collect",
+  "dashboardStepCustomer": "Add a customer",
+  "dashboardStepMeasure": "Take measurements",
+  "dashboardStepOrder": "Book the order",
+  "dashboardFirstRunTitle": "Your shop is ready",
+  "dashboardFirstRunBody": "Three steps to your first order. Everything is saved on this phone.",
+  "dashboardFirstRunAction": "Add first customer"
+}

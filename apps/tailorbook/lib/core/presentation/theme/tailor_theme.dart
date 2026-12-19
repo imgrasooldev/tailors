@@ -11,6 +11,11 @@ abstract final class TailorTheme {
   static const _ink = Color(0xFF1E3A5F);
   static const _brass = Color(0xFFB8893B);
 
+  /// Tests swap the GPU ink sparkle for a plain ripple: the test renderer
+  /// cannot load the sparkle shader.
+  @visibleForTesting
+  static InteractiveInkFeatureFactory? splashOverride;
+
   static ThemeData get light => _build(Brightness.light);
   static ThemeData get dark => _build(Brightness.dark);
 
@@ -53,6 +58,7 @@ abstract final class TailorTheme {
     );
 
     return kit.copyWith(
+      splashFactory: splashOverride ?? kit.splashFactory,
       colorScheme: colors,
       textTheme: text,
       scaffoldBackgroundColor: colors.surface,

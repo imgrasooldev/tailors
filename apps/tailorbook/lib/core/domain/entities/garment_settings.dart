@@ -58,7 +58,8 @@ class GarmentCatalog extends Equatable {
       all.where((g) => !(preferences[g.key]?.hidden ?? false)).toList();
 
   GarmentType? garment(String key) {
-    final found = GarmentLibrary.byKey[key] ??
+    final found =
+        GarmentLibrary.byKey[key] ??
         custom.where((g) => g.key == key).firstOrNull;
     return found == null ? null : _withExtras(found);
   }
@@ -81,7 +82,10 @@ class GarmentCatalog extends Equatable {
     final extras = preferences[g.key]?.extraFieldKeys ?? const [];
     if (extras.isEmpty) return g;
     return g.copyWith(
-      fieldKeys: [...g.fieldKeys, ...extras.where((k) => !g.fieldKeys.contains(k))],
+      fieldKeys: [
+        ...g.fieldKeys,
+        ...extras.where((k) => !g.fieldKeys.contains(k)),
+      ],
     );
   }
 

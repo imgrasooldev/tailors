@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [apk, web]
+        target: [apk]
     defaults:
       run:
         working-directory: apps/tailorbook
@@ -87,31 +87,6 @@ jobs:
       - run: flutter pub get
       - run: flutter build ${{ matrix.target }} --debug --dart-define-from-file=env/dev.json
         if: matrix.target == 'apk'
-      - run: flutter build web --dart-define-from-file=env/dev.json
-        if: matrix.target == 'web'
-
-  # Desktop: Windows only (macOS / Linux folders are kept but not built
-  # here, to save CI minutes — add jobs if your app ships there).
-  build-windows:
-    name: Build (windows)
-    needs: check
-    # windows-2022 ships the Visual Studio "C++ ATL" component that the
-    # notifications and secure-storage plugins need (atlbase.h).
-    runs-on: windows-2022
-    # Desktop is optional in this kit: a Windows break is reported but does
-    # not turn the whole run red. Remove this line if you ship on Windows.
-    continue-on-error: true
-    timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: apps/tailorbook
-    steps:
-      - uses: actions/checkout@v5
-      - uses: kuhnroyal/flutter-fvm-config-action/setup@v3
-        with:
-          path: .fvmrc
-      - run: flutter pub get
-      - run: flutter build windows --debug --dart-define-from-file=env/dev.json
 
   secrets:
     runs-on: ubuntu-latest

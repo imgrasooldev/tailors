@@ -31,10 +31,7 @@ abstract final class AppRoutes {
     String? fromId,
   }) => Uri(
     path: '/measure/$customerId',
-    queryParameters: {
-      'garment': ?garmentKey,
-      'from': ?fromId,
-    },
+    queryParameters: {'garment': ?garmentKey, 'from': ?fromId},
   ).toString();
 
   static String measurementHistory(String customerId, String garmentKey) =>

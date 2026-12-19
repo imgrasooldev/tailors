@@ -1,3 +1,29 @@
+# TailorBook — memory
+
+Aakhri update: 2026-12-19. Ye repo ab **TailorBook** app hai (branch `feat/tailorbook-mvp`), boilerplate se bani. Neeche purana "Flutter Kit" hissa boilerplate ki tafseel hai.
+
+## TailorBook kya hai
+- Darzi (tailor) ke liye **mukammal offline** app: koi server/website nahi. `env/*.json` sab `DATA_MODE=offline`. Release Android manifest se INTERNET permission hata di gayi (`tools:node="remove"`).
+- Package / bundle id: `com.tailorbook.app`. Sirf Android + iOS (web/desktop folders delete).
+- Owner ki zaban Roman Urdu; app English + Urdu (RTL).
+
+## Dhaancha (app)
+- Shared business data `apps/tailorbook/lib/core/` mein: entities (customer, measurement, order, payment, expense, business_profile), repositories (Drift, `local_*`), catalog: **50 garments** (shalwar kameez, kurta, sherwani, pant, suit, abaya, thobe, lehnga, uniform…), 39 measurement fields, 15 style groups. Custom garments/fields bhi.
+- Features sirf presentation: onboarding (welcome + shop setup), dashboard, customers (reference feature), measurements (versions, compare), orders (4-step editor, invoice PDF A4/A5/thermal, WhatsApp), workshop (kanban stages), business (profile, garment library, expenses, reports), settings ("More" tab), backup, app lock, notifications.
+- Paisa = int minor units; naap = inches mein save (cm sirf dikhane ke liye). Har naap save = naya version; order piece naap ka snapshot rakhta hai.
+- Strings: `lib/l10n/parts/<feature>.<lang>.json` → `dart run tool/merge_arb.dart` → `flutter gen-l10n`.
+- Theme: `TailorTheme` (navy `#1E3A5F` + brass). Tests mein `TailorTheme.splashOverride = InkRipple.splashFactory`.
+
+## Windows par dhyan
+- Ye folder path bohat lamba hai: `melos check` ka format step aur parallel `melos test` Windows path limit (260) se fail hote hain. Har package mein alag `flutter test` aur `dart format lib test` chalayein. CI (Linux) par masla nahi.
+- Ek waqt mein sirf ek `flutter test` (warna `build/unit_test_assets` race).
+
+## Baqi (pending)
+- Urdu PDF ke liye Noto fonts `assets/fonts/` mein (abhi Helvetica fallback).
+- Play Store: `docs/play-store.md` (keystore, Data safety = kuch collect nahi).
+
+---
+
 # Flutter Kit — memory
 
 Har naye session / developer ke liye: kaam shuru karne se pehle ye parh lein.

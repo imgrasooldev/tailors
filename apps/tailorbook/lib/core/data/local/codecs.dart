@@ -44,8 +44,11 @@ abstract final class Codecs {
   }
 
   /// Enum by name with a fallback, so renamed values never crash old rows.
-  static T enumByName<T extends Enum>(List<T> values, String name, T fallback) =>
-      values.asNameMap()[name] ?? fallback;
+  static T enumByName<T extends Enum>(
+    List<T> values,
+    String name,
+    T fallback,
+  ) => values.asNameMap()[name] ?? fallback;
 }
 
 /// Database errors become a [StorageFailure], never a raw exception.

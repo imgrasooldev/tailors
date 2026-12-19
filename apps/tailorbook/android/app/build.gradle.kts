@@ -45,13 +45,11 @@ android {
     }
 
     defaultConfig {
-        // Change this to your own reverse-domain id when starting an app.
+        // Play Store package name. It can never change after the first
+        // upload — pick your own reverse domain before publishing.
         applicationId = "com.tailorbook.app"
         applicationIdSuffix = dartDefines["APP_ID_SUFFIX"].orEmpty()
-        resValue("string", "app_name", dartDefines["APP_NAME"] ?: "Flutter Kit")
-        // https://<DEEP_LINK_HOST>/... opens the app (AndroidManifest.xml).
-        manifestPlaceholders["deepLinkHost"] =
-            dartDefines["DEEP_LINK_HOST"]?.takeIf { it.isNotBlank() } ?: "example.com"
+        resValue("string", "app_name", dartDefines["APP_NAME"] ?: "TailorBook")
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -73,6 +71,15 @@ android {
         release {
             signingConfig = signingConfigs.findByName("release")
                 ?: signingConfigs.getByName("debug")
+            // Smaller download: strip unused code and resources.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+            // Play Console shows readable native crash stacks.
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
         }
     }
 }

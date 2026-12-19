@@ -67,7 +67,10 @@ class _GarmentPickerState extends State<_GarmentPicker> {
           child: Row(
             children: [
               Expanded(
-                child: Text(l10n.garmentPickerTitle, style: context.text.titleLarge),
+                child: Text(
+                  l10n.garmentPickerTitle,
+                  style: context.text.titleLarge,
+                ),
               ),
             ],
           ),
@@ -109,7 +112,10 @@ class _GarmentPickerState extends State<_GarmentPicker> {
         ),
         Expanded(
           child: garments.isEmpty
-              ? EmptyView(icon: Icons.search_off, title: l10n.garmentPickerEmpty)
+              ? EmptyView(
+                  icon: Icons.search_off,
+                  title: l10n.garmentPickerEmpty,
+                )
               : GridView.builder(
                   controller: widget.controller,
                   padding: const EdgeInsets.fromLTRB(
@@ -161,7 +167,9 @@ class GarmentTile extends StatelessWidget {
     final colors = context.colors;
     final price = shop.catalog.priceOf(garment.key);
     return Card(
-      color: highlighted ? colors.primaryContainer.withValues(alpha: 0.5) : null,
+      color: highlighted
+          ? colors.primaryContainer.withValues(alpha: 0.5)
+          : null,
       child: InkWell(
         onTap: onTap,
         child: Padding(

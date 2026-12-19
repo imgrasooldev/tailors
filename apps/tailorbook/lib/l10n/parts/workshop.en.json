@@ -1,0 +1,31 @@
+{
+  "workshopTitle": "Workshop",
+  "workshopInWorkshop": "In workshop",
+  "workshopDueToday": "Due today",
+  "workshopOverdue": "Overdue",
+  "workshopColumnEmpty": "Nothing here — drop a piece to move it",
+  "workshopEmptyTitle": "Workshop is clear",
+  "workshopEmptyMessage": "Pieces from new orders appear here, stage by stage.",
+  "workshopNewOrder": "Book an order",
+  "workshopMoved": "{piece} → {stage}",
+  "@workshopMoved": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopMoveNext": "Tap to move to {stage}",
+  "@workshopMoveNext": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopMoveTo": "Move to…",
+  "workshopOpenOrder": "Open order"
+}

@@ -2,14 +2,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:tailorbook/core/domain/repositories/business_repository.dart';
 import 'package:tailorbook/features/auth/data/auth_repository.dart';
 import 'package:tailorbook/features/auth/presentation/login_cubit.dart';
 import 'package:tailorbook/features/auth/presentation/login_page.dart';
 import 'package:tailorbook/features/onboarding/presentation/onboarding_page.dart';
+import 'package:tailorbook/features/onboarding/presentation/shop_setup_cubit.dart';
 
 import '../helpers/pump_app.dart';
 
 class _MockAuth extends Mock implements AuthRepository;
+
+class _MockBusiness extends Mock implements BusinessRepository;
 
 /// Platform accessibility rules every screen should pass: tap targets big
 /// enough for a thumb (48 dp Android, 44 pt iOS), every button labelled for
@@ -22,7 +26,10 @@ void main() {
       create: (_) => LoginCubit(_MockAuth()),
       child: const LoginPage(),
     ),
-    'onboarding': () => OnboardingPage(onDone: () {}),
+    'onboarding': () => BlocProvider(
+      create: (_) => ShopSetupCubit(_MockBusiness(), onCompleted: () async {}),
+      child: const OnboardingPage(),
+    ),
   };
 
   for (final MapEntry(key: name, value: build) in screens.entries) {

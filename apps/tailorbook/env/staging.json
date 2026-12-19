@@ -1,5 +1,5 @@
 {
-  "APP_NAME": "Flutter Kit Staging",
+  "APP_NAME": "TailorBook Staging",
   "APP_ENV": "staging",
   "DATA_MODE": "hybrid",
   "API_BASE_URL": "https://staging-api.example.com",

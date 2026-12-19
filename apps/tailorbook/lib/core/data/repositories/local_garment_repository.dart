@@ -24,8 +24,9 @@ class LocalGarmentRepository implements GarmentRepository {
           ..orderBy([(t) => OrderingTerm.asc(t.name)]))
         .watch(),
     (_db.select(_db.customFields)..where((t) => t.deletedAt.isNull())).watch(),
-    (_db.select(_db.garmentPreferences)..where((t) => t.deletedAt.isNull()))
-        .watch(),
+    (_db.select(
+      _db.garmentPreferences,
+    )..where((t) => t.deletedAt.isNull())).watch(),
     _toCatalog,
   );
 
@@ -100,10 +101,11 @@ class LocalGarmentRepository implements GarmentRepository {
   @override
   Future<Result<void>> deleteCustomGarment(String key) => storage(() async {
     final now = _clock.nowUtc();
-    await (_db.update(_db.customGarments)..where((t) => t.id.equals(key)))
-        .write(
-          CustomGarmentsCompanion(deletedAt: Value(now), updatedAt: Value(now)),
-        );
+    await (_db.update(
+      _db.customGarments,
+    )..where((t) => t.id.equals(key))).write(
+      CustomGarmentsCompanion(deletedAt: Value(now), updatedAt: Value(now)),
+    );
   });
 
   @override

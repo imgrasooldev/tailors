@@ -5,8 +5,10 @@ Rules for anyone — human or AI — changing this repository. Read
 
 ## Before writing code
 
-1. Look at `apps/tailorbook/lib/features/notes/` — it is the reference
-   implementation. New code follows its shape and naming.
+1. Look at `apps/tailorbook/lib/features/customers/` — it is the reference
+   feature. Shared business entities, repositories and catalogs (garments,
+   measurement fields, style options) live in `apps/tailorbook/lib/core/`;
+   features cooperate only through those interfaces and `AppRoutes`.
 2. Search `packages/kit_ui` before creating a widget, and `packages/kit_*`
    before creating a helper. Reuse beats new code.
 3. New features start from the brick: `mason make feature`.
@@ -25,7 +27,9 @@ Rules for anyone — human or AI — changing this repository. Read
 - **No server dependency in offline features** unless explicitly requested.
 - **Ids:** `IdGenerator` (UUID v7). **Time:** `Clock.nowUtc()`. Never
   `DateTime.now()` or `Uuid()` directly in features.
-- **Text:** every user-visible string goes in `lib/l10n/arb/*.arb`.
+- **Text:** every user-visible string goes in `lib/l10n/parts/<feature>.<lang>.json`,
+  then `dart run tool/merge_arb.dart` and `flutter gen-l10n`.
+- **Money** is stored as integer minor units; **measurements** in inches.
 - **Styling:** spacing from `Space`, radius from `Corners`, colors from
   `context.colors`. No hex colors or magic numbers in features.
 - **Material import:** `package:material_ui/material_ui.dart` (not

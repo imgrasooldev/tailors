@@ -18,5 +18,8 @@ abstract interface class GarmentRepository {
   Future<Result<void>> deleteCustomGarment(String key);
 
   /// A new measurement field usable by any garment.
-  Future<Result<MeasurementField>> addCustomField(String name, BodyRegion region);
+  Future<Result<MeasurementField>> addCustomField(
+    String name,
+    BodyRegion region,
+  );
 }

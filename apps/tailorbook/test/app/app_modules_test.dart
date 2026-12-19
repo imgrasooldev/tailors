@@ -12,8 +12,14 @@ void main() {
   // menu is in; `APP_ENV=production` builds leave it out.
   test('offline: no sign-in, backup instead', () {
     expect(active(DataMode.offline), [
+      'core',
       'onboarding',
-      'notes',
+      'dashboard',
+      'customers',
+      'measurements',
+      'orders',
+      'workshop',
+      'business',
       'settings',
       'backup',
       'app_lock',
@@ -27,9 +33,15 @@ void main() {
   test('online and hybrid: sign-in guard, no file backup', () {
     for (final mode in [DataMode.online, DataMode.hybrid]) {
       expect(active(mode), [
+        'core',
         'onboarding',
         'auth',
-        'notes',
+        'dashboard',
+        'customers',
+        'measurements',
+        'orders',
+        'workshop',
+        'business',
         'settings',
         'app_lock',
         'notifications',

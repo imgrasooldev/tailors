@@ -20,7 +20,14 @@ enum ProductionStage {
   ProductionStage? get previous => index > 0 ? values[index - 1] : null;
 
   /// Stages shown on the workshop board (delivered pieces leave it).
-  static const List<ProductionStage> board = [received, cutting, stitching, finishing, trial, ready];
+  static const List<ProductionStage> board = [
+    received,
+    cutting,
+    stitching,
+    finishing,
+    trial,
+    ready,
+  ];
 }
 
 /// The order as a whole. Derived from its pieces unless cancelled.

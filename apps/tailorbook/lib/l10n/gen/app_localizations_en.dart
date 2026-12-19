@@ -467,6 +467,284 @@ class AppLocalizationsEn extends AppLocalizations {
       'Test crash report sent (if crash reports are on)';
 
   @override
+  String get businessSectionTitle => 'Business';
+
+  @override
+  String get businessProfileTitle => 'Shop profile';
+
+  @override
+  String get businessProfileHint => 'Name, contact, currency, invoices';
+
+  @override
+  String get businessProfileSaved => 'Shop profile saved';
+
+  @override
+  String get businessCountrySearch => 'Search country or currency';
+
+  @override
+  String get businessCurrencySymbol => 'Currency symbol';
+
+  @override
+  String get businessOrdersSection => 'Orders';
+
+  @override
+  String get businessOrderPrefix => 'Order number prefix';
+
+  @override
+  String businessNextOrder(String number) {
+    return 'Next order: $number';
+  }
+
+  @override
+  String get businessPrefixRequired => 'Enter a prefix, e.g. TB-';
+
+  @override
+  String get businessDeliveryDays => 'Usual delivery time';
+
+  @override
+  String businessDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+      zero: 'Same day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessTax => 'Tax';
+
+  @override
+  String get businessTaxHint => 'Added to new orders. Leave empty for none.';
+
+  @override
+  String get businessReminderTime => 'Daily reminder';
+
+  @override
+  String get businessReminderHint => 'When to remind you about due orders';
+
+  @override
+  String get businessInvoiceSection => 'Invoices';
+
+  @override
+  String get businessInvoiceTerms => 'Terms printed on invoices';
+
+  @override
+  String get businessInvoiceTermsHint => 'e.g. Please collect within 30 days.';
+
+  @override
+  String get garmentLibraryTitle => 'Garments and prices';
+
+  @override
+  String get garmentLibraryHint =>
+      'Set prices, hide items, add your own designs';
+
+  @override
+  String garmentLibrarySummary(int total, int hidden) {
+    return '$total garments · $hidden hidden';
+  }
+
+  @override
+  String get garmentNew => 'New garment';
+
+  @override
+  String garmentFieldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count measurements',
+      one: '1 measurement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get garmentNoPrice => 'No price';
+
+  @override
+  String get garmentSaved => 'Garment saved';
+
+  @override
+  String get garmentDeleted => 'Garment deleted';
+
+  @override
+  String get garmentDeleteTitle => 'Delete this garment?';
+
+  @override
+  String get garmentDeleteMessage => 'Existing orders keep their details.';
+
+  @override
+  String get garmentDetails => 'Details';
+
+  @override
+  String get garmentName => 'Garment name';
+
+  @override
+  String get garmentNameRequired => 'Please enter a name';
+
+  @override
+  String get garmentCategory => 'Category';
+
+  @override
+  String get garmentBuiltInHint =>
+      'Built-in garment. You can set its price and add measurements.';
+
+  @override
+  String get garmentPricing => 'Price';
+
+  @override
+  String get garmentPrice => 'Stitching price per piece';
+
+  @override
+  String get garmentPriceHint => 'Filled in automatically on new orders';
+
+  @override
+  String get garmentShowWhenOrdering => 'Show when booking orders';
+
+  @override
+  String garmentFieldsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count measurements',
+      one: '1 measurement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get garmentFieldsRequired => 'Add at least one measurement';
+
+  @override
+  String get garmentAddField => 'Add measurement';
+
+  @override
+  String get garmentCreateField => 'Create a new measurement';
+
+  @override
+  String get garmentNewFieldName => 'Measurement name';
+
+  @override
+  String get garmentFieldRegion => 'Body area';
+
+  @override
+  String get garmentStylesTitle => 'Design options';
+
+  @override
+  String get expensesTitle => 'Expenses';
+
+  @override
+  String get expensesHint => 'Rent, salaries, materials';
+
+  @override
+  String get expensesMonthTotal => 'Spent this month';
+
+  @override
+  String get expensesEmpty => 'No expenses recorded';
+
+  @override
+  String get expensesEmptyHint =>
+      'Track rent, salaries and materials to see your real profit.';
+
+  @override
+  String get expenseNew => 'Add expense';
+
+  @override
+  String get expenseEdit => 'Edit expense';
+
+  @override
+  String get expenseAmount => 'Amount';
+
+  @override
+  String get expenseAmountRequired => 'Enter an amount';
+
+  @override
+  String get expenseCategory => 'Category';
+
+  @override
+  String get expenseDate => 'Date';
+
+  @override
+  String get expenseSaved => 'Expense saved';
+
+  @override
+  String get expenseDeleteTitle => 'Delete this expense?';
+
+  @override
+  String get expensePreviousMonth => 'Previous month';
+
+  @override
+  String get expenseNextMonth => 'Next month';
+
+  @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String get reportsHint => 'Income, expenses, profit, best sellers';
+
+  @override
+  String get reportsThisMonth => 'This month';
+
+  @override
+  String get reportsLastMonth => 'Last month';
+
+  @override
+  String get reportsLast3Months => '3 months';
+
+  @override
+  String get reportsThisYear => 'This year';
+
+  @override
+  String get reportsRevenue => 'Collected';
+
+  @override
+  String get reportsExpenses => 'Expenses';
+
+  @override
+  String get reportsProfit => 'Profit';
+
+  @override
+  String get reportsBookedValue => 'Orders value';
+
+  @override
+  String get reportsOrdersBooked => 'Orders booked';
+
+  @override
+  String get reportsOrdersDelivered => 'Delivered';
+
+  @override
+  String get reportsOutstanding => 'Still to collect';
+
+  @override
+  String get reportsPieces => 'Pieces';
+
+  @override
+  String get reportsTopGarments => 'Most ordered';
+
+  @override
+  String get reportsByMethod => 'Payments by method';
+
+  @override
+  String get reportsExpensesByCategory => 'Expenses by category';
+
+  @override
+  String get reportsNoOrders => 'No orders in this period';
+
+  @override
+  String get reportsNoPayments => 'No payments in this period';
+
+  @override
+  String get reportsExport => 'Share as PDF';
+
+  @override
+  String get reportsExportFailed => 'Couldn\'t create the PDF';
+
+  @override
+  String get reportsPdfFooter => 'Made with TailorBook — works offline';
+
+  @override
   String get navHome => 'Home';
 
   @override
@@ -811,4 +1089,1081 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get garmentPickerEmpty => 'No garment matches';
+
+  @override
+  String get customersTitle => 'Customers';
+
+  @override
+  String customersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count customers',
+      one: '1 customer',
+      zero: 'No customers yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customersSearchHint => 'Search name, phone or C-code';
+
+  @override
+  String get customersFilterAll => 'All';
+
+  @override
+  String get customersFilterVip => 'VIP';
+
+  @override
+  String get customersFilterBalance => 'Has balance';
+
+  @override
+  String get customersNoResults => 'No customer matches';
+
+  @override
+  String get customersEmptyTitle => 'Your customer diary is empty';
+
+  @override
+  String get customersEmptyMessage =>
+      'Add your first customer to save their measurements and orders. Everything stays on this phone.';
+
+  @override
+  String customerOpenOrders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open orders',
+      one: '1 open order',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerNew => 'New customer';
+
+  @override
+  String get customerEdit => 'Edit customer';
+
+  @override
+  String get customerNewFamily => 'New family member';
+
+  @override
+  String get customerEditFamily => 'Edit family member';
+
+  @override
+  String get customerSaved => 'Customer saved';
+
+  @override
+  String get customerDeleted => 'Customer deleted';
+
+  @override
+  String get customerDeleteTitle => 'Delete this customer?';
+
+  @override
+  String get customerDeleteMessage =>
+      'Their orders and payments stay in your records.';
+
+  @override
+  String get customerNameRequired => 'Please enter the customer\'s name';
+
+  @override
+  String get customerPhoneInvalid => 'Enter a valid phone number';
+
+  @override
+  String get customerEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String customerFamilyOf(String name) {
+    return 'Family of $name';
+  }
+
+  @override
+  String get customerSectionContact => 'Contact';
+
+  @override
+  String get customerSectionPersonal => 'Personal';
+
+  @override
+  String get customerName => 'Full name';
+
+  @override
+  String get customerRelation => 'Relation';
+
+  @override
+  String get customerRelationHint => 'Son, wife, brother…';
+
+  @override
+  String get customerPhone => 'Phone number';
+
+  @override
+  String get customerWhatsApp => 'WhatsApp number';
+
+  @override
+  String get customerWhatsAppSame => 'WhatsApp on the same number';
+
+  @override
+  String get customerEmail => 'Email';
+
+  @override
+  String get customerAddress => 'Address';
+
+  @override
+  String get customerBirthday => 'Birthday';
+
+  @override
+  String get customerBirthdayNotSet =>
+      'Not set — add it to send birthday wishes';
+
+  @override
+  String get customerVip => 'VIP customer';
+
+  @override
+  String get customerVipHint => 'Shown with a star and first in your mind';
+
+  @override
+  String get customerNotesHint =>
+      'Preferences, body posture, favourite styles…';
+
+  @override
+  String get customerDuplicateTitle => 'Number already saved';
+
+  @override
+  String customerDuplicateMessage(String name, String code) {
+    return '$name ($code) has this number.';
+  }
+
+  @override
+  String get customerDuplicateOpen => 'Open';
+
+  @override
+  String get customerNewOrder => 'New order';
+
+  @override
+  String customerWhatsAppGreeting(String name, String shop) {
+    return 'Assalam-o-Alaikum $name, this is $shop.';
+  }
+
+  @override
+  String get customerMeasure => 'Measure';
+
+  @override
+  String get customerTotalOrdered => 'Total orders';
+
+  @override
+  String get customerMeasurements => 'Measurements';
+
+  @override
+  String get customerNoMeasurements => 'No measurements yet.';
+
+  @override
+  String get customerTakeMeasurements => 'Take now';
+
+  @override
+  String customerVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versions',
+      one: '1 version',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerUpdateMeasurements => 'Update measurements';
+
+  @override
+  String get customerOrders => 'Orders';
+
+  @override
+  String get customerNoOrders => 'No orders yet.';
+
+  @override
+  String get customerFamily => 'Family';
+
+  @override
+  String get customerAddFamily => 'Add member';
+
+  @override
+  String get customerNoFamily =>
+      'Add family members to keep everyone\'s sizes in one place.';
+
+  @override
+  String get customerAbout => 'Details';
+
+  @override
+  String get dashboardNewOrder => 'New order';
+
+  @override
+  String get dashboardAtAGlance => 'At a glance';
+
+  @override
+  String get dashboardDueSoon => 'Due soon';
+
+  @override
+  String get dashboardNothingDue => 'Nothing due in the next few days.';
+
+  @override
+  String get dashboardOverdueTitle => 'Late orders';
+
+  @override
+  String get dashboardPipelineTitle => 'Workshop pipeline';
+
+  @override
+  String get dashboardWeekTitle => 'Bookings this week';
+
+  @override
+  String dashboardWeekSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orders booked this week',
+      one: '1 order booked this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboardGoodMorning => 'Good morning';
+
+  @override
+  String get dashboardGoodAfternoon => 'Good afternoon';
+
+  @override
+  String get dashboardGoodEvening => 'Good evening';
+
+  @override
+  String get dashboardOfflineBadge => 'Works offline';
+
+  @override
+  String get dashboardNewCustomer => 'Customer';
+
+  @override
+  String get dashboardMeasure => 'Measure';
+
+  @override
+  String get dashboardActiveOrders => 'Active orders';
+
+  @override
+  String get dashboardDueToday => 'Due today';
+
+  @override
+  String get dashboardOverdue => 'Late';
+
+  @override
+  String get dashboardReady => 'Ready to collect';
+
+  @override
+  String get dashboardMonthRevenue => 'Collected this month';
+
+  @override
+  String get dashboardOutstanding => 'Still to collect';
+
+  @override
+  String get dashboardStepCustomer => 'Add a customer';
+
+  @override
+  String get dashboardStepMeasure => 'Take measurements';
+
+  @override
+  String get dashboardStepOrder => 'Book the order';
+
+  @override
+  String get dashboardFirstRunTitle => 'Your shop is ready';
+
+  @override
+  String get dashboardFirstRunBody =>
+      'Three steps to your first order. Everything is saved on this phone.';
+
+  @override
+  String get dashboardFirstRunAction => 'Add first customer';
+
+  @override
+  String get measureTitle => 'Measurements';
+
+  @override
+  String get measureSaved => 'Measurements saved';
+
+  @override
+  String get measureSave => 'Save measurements';
+
+  @override
+  String get measureHistory => 'History';
+
+  @override
+  String get measureMore => 'More options';
+
+  @override
+  String get measureChangeGarment => 'Change garment';
+
+  @override
+  String get measureClearAll => 'Clear all values';
+
+  @override
+  String get measureChooseGarmentTitle => 'What are we measuring?';
+
+  @override
+  String get measureChooseGarmentMessage =>
+      'Pick a garment to see exactly the measurements it needs.';
+
+  @override
+  String get measureChooseGarment => 'Choose garment';
+
+  @override
+  String get measureChange => 'Change';
+
+  @override
+  String measureProgress(int filled, int total) {
+    return '$filled of $total filled';
+  }
+
+  @override
+  String measureLastTaken(String date) {
+    return 'Last taken $date';
+  }
+
+  @override
+  String measureChangedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count values changed',
+      one: '1 value changed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get measureCopyPrevious => 'Copy last';
+
+  @override
+  String measureLast(String value) {
+    return 'Last $value';
+  }
+
+  @override
+  String measureTooLarge(String max) {
+    return 'Too large (max $max)';
+  }
+
+  @override
+  String get measureNeedOne => 'Enter at least one measurement.';
+
+  @override
+  String get measureNotesHint =>
+      'Posture, left/right difference, fitting notes…';
+
+  @override
+  String get measureFit => 'Fit';
+
+  @override
+  String get measureStepDown => 'Minus one';
+
+  @override
+  String get measureStepUp => 'Plus one';
+
+  @override
+  String measureSetFraction(String fraction) {
+    return 'Set fraction $fraction';
+  }
+
+  @override
+  String get measureNewVersion => 'New measurements';
+
+  @override
+  String get measureHistoryEmpty => 'No measurements saved for this garment.';
+
+  @override
+  String get measureCompareHint => 'Tap two versions to compare them.';
+
+  @override
+  String measureVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versions',
+      one: '1 version',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get measureCompare => 'Compare';
+
+  @override
+  String get measureNoChanges => 'No changes';
+
+  @override
+  String get measureCurrent => 'Current';
+
+  @override
+  String measureFieldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count measurements',
+      one: '1 measurement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get measureSelectToCompare => 'Select to compare';
+
+  @override
+  String get measureStartFromThis => 'Start new from this';
+
+  @override
+  String get measureDeleteTitle => 'Delete this version?';
+
+  @override
+  String get measureDeleteMessage =>
+      'Orders already booked keep their own copy of these sizes.';
+
+  @override
+  String get measureShareTitle => 'Share measurements';
+
+  @override
+  String get measureShareWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get measureShareWhatsAppHint =>
+      'Opens a chat with the customer, ready to send';
+
+  @override
+  String get measureShareCopy => 'Copy as text';
+
+  @override
+  String get measureSharePdf => 'Share as PDF';
+
+  @override
+  String get measureCopied => 'Copied';
+
+  @override
+  String get measurePrintOn => 'Print on';
+
+  @override
+  String get measurePaperA4 => 'A4';
+
+  @override
+  String get measurePaperA5 => 'A5';
+
+  @override
+  String get measurePaperThermal => 'Thermal 80 mm';
+
+  @override
+  String measureShareHeading(String garment) {
+    return '$garment measurements';
+  }
+
+  @override
+  String get measureSheetTitle => 'Measurements';
+
+  @override
+  String get measureSheetCustomer => 'Customer';
+
+  @override
+  String get measureSheetPhone => 'Phone';
+
+  @override
+  String get measureSheetGarment => 'Garment';
+
+  @override
+  String get measureField => 'Measurement';
+
+  @override
+  String get measureValue => 'Value';
+
+  @override
+  String get measurePrevious => 'Previous';
+
+  @override
+  String get onboardingDiaryTitle => 'Your tailor diary, digital';
+
+  @override
+  String get onboardingDiaryBody =>
+      'Customers, measurements, orders and payments in one place — find any customer\'s size in seconds.';
+
+  @override
+  String get onboardingGarmentsTitle => 'Every garment, every style';
+
+  @override
+  String get onboardingGarmentsBody =>
+      'Shalwar kameez, kurta, sherwani, suits, shirts, trousers, abaya, lehenga, school and office uniforms — or add your own.';
+
+  @override
+  String get onboardingOfflineTitle => 'Private and offline';
+
+  @override
+  String get onboardingOfflineBody =>
+      'No account, no internet needed. Your data stays on this phone; back it up to a file whenever you like.';
+
+  @override
+  String get setupTitle => 'Shop setup';
+
+  @override
+  String get setupHeadline => 'Tell us about your shop';
+
+  @override
+  String get setupSubtitle =>
+      'This appears on invoices and messages. You can change it later.';
+
+  @override
+  String get setupGuestNote =>
+      'No sign-up needed. Everything stays on your phone.';
+
+  @override
+  String get setupShopSection => 'Shop';
+
+  @override
+  String get setupShopName => 'Shop name';
+
+  @override
+  String get setupShopNameHint => 'e.g. Royal Tailors';
+
+  @override
+  String get setupNameRequired => 'Please enter the shop name';
+
+  @override
+  String get setupOwnerName => 'Owner name';
+
+  @override
+  String get setupContactSection => 'Contact';
+
+  @override
+  String get setupPhone => 'Phone';
+
+  @override
+  String get setupWhatsApp => 'WhatsApp';
+
+  @override
+  String get setupPhoneInvalid => 'This number doesn\'t look right';
+
+  @override
+  String get setupAddress => 'Address';
+
+  @override
+  String get setupRegionSection => 'Country and units';
+
+  @override
+  String get setupCountrySearch => 'Search country or currency';
+
+  @override
+  String get setupUnit => 'Measure in';
+
+  @override
+  String get setupSubmit => 'Open my shop';
+
+  @override
+  String get ordersTitle => 'Orders';
+
+  @override
+  String get ordersSearchHint => 'Search name, phone or order no.';
+
+  @override
+  String get ordersFilterActive => 'Active';
+
+  @override
+  String get ordersFilterReady => 'Ready';
+
+  @override
+  String get ordersFilterOverdue => 'Overdue';
+
+  @override
+  String get ordersFilterDelivered => 'Delivered';
+
+  @override
+  String get ordersFilterCancelled => 'Cancelled';
+
+  @override
+  String get ordersFilterAll => 'All';
+
+  @override
+  String get ordersNoResults => 'No orders match';
+
+  @override
+  String get ordersEmptyTitle => 'No orders yet';
+
+  @override
+  String get ordersEmptyMessage =>
+      'Book your first order — customer, pieces, due date, done.';
+
+  @override
+  String get orderNew => 'New order';
+
+  @override
+  String get orderEdit => 'Edit order';
+
+  @override
+  String get orderBook => 'Book order';
+
+  @override
+  String get orderBooked => 'Order booked';
+
+  @override
+  String get orderUpdated => 'Order updated';
+
+  @override
+  String get orderStepCustomer => 'Customer';
+
+  @override
+  String get orderStepPieces => 'Pieces';
+
+  @override
+  String get orderStepDates => 'Dates';
+
+  @override
+  String get orderStepPayment => 'Price & payment';
+
+  @override
+  String get orderPickCustomer => 'Choose customer';
+
+  @override
+  String get orderPickCustomerHint => 'Search your book or add a new one';
+
+  @override
+  String get orderCustomerRequired => 'Choose a customer first';
+
+  @override
+  String get orderSearchCustomer => 'Name, phone or code';
+
+  @override
+  String get orderNoCustomerFound => 'No customer found';
+
+  @override
+  String get orderQuickAddCustomer => 'New customer';
+
+  @override
+  String get orderCustomerName => 'Name';
+
+  @override
+  String get orderCustomerNameRequired => 'Enter a name';
+
+  @override
+  String get orderCustomerPhone => 'Phone';
+
+  @override
+  String get orderCustomerPhoneInvalid => 'Check the phone number';
+
+  @override
+  String get orderChange => 'Change';
+
+  @override
+  String get orderAddFirstPiece => 'Add a piece (suit, shirt, pant…)';
+
+  @override
+  String get orderAddPiece => 'Add another piece';
+
+  @override
+  String get orderItemsRequired => 'Add at least one piece';
+
+  @override
+  String get orderRemovePiece => 'Remove piece';
+
+  @override
+  String orderPieceSizesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sizes',
+      one: '1 size',
+      zero: 'No sizes yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderPieceStylesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count design choices',
+      one: '1 design choice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPiecePrice => 'Price per piece';
+
+  @override
+  String get orderQty => 'Quantity';
+
+  @override
+  String get orderQtyLess => 'One less';
+
+  @override
+  String get orderQtyMore => 'One more';
+
+  @override
+  String get orderPieceMeasurements => 'Measurements';
+
+  @override
+  String get orderPieceTakeNew => 'Take new';
+
+  @override
+  String orderPieceMeasuredOn(String date) {
+    return 'From measurements of $date';
+  }
+
+  @override
+  String get orderPieceDesign => 'Design';
+
+  @override
+  String get orderPieceFabric => 'Fabric';
+
+  @override
+  String get orderPieceFabricNotes => 'Fabric details';
+
+  @override
+  String get orderPieceFabricHint => 'e.g. 4.5 m white wash-n-wear';
+
+  @override
+  String get orderPieceNotes => 'Notes for the cutter';
+
+  @override
+  String get orderPieceNotesHint => 'Anything special about this piece';
+
+  @override
+  String get orderPieceSave => 'Save piece';
+
+  @override
+  String get orderDueDate => 'Delivery date';
+
+  @override
+  String orderDueInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderDueBeforeBooking => 'Delivery can\'t be before booking';
+
+  @override
+  String get orderTrialDate => 'Trial / fitting';
+
+  @override
+  String get orderTrialNone => 'No trial';
+
+  @override
+  String get orderBookedOn => 'Booked on';
+
+  @override
+  String get orderExpress => 'Express';
+
+  @override
+  String get orderExpressHint => 'Rush job, ahead of the queue';
+
+  @override
+  String get orderSurcharge => 'Express charge';
+
+  @override
+  String get orderDiscount => 'Discount';
+
+  @override
+  String get orderTax => 'Tax';
+
+  @override
+  String orderTaxLine(String percent) {
+    return 'Tax ($percent%)';
+  }
+
+  @override
+  String get orderSubtotal => 'Subtotal';
+
+  @override
+  String get orderAdvance => 'Advance received';
+
+  @override
+  String get orderAdvanceHint => 'Recorded as the first payment';
+
+  @override
+  String get orderAmountInvalid => 'Discount is more than the total';
+
+  @override
+  String get orderNotes => 'Order notes';
+
+  @override
+  String get orderNotesHint => 'Visible on the invoice';
+
+  @override
+  String get orderPaidInFull => 'Paid in full';
+
+  @override
+  String get orderProduction => 'Pieces & progress';
+
+  @override
+  String get orderMoney => 'Money';
+
+  @override
+  String get orderPayments => 'Payments';
+
+  @override
+  String get orderDuplicate => 'Repeat order';
+
+  @override
+  String get orderCancel => 'Cancel order';
+
+  @override
+  String get orderCancelTitle => 'Cancel this order?';
+
+  @override
+  String get orderCancelMessage =>
+      'It leaves the workshop. Payments stay recorded.';
+
+  @override
+  String get orderCancelledMessage => 'Order cancelled';
+
+  @override
+  String get orderDeleteTitle => 'Delete this order?';
+
+  @override
+  String get orderDeleteMessage =>
+      'The order and its payments are removed for good.';
+
+  @override
+  String get orderDeleted => 'Order deleted';
+
+  @override
+  String get orderMarkDelivered => 'Mark delivered';
+
+  @override
+  String get orderMarkedDelivered => 'Delivered — thank you!';
+
+  @override
+  String get orderDeliverWithBalanceTitle => 'Balance still due';
+
+  @override
+  String orderDeliverWithBalanceMessage(String balance) {
+    return '$balance is unpaid. Deliver anyway?';
+  }
+
+  @override
+  String orderReminderTitle(String number) {
+    return 'Delivery tomorrow · $number';
+  }
+
+  @override
+  String orderReminderBody(String name, String pieces) {
+    return '$name — $pieces';
+  }
+
+  @override
+  String get orderReminderAskTitle => 'Delivery reminders';
+
+  @override
+  String get orderReminderAskMessage =>
+      'Get a reminder the day before each delivery, so no order is late. Allow notifications?';
+
+  @override
+  String get orderMsgTitle => 'Send on WhatsApp';
+
+  @override
+  String get orderMsgConfirmLabel => 'Order confirmation';
+
+  @override
+  String get orderMsgReadyLabel => 'Ready for pickup';
+
+  @override
+  String get orderMsgPaymentLabel => 'Payment reminder';
+
+  @override
+  String get orderMsgThanksLabel => 'Thank you';
+
+  @override
+  String orderMsgConfirm(
+    String name,
+    String number,
+    String shop,
+    String pieces,
+    String total,
+    String paid,
+    String balance,
+    String due,
+  ) {
+    return 'Assalam o Alaikum $name,\nYour order $number at $shop is booked.\n$pieces · Total $total\nPaid $paid · Balance $balance\nDelivery: $due';
+  }
+
+  @override
+  String orderMsgReady(String name, String number, String shop) {
+    return 'Assalam o Alaikum $name,\nGood news! Your order $number is ready at $shop.';
+  }
+
+  @override
+  String orderMsgBalanceLine(String balance) {
+    return 'Balance due: $balance';
+  }
+
+  @override
+  String orderMsgPayment(
+    String name,
+    String balance,
+    String number,
+    String shop,
+  ) {
+    return 'Assalam o Alaikum $name,\nA gentle reminder: $balance is due on order $number.\n— $shop';
+  }
+
+  @override
+  String orderMsgThanks(String name, String shop, String number) {
+    return 'Thank you $name for choosing $shop! We hope you love order $number.';
+  }
+
+  @override
+  String get paymentReceive => 'Receive';
+
+  @override
+  String get paymentReceiveTitle => 'Receive payment';
+
+  @override
+  String get paymentRefund => 'Refund';
+
+  @override
+  String get paymentRefundTitle => 'Give a refund';
+
+  @override
+  String paymentBalanceHint(String balance) {
+    return 'Balance due $balance';
+  }
+
+  @override
+  String get paymentAmount => 'Amount';
+
+  @override
+  String get paymentAmountRequired => 'Enter an amount';
+
+  @override
+  String get paymentFull => 'Full balance';
+
+  @override
+  String get paymentHalf => 'Half';
+
+  @override
+  String get paymentMethod => 'Paid by';
+
+  @override
+  String get paymentNote => 'Note';
+
+  @override
+  String get paymentSave => 'Save payment';
+
+  @override
+  String get paymentRefundSave => 'Save refund';
+
+  @override
+  String get paymentSaved => 'Payment saved';
+
+  @override
+  String get paymentDeleted => 'Payment removed';
+
+  @override
+  String get paymentDeleteTitle => 'Remove this payment?';
+
+  @override
+  String paymentDeleteMessage(String amount) {
+    return '$amount will be taken off this order.';
+  }
+
+  @override
+  String get invoiceTitle => 'Invoice';
+
+  @override
+  String get invoiceShare => 'Share PDF';
+
+  @override
+  String get invoiceShareHint => 'WhatsApp, email or save';
+
+  @override
+  String get invoicePrintA4 => 'Print A4';
+
+  @override
+  String get invoicePrintA5 => 'Print A5';
+
+  @override
+  String get invoicePrintThermal => 'Print receipt (80 mm)';
+
+  @override
+  String get invoiceFailed => 'Couldn\'t create the invoice';
+
+  @override
+  String get invoiceBillTo => 'Bill to';
+
+  @override
+  String get invoiceBooked => 'Booked';
+
+  @override
+  String get invoiceTrial => 'Trial';
+
+  @override
+  String get invoiceDelivery => 'Delivery';
+
+  @override
+  String get invoiceItem => 'Item';
+
+  @override
+  String get invoiceQty => 'Qty';
+
+  @override
+  String get invoiceRate => 'Rate';
+
+  @override
+  String get invoiceAmount => 'Amount';
+
+  @override
+  String get invoicePayments => 'Payments';
+
+  @override
+  String get invoiceTerms => 'Terms';
+
+  @override
+  String get invoiceThanks => 'Thank you for your order!';
+
+  @override
+  String get invoiceToken => 'Pickup token';
+
+  @override
+  String get workshopTitle => 'Workshop';
+
+  @override
+  String get workshopInWorkshop => 'In workshop';
+
+  @override
+  String get workshopDueToday => 'Due today';
+
+  @override
+  String get workshopOverdue => 'Overdue';
+
+  @override
+  String get workshopColumnEmpty => 'Nothing here — drop a piece to move it';
+
+  @override
+  String get workshopEmptyTitle => 'Workshop is clear';
+
+  @override
+  String get workshopEmptyMessage =>
+      'Pieces from new orders appear here, stage by stage.';
+
+  @override
+  String get workshopNewOrder => 'Book an order';
+
+  @override
+  String workshopMoved(String piece, String stage) {
+    return '$piece → $stage';
+  }
+
+  @override
+  String workshopMoveNext(String stage) {
+    return 'Tap to move to $stage';
+  }
+
+  @override
+  String get workshopMoveTo => 'Move to…';
+
+  @override
+  String get workshopOpenOrder => 'Open order';
 }

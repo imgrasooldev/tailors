@@ -74,15 +74,21 @@ class PdfKit {
                 if (shop.address.isNotEmpty)
                   pw.Text(
                     shop.address,
-                    style: pw.TextStyle(fontSize: compact ? 7 : 9, color: muted),
+                    style: pw.TextStyle(
+                      fontSize: compact ? 7 : 9,
+                      color: muted,
+                    ),
                   ),
                 if (shop.phone.isNotEmpty || shop.whatsapp.isNotEmpty)
                   pw.Text(
-                    [shop.phone, shop.whatsapp]
-                        .where((p) => p.isNotEmpty)
-                        .toSet()
-                        .join(' · '),
-                    style: pw.TextStyle(fontSize: compact ? 7 : 9, color: muted),
+                    [
+                      shop.phone,
+                      shop.whatsapp,
+                    ].where((p) => p.isNotEmpty).toSet().join(' · '),
+                    style: pw.TextStyle(
+                      fontSize: compact ? 7 : 9,
+                      color: muted,
+                    ),
                   ),
               ],
             ),

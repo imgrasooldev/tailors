@@ -1,0 +1,287 @@
+{
+  "ordersTitle": "Orders",
+  "ordersSearchHint": "Search name, phone or order no.",
+  "ordersFilterActive": "Active",
+  "ordersFilterReady": "Ready",
+  "ordersFilterOverdue": "Overdue",
+  "ordersFilterDelivered": "Delivered",
+  "ordersFilterCancelled": "Cancelled",
+  "ordersFilterAll": "All",
+  "ordersNoResults": "No orders match",
+  "ordersEmptyTitle": "No orders yet",
+  "ordersEmptyMessage": "Book your first order — customer, pieces, due date, done.",
+  "orderNew": "New order",
+  "orderEdit": "Edit order",
+  "orderBook": "Book order",
+  "orderBooked": "Order booked",
+  "orderUpdated": "Order updated",
+  "orderStepCustomer": "Customer",
+  "orderStepPieces": "Pieces",
+  "orderStepDates": "Dates",
+  "orderStepPayment": "Price & payment",
+  "orderPickCustomer": "Choose customer",
+  "orderPickCustomerHint": "Search your book or add a new one",
+  "orderCustomerRequired": "Choose a customer first",
+  "orderSearchCustomer": "Name, phone or code",
+  "orderNoCustomerFound": "No customer found",
+  "orderQuickAddCustomer": "New customer",
+  "orderCustomerName": "Name",
+  "orderCustomerNameRequired": "Enter a name",
+  "orderCustomerPhone": "Phone",
+  "orderCustomerPhoneInvalid": "Check the phone number",
+  "orderChange": "Change",
+  "orderAddFirstPiece": "Add a piece (suit, shirt, pant…)",
+  "orderAddPiece": "Add another piece",
+  "orderItemsRequired": "Add at least one piece",
+  "orderRemovePiece": "Remove piece",
+  "orderPieceSizesCount": "{count, plural, =0{No sizes yet} =1{1 size} other{{count} sizes}}",
+  "@orderPieceSizesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderPieceStylesCount": "{count, plural, =1{1 design choice} other{{count} design choices}}",
+  "@orderPieceStylesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderPiecePrice": "Price per piece",
+  "orderQty": "Quantity",
+  "orderQtyLess": "One less",
+  "orderQtyMore": "One more",
+  "orderPieceMeasurements": "Measurements",
+  "orderPieceTakeNew": "Take new",
+  "orderPieceMeasuredOn": "From measurements of {date}",
+  "@orderPieceMeasuredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPieceDesign": "Design",
+  "orderPieceFabric": "Fabric",
+  "orderPieceFabricNotes": "Fabric details",
+  "orderPieceFabricHint": "e.g. 4.5 m white wash-n-wear",
+  "orderPieceNotes": "Notes for the cutter",
+  "orderPieceNotesHint": "Anything special about this piece",
+  "orderPieceSave": "Save piece",
+  "orderDueDate": "Delivery date",
+  "orderDueInDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@orderDueInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "orderDueBeforeBooking": "Delivery can't be before booking",
+  "orderTrialDate": "Trial / fitting",
+  "orderTrialNone": "No trial",
+  "orderBookedOn": "Booked on",
+  "orderExpress": "Express",
+  "orderExpressHint": "Rush job, ahead of the queue",
+  "orderSurcharge": "Express charge",
+  "orderDiscount": "Discount",
+  "orderTax": "Tax",
+  "orderTaxLine": "Tax ({percent}%)",
+  "@orderTaxLine": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSubtotal": "Subtotal",
+  "orderAdvance": "Advance received",
+  "orderAdvanceHint": "Recorded as the first payment",
+  "orderAmountInvalid": "Discount is more than the total",
+  "orderNotes": "Order notes",
+  "orderNotesHint": "Visible on the invoice",
+  "orderPaidInFull": "Paid in full",
+  "orderProduction": "Pieces & progress",
+  "orderMoney": "Money",
+  "orderPayments": "Payments",
+  "orderDuplicate": "Repeat order",
+  "orderCancel": "Cancel order",
+  "orderCancelTitle": "Cancel this order?",
+  "orderCancelMessage": "It leaves the workshop. Payments stay recorded.",
+  "orderCancelledMessage": "Order cancelled",
+  "orderDeleteTitle": "Delete this order?",
+  "orderDeleteMessage": "The order and its payments are removed for good.",
+  "orderDeleted": "Order deleted",
+  "orderMarkDelivered": "Mark delivered",
+  "orderMarkedDelivered": "Delivered — thank you!",
+  "orderDeliverWithBalanceTitle": "Balance still due",
+  "orderDeliverWithBalanceMessage": "{balance} is unpaid. Deliver anyway?",
+  "@orderDeliverWithBalanceMessage": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReminderTitle": "Delivery tomorrow · {number}",
+  "@orderReminderTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReminderBody": "{name} — {pieces}",
+  "@orderReminderBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pieces": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReminderAskTitle": "Delivery reminders",
+  "orderReminderAskMessage": "Get a reminder the day before each delivery, so no order is late. Allow notifications?",
+  "orderMsgTitle": "Send on WhatsApp",
+  "orderMsgConfirmLabel": "Order confirmation",
+  "orderMsgReadyLabel": "Ready for pickup",
+  "orderMsgPaymentLabel": "Payment reminder",
+  "orderMsgThanksLabel": "Thank you",
+  "orderMsgConfirm": "Assalam o Alaikum {name},\nYour order {number} at {shop} is booked.\n{pieces} · Total {total}\nPaid {paid} · Balance {balance}\nDelivery: {due}",
+  "@orderMsgConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      },
+      "pieces": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMsgReady": "Assalam o Alaikum {name},\nGood news! Your order {number} is ready at {shop}.",
+  "@orderMsgReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMsgBalanceLine": "Balance due: {balance}",
+  "@orderMsgBalanceLine": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMsgPayment": "Assalam o Alaikum {name},\nA gentle reminder: {balance} is due on order {number}.\n— {shop}",
+  "@orderMsgPayment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMsgThanks": "Thank you {name} for choosing {shop}! We hope you love order {number}.",
+  "@orderMsgThanks": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentReceive": "Receive",
+  "paymentReceiveTitle": "Receive payment",
+  "paymentRefund": "Refund",
+  "paymentRefundTitle": "Give a refund",
+  "paymentBalanceHint": "Balance due {balance}",
+  "@paymentBalanceHint": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentAmount": "Amount",
+  "paymentAmountRequired": "Enter an amount",
+  "paymentFull": "Full balance",
+  "paymentHalf": "Half",
+  "paymentMethod": "Paid by",
+  "paymentNote": "Note",
+  "paymentSave": "Save payment",
+  "paymentRefundSave": "Save refund",
+  "paymentSaved": "Payment saved",
+  "paymentDeleted": "Payment removed",
+  "paymentDeleteTitle": "Remove this payment?",
+  "paymentDeleteMessage": "{amount} will be taken off this order.",
+  "@paymentDeleteMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTitle": "Invoice",
+  "invoiceShare": "Share PDF",
+  "invoiceShareHint": "WhatsApp, email or save",
+  "invoicePrintA4": "Print A4",
+  "invoicePrintA5": "Print A5",
+  "invoicePrintThermal": "Print receipt (80 mm)",
+  "invoiceFailed": "Couldn't create the invoice",
+  "invoiceBillTo": "Bill to",
+  "invoiceBooked": "Booked",
+  "invoiceTrial": "Trial",
+  "invoiceDelivery": "Delivery",
+  "invoiceItem": "Item",
+  "invoiceQty": "Qty",
+  "invoiceRate": "Rate",
+  "invoiceAmount": "Amount",
+  "invoicePayments": "Payments",
+  "invoiceTerms": "Terms",
+  "invoiceThanks": "Thank you for your order!",
+  "invoiceToken": "Pickup token"
+}

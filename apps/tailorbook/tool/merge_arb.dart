@@ -8,18 +8,19 @@ import 'dart:convert';
 import 'dart:io';
 
 void main() {
-  final parts = Directory('lib/l10n/parts')
-      .listSync()
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.json'))
-      .toList()
-    ..sort((a, b) {
-      // base first, then alphabetical.
-      String name(File f) => f.uri.pathSegments.last;
-      if (name(a).startsWith('base.')) return -1;
-      if (name(b).startsWith('base.')) return 1;
-      return name(a).compareTo(name(b));
-    });
+  final parts =
+      Directory('lib/l10n/parts')
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))
+          .toList()
+        ..sort((a, b) {
+          // base first, then alphabetical.
+          String name(File f) => f.uri.pathSegments.last;
+          if (name(a).startsWith('base.')) return -1;
+          if (name(b).startsWith('base.')) return 1;
+          return name(a).compareTo(name(b));
+        });
 
   final byLang = <String, Map<String, Object?>>{};
   var failed = false;
@@ -28,8 +29,7 @@ void main() {
     final segments = name.split('.');
     final lang = segments[segments.length - 2];
     final merged = byLang.putIfAbsent(lang, () => {'@@locale': lang});
-    final content =
-        jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
+    final content = jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
     for (final entry in content.entries) {
       if (entry.key == '@@locale') continue;
       if (merged.containsKey(entry.key)) {
@@ -55,5 +55,7 @@ void main() {
     );
   }
   if (failed) exit(1);
-  stdout.writeln('Merged ${parts.length} parts into ${byLang.length} ARB files.');
+  stdout.writeln(
+    'Merged ${parts.length} parts into ${byLang.length} ARB files.',
+  );
 }

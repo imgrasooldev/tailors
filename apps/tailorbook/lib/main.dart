@@ -5,7 +5,6 @@ import 'package:kit_core/kit_core.dart';
 
 import 'app/app.dart';
 import 'app/app_modules.dart';
-import 'app/background/background_sync.dart';
 import 'app/di/injector.dart';
 
 /// One entry point for every environment and data mode:
@@ -31,7 +30,6 @@ Future<void> main() async {
     },
     setUp: () async {
       await configureDependencies(config, appModules, crashReporter: crashes);
-      await BackgroundSync.schedule(config); // hybrid on Android/iOS only
     },
     builder: () => const App(),
   );

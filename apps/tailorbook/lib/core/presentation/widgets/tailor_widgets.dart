@@ -43,10 +43,7 @@ class CustomerAvatar extends StatelessWidget {
       foregroundColor: tone.$2,
       child: Text(
         _initials,
-        style: TextStyle(
-          fontWeight: FontWeight.w700,
-          fontSize: radius * 0.72,
-        ),
+        style: TextStyle(fontWeight: FontWeight.w700, fontSize: radius * 0.72),
       ),
     );
     if (!isVip) return avatar;
@@ -142,7 +139,11 @@ class StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bg, fg) = statusColors(context, status);
-    return Pill(label: context.l10n.status(status), background: bg, foreground: fg);
+    return Pill(
+      label: context.l10n.status(status),
+      background: bg,
+      foreground: fg,
+    );
   }
 }
 
@@ -247,14 +248,21 @@ class KpiTile extends StatelessWidget {
 int daysUntil(DateTime dueUtc, DateTime nowUtc) {
   final due = dueUtc.toLocal();
   final now = nowUtc.toLocal();
-  return DateTime(due.year, due.month, due.day)
-      .difference(DateTime(now.year, now.month, now.day))
-      .inDays;
+  return DateTime(
+    due.year,
+    due.month,
+    due.day,
+  ).difference(DateTime(now.year, now.month, now.day)).inDays;
 }
 
 /// "Today", "Tomorrow", "In 5 days" or "3 days late", coloured by urgency.
 class DueLabel extends StatelessWidget {
-  const new({required this.dueAt, required this.now, this.done = false, super.key});
+  const new({
+    required this.dueAt,
+    required this.now,
+    this.done = false,
+    super.key,
+  });
 
   final DateTime dueAt;
   final DateTime now;

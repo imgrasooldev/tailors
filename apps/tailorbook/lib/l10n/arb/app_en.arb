@@ -168,6 +168,126 @@
   "debugTestNotification": "Show a test notification",
   "debugTestCrash": "Send a test crash report",
   "debugTestCrashSent": "Test crash report sent (if crash reports are on)",
+  "businessSectionTitle": "Business",
+  "businessProfileTitle": "Shop profile",
+  "businessProfileHint": "Name, contact, currency, invoices",
+  "businessProfileSaved": "Shop profile saved",
+  "businessCountrySearch": "Search country or currency",
+  "businessCurrencySymbol": "Currency symbol",
+  "businessOrdersSection": "Orders",
+  "businessOrderPrefix": "Order number prefix",
+  "businessNextOrder": "Next order: {number}",
+  "@businessNextOrder": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "businessPrefixRequired": "Enter a prefix, e.g. TB-",
+  "businessDeliveryDays": "Usual delivery time",
+  "businessDays": "{count, plural, =0{Same day} =1{1 day} other{{count} days}}",
+  "@businessDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessTax": "Tax",
+  "businessTaxHint": "Added to new orders. Leave empty for none.",
+  "businessReminderTime": "Daily reminder",
+  "businessReminderHint": "When to remind you about due orders",
+  "businessInvoiceSection": "Invoices",
+  "businessInvoiceTerms": "Terms printed on invoices",
+  "businessInvoiceTermsHint": "e.g. Please collect within 30 days.",
+  "garmentLibraryTitle": "Garments and prices",
+  "garmentLibraryHint": "Set prices, hide items, add your own designs",
+  "garmentLibrarySummary": "{total} garments · {hidden} hidden",
+  "@garmentLibrarySummary": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "hidden": {
+        "type": "int"
+      }
+    }
+  },
+  "garmentNew": "New garment",
+  "garmentFieldCount": "{count, plural, =1{1 measurement} other{{count} measurements}}",
+  "@garmentFieldCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "garmentNoPrice": "No price",
+  "garmentSaved": "Garment saved",
+  "garmentDeleted": "Garment deleted",
+  "garmentDeleteTitle": "Delete this garment?",
+  "garmentDeleteMessage": "Existing orders keep their details.",
+  "garmentDetails": "Details",
+  "garmentName": "Garment name",
+  "garmentNameRequired": "Please enter a name",
+  "garmentCategory": "Category",
+  "garmentBuiltInHint": "Built-in garment. You can set its price and add measurements.",
+  "garmentPricing": "Price",
+  "garmentPrice": "Stitching price per piece",
+  "garmentPriceHint": "Filled in automatically on new orders",
+  "garmentShowWhenOrdering": "Show when booking orders",
+  "garmentFieldsTitle": "{count, plural, =1{1 measurement} other{{count} measurements}}",
+  "@garmentFieldsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "garmentFieldsRequired": "Add at least one measurement",
+  "garmentAddField": "Add measurement",
+  "garmentCreateField": "Create a new measurement",
+  "garmentNewFieldName": "Measurement name",
+  "garmentFieldRegion": "Body area",
+  "garmentStylesTitle": "Design options",
+  "expensesTitle": "Expenses",
+  "expensesHint": "Rent, salaries, materials",
+  "expensesMonthTotal": "Spent this month",
+  "expensesEmpty": "No expenses recorded",
+  "expensesEmptyHint": "Track rent, salaries and materials to see your real profit.",
+  "expenseNew": "Add expense",
+  "expenseEdit": "Edit expense",
+  "expenseAmount": "Amount",
+  "expenseAmountRequired": "Enter an amount",
+  "expenseCategory": "Category",
+  "expenseDate": "Date",
+  "expenseSaved": "Expense saved",
+  "expenseDeleteTitle": "Delete this expense?",
+  "expensePreviousMonth": "Previous month",
+  "expenseNextMonth": "Next month",
+  "reportsTitle": "Reports",
+  "reportsHint": "Income, expenses, profit, best sellers",
+  "reportsThisMonth": "This month",
+  "reportsLastMonth": "Last month",
+  "reportsLast3Months": "3 months",
+  "reportsThisYear": "This year",
+  "reportsRevenue": "Collected",
+  "reportsExpenses": "Expenses",
+  "reportsProfit": "Profit",
+  "reportsBookedValue": "Orders value",
+  "reportsOrdersBooked": "Orders booked",
+  "reportsOrdersDelivered": "Delivered",
+  "reportsOutstanding": "Still to collect",
+  "reportsPieces": "Pieces",
+  "reportsTopGarments": "Most ordered",
+  "reportsByMethod": "Payments by method",
+  "reportsExpensesByCategory": "Expenses by category",
+  "reportsNoOrders": "No orders in this period",
+  "reportsNoPayments": "No payments in this period",
+  "reportsExport": "Share as PDF",
+  "reportsExportFailed": "Couldn't create the PDF",
+  "reportsPdfFooter": "Made with TailorBook — works offline",
   "navHome": "Home",
   "navCustomers": "Customers",
   "navOrders": "Orders",
@@ -295,5 +415,598 @@
   "garmentPickerTitle": "Choose a garment",
   "garmentPickerSearch": "Search: kameez, suit, abaya…",
   "garmentPickerAll": "All",
-  "garmentPickerEmpty": "No garment matches"
+  "garmentPickerEmpty": "No garment matches",
+  "customersTitle": "Customers",
+  "customersCount": "{count, plural, =0{No customers yet} =1{1 customer} other{{count} customers}}",
+  "@customersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customersSearchHint": "Search name, phone or C-code",
+  "customersFilterAll": "All",
+  "customersFilterVip": "VIP",
+  "customersFilterBalance": "Has balance",
+  "customersNoResults": "No customer matches",
+  "customersEmptyTitle": "Your customer diary is empty",
+  "customersEmptyMessage": "Add your first customer to save their measurements and orders. Everything stays on this phone.",
+  "customerOpenOrders": "{count, plural, =1{1 open order} other{{count} open orders}}",
+  "@customerOpenOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customerNew": "New customer",
+  "customerEdit": "Edit customer",
+  "customerNewFamily": "New family member",
+  "customerEditFamily": "Edit family member",
+  "customerSaved": "Customer saved",
+  "customerDeleted": "Customer deleted",
+  "customerDeleteTitle": "Delete this customer?",
+  "customerDeleteMessage": "Their orders and payments stay in your records.",
+  "customerNameRequired": "Please enter the customer's name",
+  "customerPhoneInvalid": "Enter a valid phone number",
+  "customerEmailInvalid": "Enter a valid email address",
+  "customerFamilyOf": "Family of {name}",
+  "@customerFamilyOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customerSectionContact": "Contact",
+  "customerSectionPersonal": "Personal",
+  "customerName": "Full name",
+  "customerRelation": "Relation",
+  "customerRelationHint": "Son, wife, brother…",
+  "customerPhone": "Phone number",
+  "customerWhatsApp": "WhatsApp number",
+  "customerWhatsAppSame": "WhatsApp on the same number",
+  "customerEmail": "Email",
+  "customerAddress": "Address",
+  "customerBirthday": "Birthday",
+  "customerBirthdayNotSet": "Not set — add it to send birthday wishes",
+  "customerVip": "VIP customer",
+  "customerVipHint": "Shown with a star and first in your mind",
+  "customerNotesHint": "Preferences, body posture, favourite styles…",
+  "customerDuplicateTitle": "Number already saved",
+  "customerDuplicateMessage": "{name} ({code}) has this number.",
+  "@customerDuplicateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "customerDuplicateOpen": "Open",
+  "customerNewOrder": "New order",
+  "customerWhatsAppGreeting": "Assalam-o-Alaikum {name}, this is {shop}.",
+  "@customerWhatsAppGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "customerMeasure": "Measure",
+  "customerTotalOrdered": "Total orders",
+  "customerMeasurements": "Measurements",
+  "customerNoMeasurements": "No measurements yet.",
+  "customerTakeMeasurements": "Take now",
+  "customerVersions": "{count, plural, =1{1 version} other{{count} versions}}",
+  "@customerVersions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "customerUpdateMeasurements": "Update measurements",
+  "customerOrders": "Orders",
+  "customerNoOrders": "No orders yet.",
+  "customerFamily": "Family",
+  "customerAddFamily": "Add member",
+  "customerNoFamily": "Add family members to keep everyone's sizes in one place.",
+  "customerAbout": "Details",
+  "dashboardNewOrder": "New order",
+  "dashboardAtAGlance": "At a glance",
+  "dashboardDueSoon": "Due soon",
+  "dashboardNothingDue": "Nothing due in the next few days.",
+  "dashboardOverdueTitle": "Late orders",
+  "dashboardPipelineTitle": "Workshop pipeline",
+  "dashboardWeekTitle": "Bookings this week",
+  "dashboardWeekSemantics": "{count, plural, =1{1 order booked this week} other{{count} orders booked this week}}",
+  "@dashboardWeekSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardGoodMorning": "Good morning",
+  "dashboardGoodAfternoon": "Good afternoon",
+  "dashboardGoodEvening": "Good evening",
+  "dashboardOfflineBadge": "Works offline",
+  "dashboardNewCustomer": "Customer",
+  "dashboardMeasure": "Measure",
+  "dashboardActiveOrders": "Active orders",
+  "dashboardDueToday": "Due today",
+  "dashboardOverdue": "Late",
+  "dashboardReady": "Ready to collect",
+  "dashboardMonthRevenue": "Collected this month",
+  "dashboardOutstanding": "Still to collect",
+  "dashboardStepCustomer": "Add a customer",
+  "dashboardStepMeasure": "Take measurements",
+  "dashboardStepOrder": "Book the order",
+  "dashboardFirstRunTitle": "Your shop is ready",
+  "dashboardFirstRunBody": "Three steps to your first order. Everything is saved on this phone.",
+  "dashboardFirstRunAction": "Add first customer",
+  "measureTitle": "Measurements",
+  "measureSaved": "Measurements saved",
+  "measureSave": "Save measurements",
+  "measureHistory": "History",
+  "measureMore": "More options",
+  "measureChangeGarment": "Change garment",
+  "measureClearAll": "Clear all values",
+  "measureChooseGarmentTitle": "What are we measuring?",
+  "measureChooseGarmentMessage": "Pick a garment to see exactly the measurements it needs.",
+  "measureChooseGarment": "Choose garment",
+  "measureChange": "Change",
+  "measureProgress": "{filled} of {total} filled",
+  "@measureProgress": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "measureLastTaken": "Last taken {date}",
+  "@measureLastTaken": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "measureChangedCount": "{count, plural, =1{1 value changed} other{{count} values changed}}",
+  "@measureChangedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "measureCopyPrevious": "Copy last",
+  "measureLast": "Last {value}",
+  "@measureLast": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "measureTooLarge": "Too large (max {max})",
+  "@measureTooLarge": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "measureNeedOne": "Enter at least one measurement.",
+  "measureNotesHint": "Posture, left/right difference, fitting notes…",
+  "measureFit": "Fit",
+  "measureStepDown": "Minus one",
+  "measureStepUp": "Plus one",
+  "measureSetFraction": "Set fraction {fraction}",
+  "@measureSetFraction": {
+    "placeholders": {
+      "fraction": {
+        "type": "String"
+      }
+    }
+  },
+  "measureNewVersion": "New measurements",
+  "measureHistoryEmpty": "No measurements saved for this garment.",
+  "measureCompareHint": "Tap two versions to compare them.",
+  "measureVersions": "{count, plural, =1{1 version} other{{count} versions}}",
+  "@measureVersions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "measureCompare": "Compare",
+  "measureNoChanges": "No changes",
+  "measureCurrent": "Current",
+  "measureFieldCount": "{count, plural, =1{1 measurement} other{{count} measurements}}",
+  "@measureFieldCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "measureSelectToCompare": "Select to compare",
+  "measureStartFromThis": "Start new from this",
+  "measureDeleteTitle": "Delete this version?",
+  "measureDeleteMessage": "Orders already booked keep their own copy of these sizes.",
+  "measureShareTitle": "Share measurements",
+  "measureShareWhatsApp": "Send on WhatsApp",
+  "measureShareWhatsAppHint": "Opens a chat with the customer, ready to send",
+  "measureShareCopy": "Copy as text",
+  "measureSharePdf": "Share as PDF",
+  "measureCopied": "Copied",
+  "measurePrintOn": "Print on",
+  "measurePaperA4": "A4",
+  "measurePaperA5": "A5",
+  "measurePaperThermal": "Thermal 80 mm",
+  "measureShareHeading": "{garment} measurements",
+  "@measureShareHeading": {
+    "placeholders": {
+      "garment": {
+        "type": "String"
+      }
+    }
+  },
+  "measureSheetTitle": "Measurements",
+  "measureSheetCustomer": "Customer",
+  "measureSheetPhone": "Phone",
+  "measureSheetGarment": "Garment",
+  "measureField": "Measurement",
+  "measureValue": "Value",
+  "measurePrevious": "Previous",
+  "onboardingDiaryTitle": "Your tailor diary, digital",
+  "onboardingDiaryBody": "Customers, measurements, orders and payments in one place — find any customer's size in seconds.",
+  "onboardingGarmentsTitle": "Every garment, every style",
+  "onboardingGarmentsBody": "Shalwar kameez, kurta, sherwani, suits, shirts, trousers, abaya, lehenga, school and office uniforms — or add your own.",
+  "onboardingOfflineTitle": "Private and offline",
+  "onboardingOfflineBody": "No account, no internet needed. Your data stays on this phone; back it up to a file whenever you like.",
+  "setupTitle": "Shop setup",
+  "setupHeadline": "Tell us about your shop",
+  "setupSubtitle": "This appears on invoices and messages. You can change it later.",
+  "setupGuestNote": "No sign-up needed. Everything stays on your phone.",
+  "setupShopSection": "Shop",
+  "setupShopName": "Shop name",
+  "setupShopNameHint": "e.g. Royal Tailors",
+  "setupNameRequired": "Please enter the shop name",
+  "setupOwnerName": "Owner name",
+  "setupContactSection": "Contact",
+  "setupPhone": "Phone",
+  "setupWhatsApp": "WhatsApp",
+  "setupPhoneInvalid": "This number doesn't look right",
+  "setupAddress": "Address",
+  "setupRegionSection": "Country and units",
+  "setupCountrySearch": "Search country or currency",
+  "setupUnit": "Measure in",
+  "setupSubmit": "Open my shop",
+  "ordersTitle": "Orders",
+  "ordersSearchHint": "Search name, phone or order no.",
+  "ordersFilterActive": "Active",
+  "ordersFilterReady": "Ready",
+  "ordersFilterOverdue": "Overdue",
+  "ordersFilterDelivered": "Delivered",
+  "ordersFilterCancelled": "Cancelled",
+  "ordersFilterAll": "All",
+  "ordersNoResults": "No orders match",
+  "ordersEmptyTitle": "No orders yet",
+  "ordersEmptyMessage": "Book your first order — customer, pieces, due date, done.",
+  "orderNew": "New order",
+  "orderEdit": "Edit order",
+  "orderBook": "Book order",
+  "orderBooked": "Order booked",
+  "orderUpdated": "Order updated",
+  "orderStepCustomer": "Customer",
+  "orderStepPieces": "Pieces",
+  "orderStepDates": "Dates",
+  "orderStepPayment": "Price & payment",
+  "orderPickCustomer": "Choose customer",
+  "orderPickCustomerHint": "Search your book or add a new one",
+  "orderCustomerRequired": "Choose a customer first",
+  "orderSearchCustomer": "Name, phone or code",
+  "orderNoCustomerFound": "No customer found",
+  "orderQuickAddCustomer": "New customer",
+  "orderCustomerName": "Name",
+  "orderCustomerNameRequired": "Enter a name",
+  "orderCustomerPhone": "Phone",
+  "orderCustomerPhoneInvalid": "Check the phone number",
+  "orderChange": "Change",
+  "orderAddFirstPiece": "Add a piece (suit, shirt, pant…)",
+  "orderAddPiece": "Add another piece",
+  "orderItemsRequired": "Add at least one piece",
+  "orderRemovePiece": "Remove piece",
+  "orderPieceSizesCount": "{count, plural, =0{No sizes yet} =1{1 size} other{{count} sizes}}",
+  "@orderPieceSizesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderPieceStylesCount": "{count, plural, =1{1 design choice} other{{count} design choices}}",
+  "@orderPieceStylesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderPiecePrice": "Price per piece",
+  "orderQty": "Quantity",
+  "orderQtyLess": "One less",
+  "orderQtyMore": "One more",
+  "orderPieceMeasurements": "Measurements",
+  "orderPieceTakeNew": "Take new",
+  "orderPieceMeasuredOn": "From measurements of {date}",
+  "@orderPieceMeasuredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPieceDesign": "Design",
+  "orderPieceFabric": "Fabric",
+  "orderPieceFabricNotes": "Fabric details",
+  "orderPieceFabricHint": "e.g. 4.5 m white wash-n-wear",
+  "orderPieceNotes": "Notes for the cutter",
+  "orderPieceNotesHint": "Anything special about this piece",
+  "orderPieceSave": "Save piece",
+  "orderDueDate": "Delivery date",
+  "orderDueInDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@orderDueInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "orderDueBeforeBooking": "Delivery can't be before booking",
+  "orderTrialDate": "Trial / fitting",
+  "orderTrialNone": "No trial",
+  "orderBookedOn": "Booked on",
+  "orderExpress": "Express",
+  "orderExpressHint": "Rush job, ahead of the queue",
+  "orderSurcharge": "Express charge",
+  "orderDiscount": "Discount",
+  "orderTax": "Tax",
+  "orderTaxLine": "Tax ({percent}%)",
+  "@orderTaxLine": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSubtotal": "Subtotal",
+  "orderAdvance": "Advance received",
+  "orderAdvanceHint": "Recorded as the first payment",
+  "orderAmountInvalid": "Discount is more than the total",
+  "orderNotes": "Order notes",
+  "orderNotesHint": "Visible on the invoice",
+  "orderPaidInFull": "Paid in full",
+  "orderProduction": "Pieces & progress",
+  "orderMoney": "Money",
+  "orderPayments": "Payments",
+  "orderDuplicate": "Repeat order",
+  "orderCancel": "Cancel order",
+  "orderCancelTitle": "Cancel this order?",
+  "orderCancelMessage": "It leaves the workshop. Payments stay recorded.",
+  "orderCancelledMessage": "Order cancelled",
+  "orderDeleteTitle": "Delete this order?",
+  "orderDeleteMessage": "The order and its payments are removed for good.",
+  "orderDeleted": "Order deleted",
+  "orderMarkDelivered": "Mark delivered",
+  "orderMarkedDelivered": "Delivered — thank you!",
+  "orderDeliverWithBalanceTitle": "Balance still due",
+  "orderDeliverWithBalanceMessage": "{balance} is unpaid. Deliver anyway?",
+  "@orderDeliverWithBalanceMessage": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReminderTitle": "Delivery tomorrow · {number}",
+  "@orderReminderTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReminderBody": "{name} — {pieces}",
+  "@orderReminderBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pieces": {
+        "type": "String"
+      }
+    }
+  },
+  "orderReminderAskTitle": "Delivery reminders",
+  "orderReminderAskMessage": "Get a reminder the day before each delivery, so no order is late. Allow notifications?",
+  "orderMsgTitle": "Send on WhatsApp",
+  "orderMsgConfirmLabel": "Order confirmation",
+  "orderMsgReadyLabel": "Ready for pickup",
+  "orderMsgPaymentLabel": "Payment reminder",
+  "orderMsgThanksLabel": "Thank you",
+  "orderMsgConfirm": "Assalam o Alaikum {name},\nYour order {number} at {shop} is booked.\n{pieces} · Total {total}\nPaid {paid} · Balance {balance}\nDelivery: {due}",
+  "@orderMsgConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      },
+      "pieces": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMsgReady": "Assalam o Alaikum {name},\nGood news! Your order {number} is ready at {shop}.",
+  "@orderMsgReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMsgBalanceLine": "Balance due: {balance}",
+  "@orderMsgBalanceLine": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMsgPayment": "Assalam o Alaikum {name},\nA gentle reminder: {balance} is due on order {number}.\n— {shop}",
+  "@orderMsgPayment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMsgThanks": "Thank you {name} for choosing {shop}! We hope you love order {number}.",
+  "@orderMsgThanks": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentReceive": "Receive",
+  "paymentReceiveTitle": "Receive payment",
+  "paymentRefund": "Refund",
+  "paymentRefundTitle": "Give a refund",
+  "paymentBalanceHint": "Balance due {balance}",
+  "@paymentBalanceHint": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentAmount": "Amount",
+  "paymentAmountRequired": "Enter an amount",
+  "paymentFull": "Full balance",
+  "paymentHalf": "Half",
+  "paymentMethod": "Paid by",
+  "paymentNote": "Note",
+  "paymentSave": "Save payment",
+  "paymentRefundSave": "Save refund",
+  "paymentSaved": "Payment saved",
+  "paymentDeleted": "Payment removed",
+  "paymentDeleteTitle": "Remove this payment?",
+  "paymentDeleteMessage": "{amount} will be taken off this order.",
+  "@paymentDeleteMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTitle": "Invoice",
+  "invoiceShare": "Share PDF",
+  "invoiceShareHint": "WhatsApp, email or save",
+  "invoicePrintA4": "Print A4",
+  "invoicePrintA5": "Print A5",
+  "invoicePrintThermal": "Print receipt (80 mm)",
+  "invoiceFailed": "Couldn't create the invoice",
+  "invoiceBillTo": "Bill to",
+  "invoiceBooked": "Booked",
+  "invoiceTrial": "Trial",
+  "invoiceDelivery": "Delivery",
+  "invoiceItem": "Item",
+  "invoiceQty": "Qty",
+  "invoiceRate": "Rate",
+  "invoiceAmount": "Amount",
+  "invoicePayments": "Payments",
+  "invoiceTerms": "Terms",
+  "invoiceThanks": "Thank you for your order!",
+  "invoiceToken": "Pickup token",
+  "workshopTitle": "Workshop",
+  "workshopInWorkshop": "In workshop",
+  "workshopDueToday": "Due today",
+  "workshopOverdue": "Overdue",
+  "workshopColumnEmpty": "Nothing here — drop a piece to move it",
+  "workshopEmptyTitle": "Workshop is clear",
+  "workshopEmptyMessage": "Pieces from new orders appear here, stage by stage.",
+  "workshopNewOrder": "Book an order",
+  "workshopMoved": "{piece} → {stage}",
+  "@workshopMoved": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopMoveNext": "Tap to move to {stage}",
+  "@workshopMoveNext": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopMoveTo": "Move to…",
+  "workshopOpenOrder": "Open order"
 }

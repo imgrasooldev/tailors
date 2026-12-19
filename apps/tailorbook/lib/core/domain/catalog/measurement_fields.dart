@@ -82,12 +82,22 @@ abstract final class MeasurementFields {
   );
   static const armhole = MeasurementField(
     'armhole',
-    LocalizedText('Armhole', ur: 'بغل / آرم ہول', ar: 'فتحة الإبط', hi: 'आर्महोल'),
+    LocalizedText(
+      'Armhole',
+      ur: 'بغل / آرم ہول',
+      ar: 'فتحة الإبط',
+      hi: 'आर्महोल',
+    ),
     BodyRegion.arm,
   );
   static const sleeveLength = MeasurementField(
     'sleeve_length',
-    LocalizedText('Sleeve length', ur: 'آستین لمبائی', ar: 'طول الكم', hi: 'आस्तीन'),
+    LocalizedText(
+      'Sleeve length',
+      ur: 'آستین لمبائی',
+      ar: 'طول الكم',
+      hi: 'आस्तीन',
+    ),
     BodyRegion.arm,
     hint: LocalizedText('Shoulder point to wrist'),
   );
@@ -124,23 +134,41 @@ abstract final class MeasurementFields {
   );
   static const fullLength = MeasurementField(
     'full_length',
-    LocalizedText('Full length', ur: 'پوری لمبائی', ar: 'الطول الكامل', hi: 'पूरी लंबाई'),
+    LocalizedText(
+      'Full length',
+      ur: 'پوری لمبائی',
+      ar: 'الطول الكامل',
+      hi: 'पूरी लंबाई',
+    ),
     BodyRegion.length,
     hint: LocalizedText('Shoulder to floor (or desired hem)'),
   );
   static const daman = MeasurementField(
     'daman',
-    LocalizedText('Daman / Hem width', ur: 'دامن / گھیرا', ar: 'عرض الذيل', hi: 'घेरा'),
+    LocalizedText(
+      'Daman / Hem width',
+      ur: 'دامن / گھیرا',
+      ar: 'عرض الذيل',
+      hi: 'घेरा',
+    ),
     BodyRegion.length,
   );
   static const frontNeckDepth = MeasurementField(
     'front_neck_depth',
-    LocalizedText('Front neck depth', ur: 'آگے گلے کی گہرائی', ar: 'عمق الرقبة الأمامي'),
+    LocalizedText(
+      'Front neck depth',
+      ur: 'آگے گلے کی گہرائی',
+      ar: 'عمق الرقبة الأمامي',
+    ),
     BodyRegion.neck,
   );
   static const backNeckDepth = MeasurementField(
     'back_neck_depth',
-    LocalizedText('Back neck depth', ur: 'پیچھے گلے کی گہرائی', ar: 'عمق الرقبة الخلفي'),
+    LocalizedText(
+      'Back neck depth',
+      ur: 'پیچھے گلے کی گہرائی',
+      ar: 'عمق الرقبة الخلفي',
+    ),
     BodyRegion.neck,
   );
   static const shoulderToBust = MeasurementField(
@@ -156,13 +184,23 @@ abstract final class MeasurementFields {
   // Lower body
   static const trouserLength = MeasurementField(
     'trouser_length',
-    LocalizedText('Trouser / Shalwar length', ur: 'شلوار / پاجامہ لمبائی', ar: 'طول البنطال', hi: 'पैंट लंबाई'),
+    LocalizedText(
+      'Trouser / Shalwar length',
+      ur: 'شلوار / پاجامہ لمبائی',
+      ar: 'طول البنطال',
+      hi: 'पैंट लंबाई',
+    ),
     BodyRegion.leg,
     hint: LocalizedText('Waist to ankle (outseam)'),
   );
   static const inseam = MeasurementField(
     'inseam',
-    LocalizedText('Inseam', ur: 'اندرونی لمبائی', ar: 'الدرزة الداخلية', hi: 'इनसीम'),
+    LocalizedText(
+      'Inseam',
+      ur: 'اندرونی لمبائی',
+      ar: 'الدرزة الداخلية',
+      hi: 'इनसीम',
+    ),
     BodyRegion.leg,
   );
   static const thigh = MeasurementField(
@@ -182,7 +220,12 @@ abstract final class MeasurementFields {
   );
   static const bottom = MeasurementField(
     'bottom',
-    LocalizedText('Bottom / Pancha', ur: 'پائنچہ', ar: 'فتحة الساق', hi: 'मोहरी'),
+    LocalizedText(
+      'Bottom / Pancha',
+      ur: 'پائنچہ',
+      ar: 'فتحة الساق',
+      hi: 'मोहरी',
+    ),
     BodyRegion.leg,
   );
   static const frontRise = MeasurementField(
@@ -207,7 +250,11 @@ abstract final class MeasurementFields {
   );
   static const skirtLength = MeasurementField(
     'skirt_length',
-    LocalizedText('Skirt / Lehenga length', ur: 'لہنگا / اسکرٹ لمبائی', hi: 'लहंगा लंबाई'),
+    LocalizedText(
+      'Skirt / Lehenga length',
+      ur: 'لہنگا / اسکرٹ لمبائی',
+      hi: 'लहंगा लंबाई',
+    ),
     BodyRegion.leg,
   );
   static const jacketLength = MeasurementField(

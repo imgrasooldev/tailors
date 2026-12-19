@@ -468,6 +468,286 @@ class AppLocalizationsUr extends AppLocalizations {
       'ٹیسٹ کریش رپورٹ بھیج دی (اگر کریش رپورٹس آن ہیں)';
 
   @override
+  String get businessSectionTitle => 'کاروبار';
+
+  @override
+  String get businessProfileTitle => 'دکان کی معلومات';
+
+  @override
+  String get businessProfileHint => 'نام، رابطہ، کرنسی، رسید';
+
+  @override
+  String get businessProfileSaved => 'دکان کی معلومات محفوظ ہو گئیں';
+
+  @override
+  String get businessCountrySearch => 'ملک یا کرنسی تلاش کریں';
+
+  @override
+  String get businessCurrencySymbol => 'کرنسی کی علامت';
+
+  @override
+  String get businessOrdersSection => 'آرڈر';
+
+  @override
+  String get businessOrderPrefix => 'آرڈر نمبر کا سابقہ';
+
+  @override
+  String businessNextOrder(String number) {
+    return 'اگلا آرڈر: $number';
+  }
+
+  @override
+  String get businessPrefixRequired => 'سابقہ لکھیں، مثلاً TB-';
+
+  @override
+  String get businessDeliveryDays => 'عام ترسیل کا وقت';
+
+  @override
+  String businessDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دن',
+      one: '1 دن',
+      zero: 'اسی دن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessTax => 'ٹیکس';
+
+  @override
+  String get businessTaxHint =>
+      'نئے آرڈرز میں شامل ہوگا۔ نہ ہو تو خالی چھوڑ دیں۔';
+
+  @override
+  String get businessReminderTime => 'روزانہ یاد دہانی';
+
+  @override
+  String get businessReminderHint => 'واجب آرڈرز کی یاد دہانی کب ہو';
+
+  @override
+  String get businessInvoiceSection => 'رسیدیں';
+
+  @override
+  String get businessInvoiceTerms => 'رسید پر شرائط';
+
+  @override
+  String get businessInvoiceTermsHint =>
+      'مثلاً براہ کرم 30 دن کے اندر وصول کریں۔';
+
+  @override
+  String get garmentLibraryTitle => 'لباس اور قیمتیں';
+
+  @override
+  String get garmentLibraryHint =>
+      'قیمتیں طے کریں، چھپائیں، اپنے ڈیزائن شامل کریں';
+
+  @override
+  String garmentLibrarySummary(int total, int hidden) {
+    return '$total لباس · $hidden چھپے ہوئے';
+  }
+
+  @override
+  String get garmentNew => 'نیا لباس';
+
+  @override
+  String garmentFieldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ناپ',
+      one: '1 ناپ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get garmentNoPrice => 'قیمت نہیں';
+
+  @override
+  String get garmentSaved => 'لباس محفوظ ہو گیا';
+
+  @override
+  String get garmentDeleted => 'لباس حذف ہو گیا';
+
+  @override
+  String get garmentDeleteTitle => 'یہ لباس حذف کریں؟';
+
+  @override
+  String get garmentDeleteMessage => 'پرانے آرڈرز کی تفصیل محفوظ رہے گی۔';
+
+  @override
+  String get garmentDetails => 'تفصیل';
+
+  @override
+  String get garmentName => 'لباس کا نام';
+
+  @override
+  String get garmentNameRequired => 'براہ کرم نام لکھیں';
+
+  @override
+  String get garmentCategory => 'قسم';
+
+  @override
+  String get garmentBuiltInHint =>
+      'پہلے سے موجود لباس۔ آپ اس کی قیمت اور اضافی ناپ شامل کر سکتے ہیں۔';
+
+  @override
+  String get garmentPricing => 'قیمت';
+
+  @override
+  String get garmentPrice => 'فی جوڑا سلائی';
+
+  @override
+  String get garmentPriceHint => 'نئے آرڈرز میں خود بخود لگ جائے گی';
+
+  @override
+  String get garmentShowWhenOrdering => 'آرڈر بک کرتے وقت دکھائیں';
+
+  @override
+  String garmentFieldsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ناپ',
+      one: '1 ناپ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get garmentFieldsRequired => 'کم از کم ایک ناپ شامل کریں';
+
+  @override
+  String get garmentAddField => 'ناپ شامل کریں';
+
+  @override
+  String get garmentCreateField => 'نیا ناپ بنائیں';
+
+  @override
+  String get garmentNewFieldName => 'ناپ کا نام';
+
+  @override
+  String get garmentFieldRegion => 'جسم کا حصہ';
+
+  @override
+  String get garmentStylesTitle => 'ڈیزائن کے انتخاب';
+
+  @override
+  String get expensesTitle => 'اخراجات';
+
+  @override
+  String get expensesHint => 'کرایہ، تنخواہیں، سامان';
+
+  @override
+  String get expensesMonthTotal => 'اس ماہ خرچ';
+
+  @override
+  String get expensesEmpty => 'کوئی خرچ درج نہیں';
+
+  @override
+  String get expensesEmptyHint =>
+      'اصل منافع دیکھنے کے لیے کرایہ، تنخواہیں اور سامان درج کریں۔';
+
+  @override
+  String get expenseNew => 'خرچ شامل کریں';
+
+  @override
+  String get expenseEdit => 'خرچ میں ترمیم';
+
+  @override
+  String get expenseAmount => 'رقم';
+
+  @override
+  String get expenseAmountRequired => 'رقم لکھیں';
+
+  @override
+  String get expenseCategory => 'قسم';
+
+  @override
+  String get expenseDate => 'تاریخ';
+
+  @override
+  String get expenseSaved => 'خرچ محفوظ ہو گیا';
+
+  @override
+  String get expenseDeleteTitle => 'یہ خرچ حذف کریں؟';
+
+  @override
+  String get expensePreviousMonth => 'پچھلا مہینہ';
+
+  @override
+  String get expenseNextMonth => 'اگلا مہینہ';
+
+  @override
+  String get reportsTitle => 'رپورٹس';
+
+  @override
+  String get reportsHint => 'آمدنی، اخراجات، منافع، مقبول لباس';
+
+  @override
+  String get reportsThisMonth => 'اس ماہ';
+
+  @override
+  String get reportsLastMonth => 'پچھلے ماہ';
+
+  @override
+  String get reportsLast3Months => '3 ماہ';
+
+  @override
+  String get reportsThisYear => 'اس سال';
+
+  @override
+  String get reportsRevenue => 'وصولی';
+
+  @override
+  String get reportsExpenses => 'اخراجات';
+
+  @override
+  String get reportsProfit => 'منافع';
+
+  @override
+  String get reportsBookedValue => 'آرڈرز کی مالیت';
+
+  @override
+  String get reportsOrdersBooked => 'بک شدہ آرڈر';
+
+  @override
+  String get reportsOrdersDelivered => 'حوالے کیے گئے';
+
+  @override
+  String get reportsOutstanding => 'باقی رقم';
+
+  @override
+  String get reportsPieces => 'جوڑے';
+
+  @override
+  String get reportsTopGarments => 'سب سے زیادہ آرڈر';
+
+  @override
+  String get reportsByMethod => 'ادائیگی کا طریقہ';
+
+  @override
+  String get reportsExpensesByCategory => 'اخراجات بلحاظ قسم';
+
+  @override
+  String get reportsNoOrders => 'اس مدت میں کوئی آرڈر نہیں';
+
+  @override
+  String get reportsNoPayments => 'اس مدت میں کوئی ادائیگی نہیں';
+
+  @override
+  String get reportsExport => 'پی ڈی ایف شیئر کریں';
+
+  @override
+  String get reportsExportFailed => 'پی ڈی ایف نہیں بن سکی';
+
+  @override
+  String get reportsPdfFooter => 'ٹیلر بک سے تیار کردہ — آف لائن';
+
+  @override
   String get navHome => 'ہوم';
 
   @override
@@ -812,4 +1092,1079 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get garmentPickerEmpty => 'کوئی لباس نہیں ملا';
+
+  @override
+  String get customersTitle => 'گاہک';
+
+  @override
+  String customersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count گاہک',
+      one: '1 گاہک',
+      zero: 'ابھی کوئی گاہک نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customersSearchHint => 'نام، فون یا C-کوڈ تلاش کریں';
+
+  @override
+  String get customersFilterAll => 'سب';
+
+  @override
+  String get customersFilterVip => 'VIP';
+
+  @override
+  String get customersFilterBalance => 'بقایا والے';
+
+  @override
+  String get customersNoResults => 'کوئی گاہک نہیں ملا';
+
+  @override
+  String get customersEmptyTitle => 'آپ کی گاہک ڈائری خالی ہے';
+
+  @override
+  String get customersEmptyMessage =>
+      'پہلا گاہک شامل کریں تاکہ اس کا ناپ اور آرڈر محفوظ ہوں۔ سب کچھ اسی فون میں رہتا ہے۔';
+
+  @override
+  String customerOpenOrders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count جاری آرڈر',
+      one: '1 جاری آرڈر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerNew => 'نیا گاہک';
+
+  @override
+  String get customerEdit => 'گاہک میں ترمیم';
+
+  @override
+  String get customerNewFamily => 'خاندان کا نیا فرد';
+
+  @override
+  String get customerEditFamily => 'خاندان کے فرد میں ترمیم';
+
+  @override
+  String get customerSaved => 'گاہک محفوظ ہو گیا';
+
+  @override
+  String get customerDeleted => 'گاہک حذف ہو گیا';
+
+  @override
+  String get customerDeleteTitle => 'یہ گاہک حذف کریں؟';
+
+  @override
+  String get customerDeleteMessage =>
+      'اس کے آرڈر اور ادائیگیاں آپ کے ریکارڈ میں رہیں گی۔';
+
+  @override
+  String get customerNameRequired => 'گاہک کا نام لکھیں';
+
+  @override
+  String get customerPhoneInvalid => 'درست فون نمبر لکھیں';
+
+  @override
+  String get customerEmailInvalid => 'درست ای میل لکھیں';
+
+  @override
+  String customerFamilyOf(String name) {
+    return '$name کا خاندان';
+  }
+
+  @override
+  String get customerSectionContact => 'رابطہ';
+
+  @override
+  String get customerSectionPersonal => 'ذاتی معلومات';
+
+  @override
+  String get customerName => 'پورا نام';
+
+  @override
+  String get customerRelation => 'رشتہ';
+
+  @override
+  String get customerRelationHint => 'بیٹا، بیوی، بھائی…';
+
+  @override
+  String get customerPhone => 'فون نمبر';
+
+  @override
+  String get customerWhatsApp => 'واٹس ایپ نمبر';
+
+  @override
+  String get customerWhatsAppSame => 'اسی نمبر پر واٹس ایپ ہے';
+
+  @override
+  String get customerEmail => 'ای میل';
+
+  @override
+  String get customerAddress => 'پتہ';
+
+  @override
+  String get customerBirthday => 'سالگرہ';
+
+  @override
+  String get customerBirthdayNotSet =>
+      'درج نہیں — مبارکباد بھیجنے کے لیے شامل کریں';
+
+  @override
+  String get customerVip => 'VIP گاہک';
+
+  @override
+  String get customerVipHint => 'ستارے کے ساتھ نمایاں';
+
+  @override
+  String get customerNotesHint => 'پسند، جسم کی ساخت، پسندیدہ ڈیزائن…';
+
+  @override
+  String get customerDuplicateTitle => 'یہ نمبر پہلے سے محفوظ ہے';
+
+  @override
+  String customerDuplicateMessage(String name, String code) {
+    return '$name ($code) کا یہی نمبر ہے۔';
+  }
+
+  @override
+  String get customerDuplicateOpen => 'کھولیں';
+
+  @override
+  String get customerNewOrder => 'نیا آرڈر';
+
+  @override
+  String customerWhatsAppGreeting(String name, String shop) {
+    return 'السلام علیکم $name، میں $shop سے بات کر رہا ہوں۔';
+  }
+
+  @override
+  String get customerMeasure => 'ناپ';
+
+  @override
+  String get customerTotalOrdered => 'کل آرڈر';
+
+  @override
+  String get customerMeasurements => 'ناپ';
+
+  @override
+  String get customerNoMeasurements => 'ابھی کوئی ناپ نہیں۔';
+
+  @override
+  String get customerTakeMeasurements => 'ابھی لیں';
+
+  @override
+  String customerVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ورژن',
+      one: '1 ورژن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get customerUpdateMeasurements => 'ناپ اپ ڈیٹ کریں';
+
+  @override
+  String get customerOrders => 'آرڈرز';
+
+  @override
+  String get customerNoOrders => 'ابھی کوئی آرڈر نہیں۔';
+
+  @override
+  String get customerFamily => 'خاندان';
+
+  @override
+  String get customerAddFamily => 'فرد شامل کریں';
+
+  @override
+  String get customerNoFamily =>
+      'خاندان کے افراد شامل کریں تاکہ سب کے ناپ ایک جگہ رہیں۔';
+
+  @override
+  String get customerAbout => 'تفصیلات';
+
+  @override
+  String get dashboardNewOrder => 'نیا آرڈر';
+
+  @override
+  String get dashboardAtAGlance => 'ایک نظر میں';
+
+  @override
+  String get dashboardDueSoon => 'جلد تیار ہونے والے';
+
+  @override
+  String get dashboardNothingDue => 'اگلے چند دنوں میں کوئی آرڈر واجب نہیں۔';
+
+  @override
+  String get dashboardOverdueTitle => 'تاخیر والے آرڈر';
+
+  @override
+  String get dashboardPipelineTitle => 'ورکشاپ کی صورتحال';
+
+  @override
+  String get dashboardWeekTitle => 'اس ہفتے کی بکنگ';
+
+  @override
+  String dashboardWeekSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اس ہفتے $count آرڈر بک ہوئے',
+      one: 'اس ہفتے 1 آرڈر بک ہوا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboardGoodMorning => 'صبح بخیر';
+
+  @override
+  String get dashboardGoodAfternoon => 'سہ پہر بخیر';
+
+  @override
+  String get dashboardGoodEvening => 'شام بخیر';
+
+  @override
+  String get dashboardOfflineBadge => 'آف لائن چلتی ہے';
+
+  @override
+  String get dashboardNewCustomer => 'گاہک';
+
+  @override
+  String get dashboardMeasure => 'ناپ';
+
+  @override
+  String get dashboardActiveOrders => 'جاری آرڈر';
+
+  @override
+  String get dashboardDueToday => 'آج تیار';
+
+  @override
+  String get dashboardOverdue => 'تاخیر';
+
+  @override
+  String get dashboardReady => 'وصولی کے لیے تیار';
+
+  @override
+  String get dashboardMonthRevenue => 'اس ماہ وصولی';
+
+  @override
+  String get dashboardOutstanding => 'باقی رقم';
+
+  @override
+  String get dashboardStepCustomer => 'گاہک شامل کریں';
+
+  @override
+  String get dashboardStepMeasure => 'ناپ لیں';
+
+  @override
+  String get dashboardStepOrder => 'آرڈر بک کریں';
+
+  @override
+  String get dashboardFirstRunTitle => 'آپ کی دکان تیار ہے';
+
+  @override
+  String get dashboardFirstRunBody =>
+      'پہلے آرڈر تک صرف تین قدم۔ سب کچھ اسی فون پر محفوظ ہوتا ہے۔';
+
+  @override
+  String get dashboardFirstRunAction => 'پہلا گاہک شامل کریں';
+
+  @override
+  String get measureTitle => 'ناپ';
+
+  @override
+  String get measureSaved => 'ناپ محفوظ ہو گیا';
+
+  @override
+  String get measureSave => 'ناپ محفوظ کریں';
+
+  @override
+  String get measureHistory => 'تاریخ';
+
+  @override
+  String get measureMore => 'مزید اختیارات';
+
+  @override
+  String get measureChangeGarment => 'لباس تبدیل کریں';
+
+  @override
+  String get measureClearAll => 'تمام ناپ صاف کریں';
+
+  @override
+  String get measureChooseGarmentTitle => 'کس لباس کا ناپ لینا ہے؟';
+
+  @override
+  String get measureChooseGarmentMessage =>
+      'لباس منتخب کریں تاکہ صرف اسی کے ضروری ناپ نظر آئیں۔';
+
+  @override
+  String get measureChooseGarment => 'لباس منتخب کریں';
+
+  @override
+  String get measureChange => 'تبدیل';
+
+  @override
+  String measureProgress(int filled, int total) {
+    return '$total میں سے $filled مکمل';
+  }
+
+  @override
+  String measureLastTaken(String date) {
+    return 'آخری ناپ $date';
+  }
+
+  @override
+  String measureChangedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ناپ بدلے',
+      one: '1 ناپ بدلا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get measureCopyPrevious => 'پچھلا لیں';
+
+  @override
+  String measureLast(String value) {
+    return 'پچھلا $value';
+  }
+
+  @override
+  String measureTooLarge(String max) {
+    return 'بہت زیادہ (زیادہ سے زیادہ $max)';
+  }
+
+  @override
+  String get measureNeedOne => 'کم از کم ایک ناپ لکھیں۔';
+
+  @override
+  String get measureNotesHint => 'جسم کی ساخت، دائیں بائیں فرق، فٹنگ نوٹس…';
+
+  @override
+  String get measureFit => 'فٹنگ';
+
+  @override
+  String get measureStepDown => 'ایک کم';
+
+  @override
+  String get measureStepUp => 'ایک زیادہ';
+
+  @override
+  String measureSetFraction(String fraction) {
+    return 'کسر $fraction لگائیں';
+  }
+
+  @override
+  String get measureNewVersion => 'نیا ناپ';
+
+  @override
+  String get measureHistoryEmpty => 'اس لباس کا کوئی ناپ محفوظ نہیں۔';
+
+  @override
+  String get measureCompareHint => 'موازنے کے لیے دو ورژن منتخب کریں۔';
+
+  @override
+  String measureVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ورژن',
+      one: '1 ورژن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get measureCompare => 'موازنہ';
+
+  @override
+  String get measureNoChanges => 'کوئی تبدیلی نہیں';
+
+  @override
+  String get measureCurrent => 'موجودہ';
+
+  @override
+  String measureFieldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ناپ',
+      one: '1 ناپ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get measureSelectToCompare => 'موازنے کے لیے منتخب کریں';
+
+  @override
+  String get measureStartFromThis => 'اسی سے نیا شروع کریں';
+
+  @override
+  String get measureDeleteTitle => 'یہ ورژن حذف کریں؟';
+
+  @override
+  String get measureDeleteMessage =>
+      'بک شدہ آرڈرز میں ان ناپوں کی اپنی کاپی محفوظ رہے گی۔';
+
+  @override
+  String get measureShareTitle => 'ناپ شیئر کریں';
+
+  @override
+  String get measureShareWhatsApp => 'واٹس ایپ پر بھیجیں';
+
+  @override
+  String get measureShareWhatsAppHint =>
+      'گاہک کی چیٹ تیار پیغام کے ساتھ کھلے گی';
+
+  @override
+  String get measureShareCopy => 'ٹیکسٹ کاپی کریں';
+
+  @override
+  String get measureSharePdf => 'PDF شیئر کریں';
+
+  @override
+  String get measureCopied => 'کاپی ہو گیا';
+
+  @override
+  String get measurePrintOn => 'پرنٹ کریں';
+
+  @override
+  String get measurePaperA4 => 'A4';
+
+  @override
+  String get measurePaperA5 => 'A5';
+
+  @override
+  String get measurePaperThermal => 'تھرمل 80 ملی میٹر';
+
+  @override
+  String measureShareHeading(String garment) {
+    return '$garment کا ناپ';
+  }
+
+  @override
+  String get measureSheetTitle => 'ناپ';
+
+  @override
+  String get measureSheetCustomer => 'گاہک';
+
+  @override
+  String get measureSheetPhone => 'فون';
+
+  @override
+  String get measureSheetGarment => 'لباس';
+
+  @override
+  String get measureField => 'ناپ';
+
+  @override
+  String get measureValue => 'پیمائش';
+
+  @override
+  String get measurePrevious => 'پچھلا';
+
+  @override
+  String get onboardingDiaryTitle => 'آپ کی درزی ڈائری، اب ڈیجیٹل';
+
+  @override
+  String get onboardingDiaryBody =>
+      'گاہک، ناپ، آرڈر اور ادائیگیاں ایک جگہ — کسی بھی گاہک کا ناپ سیکنڈوں میں تلاش کریں۔';
+
+  @override
+  String get onboardingGarmentsTitle => 'ہر لباس، ہر ڈیزائن';
+
+  @override
+  String get onboardingGarmentsBody =>
+      'شلوار قمیض، کرتا، شیروانی، سوٹ، شرٹ، پتلون، عبایا، لہنگا، اسکول اور دفتری یونیفارم — یا اپنا لباس شامل کریں۔';
+
+  @override
+  String get onboardingOfflineTitle => 'نجی اور آف لائن';
+
+  @override
+  String get onboardingOfflineBody =>
+      'نہ اکاؤنٹ، نہ انٹرنیٹ کی ضرورت۔ آپ کا ڈیٹا اسی فون پر رہتا ہے؛ جب چاہیں فائل میں بیک اپ کریں۔';
+
+  @override
+  String get setupTitle => 'دکان کی ترتیب';
+
+  @override
+  String get setupHeadline => 'اپنی دکان کے بارے میں بتائیں';
+
+  @override
+  String get setupSubtitle =>
+      'یہ رسیدوں اور پیغامات پر نظر آئے گا۔ آپ اسے بعد میں بدل سکتے ہیں۔';
+
+  @override
+  String get setupGuestNote =>
+      'سائن اپ کی ضرورت نہیں۔ سب کچھ آپ کے فون پر رہتا ہے۔';
+
+  @override
+  String get setupShopSection => 'دکان';
+
+  @override
+  String get setupShopName => 'دکان کا نام';
+
+  @override
+  String get setupShopNameHint => 'مثلاً رائل ٹیلرز';
+
+  @override
+  String get setupNameRequired => 'براہ کرم دکان کا نام لکھیں';
+
+  @override
+  String get setupOwnerName => 'مالک کا نام';
+
+  @override
+  String get setupContactSection => 'رابطہ';
+
+  @override
+  String get setupPhone => 'فون';
+
+  @override
+  String get setupWhatsApp => 'واٹس ایپ';
+
+  @override
+  String get setupPhoneInvalid => 'یہ نمبر درست نہیں لگتا';
+
+  @override
+  String get setupAddress => 'پتا';
+
+  @override
+  String get setupRegionSection => 'ملک اور پیمائش';
+
+  @override
+  String get setupCountrySearch => 'ملک یا کرنسی تلاش کریں';
+
+  @override
+  String get setupUnit => 'ناپ کی اکائی';
+
+  @override
+  String get setupSubmit => 'میری دکان کھولیں';
+
+  @override
+  String get ordersTitle => 'آرڈرز';
+
+  @override
+  String get ordersSearchHint => 'نام، فون یا آرڈر نمبر تلاش کریں';
+
+  @override
+  String get ordersFilterActive => 'جاری';
+
+  @override
+  String get ordersFilterReady => 'تیار';
+
+  @override
+  String get ordersFilterOverdue => 'تاخیر شدہ';
+
+  @override
+  String get ordersFilterDelivered => 'ڈیلیور شدہ';
+
+  @override
+  String get ordersFilterCancelled => 'منسوخ';
+
+  @override
+  String get ordersFilterAll => 'تمام';
+
+  @override
+  String get ordersNoResults => 'کوئی آرڈر نہیں ملا';
+
+  @override
+  String get ordersEmptyTitle => 'ابھی کوئی آرڈر نہیں';
+
+  @override
+  String get ordersEmptyMessage =>
+      'اپنا پہلا آرڈر بُک کریں — گاہک، کپڑے، تاریخ، بس۔';
+
+  @override
+  String get orderNew => 'نیا آرڈر';
+
+  @override
+  String get orderEdit => 'آرڈر میں تبدیلی';
+
+  @override
+  String get orderBook => 'آرڈر بُک کریں';
+
+  @override
+  String get orderBooked => 'آرڈر بُک ہو گیا';
+
+  @override
+  String get orderUpdated => 'آرڈر اپ ڈیٹ ہو گیا';
+
+  @override
+  String get orderStepCustomer => 'گاہک';
+
+  @override
+  String get orderStepPieces => 'کپڑے';
+
+  @override
+  String get orderStepDates => 'تاریخیں';
+
+  @override
+  String get orderStepPayment => 'قیمت اور ادائیگی';
+
+  @override
+  String get orderPickCustomer => 'گاہک منتخب کریں';
+
+  @override
+  String get orderPickCustomerHint => 'فہرست میں تلاش کریں یا نیا شامل کریں';
+
+  @override
+  String get orderCustomerRequired => 'پہلے گاہک منتخب کریں';
+
+  @override
+  String get orderSearchCustomer => 'نام، فون یا کوڈ';
+
+  @override
+  String get orderNoCustomerFound => 'کوئی گاہک نہیں ملا';
+
+  @override
+  String get orderQuickAddCustomer => 'نیا گاہک';
+
+  @override
+  String get orderCustomerName => 'نام';
+
+  @override
+  String get orderCustomerNameRequired => 'نام درج کریں';
+
+  @override
+  String get orderCustomerPhone => 'فون';
+
+  @override
+  String get orderCustomerPhoneInvalid => 'فون نمبر چیک کریں';
+
+  @override
+  String get orderChange => 'تبدیل';
+
+  @override
+  String get orderAddFirstPiece => 'کپڑا شامل کریں (سوٹ، شرٹ، پینٹ…)';
+
+  @override
+  String get orderAddPiece => 'ایک اور کپڑا شامل کریں';
+
+  @override
+  String get orderItemsRequired => 'کم از کم ایک کپڑا شامل کریں';
+
+  @override
+  String get orderRemovePiece => 'کپڑا ہٹائیں';
+
+  @override
+  String orderPieceSizesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ناپ',
+      one: '1 ناپ',
+      zero: 'ابھی ناپ نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderPieceStylesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ڈیزائن',
+      one: '1 ڈیزائن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPiecePrice => 'فی کپڑا قیمت';
+
+  @override
+  String get orderQty => 'تعداد';
+
+  @override
+  String get orderQtyLess => 'ایک کم';
+
+  @override
+  String get orderQtyMore => 'ایک زیادہ';
+
+  @override
+  String get orderPieceMeasurements => 'ناپ';
+
+  @override
+  String get orderPieceTakeNew => 'نیا ناپ لیں';
+
+  @override
+  String orderPieceMeasuredOn(String date) {
+    return '$date کے ناپ سے';
+  }
+
+  @override
+  String get orderPieceDesign => 'ڈیزائن';
+
+  @override
+  String get orderPieceFabric => 'کپڑا';
+
+  @override
+  String get orderPieceFabricNotes => 'کپڑے کی تفصیل';
+
+  @override
+  String get orderPieceFabricHint => 'مثلاً 4.5 میٹر سفید واش اینڈ وئیر';
+
+  @override
+  String get orderPieceNotes => 'کٹر کے لیے ہدایات';
+
+  @override
+  String get orderPieceNotesHint => 'اس کپڑے کی کوئی خاص بات';
+
+  @override
+  String get orderPieceSave => 'کپڑا محفوظ کریں';
+
+  @override
+  String get orderDueDate => 'ڈیلیوری کی تاریخ';
+
+  @override
+  String orderDueInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days دن',
+      one: '1 دن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderDueBeforeBooking => 'ڈیلیوری بُکنگ سے پہلے نہیں ہو سکتی';
+
+  @override
+  String get orderTrialDate => 'ٹرائل / فٹنگ';
+
+  @override
+  String get orderTrialNone => 'ٹرائل نہیں';
+
+  @override
+  String get orderBookedOn => 'بُکنگ کی تاریخ';
+
+  @override
+  String get orderExpress => 'ارجنٹ';
+
+  @override
+  String get orderExpressHint => 'جلدی کا کام، قطار سے پہلے';
+
+  @override
+  String get orderSurcharge => 'ارجنٹ چارج';
+
+  @override
+  String get orderDiscount => 'رعایت';
+
+  @override
+  String get orderTax => 'ٹیکس';
+
+  @override
+  String orderTaxLine(String percent) {
+    return 'ٹیکس ($percent%)';
+  }
+
+  @override
+  String get orderSubtotal => 'ذیلی کل';
+
+  @override
+  String get orderAdvance => 'ایڈوانس وصول';
+
+  @override
+  String get orderAdvanceHint => 'پہلی ادائیگی کے طور پر درج ہوگا';
+
+  @override
+  String get orderAmountInvalid => 'رعایت کل رقم سے زیادہ ہے';
+
+  @override
+  String get orderNotes => 'آرڈر نوٹس';
+
+  @override
+  String get orderNotesHint => 'رسید پر نظر آئیں گے';
+
+  @override
+  String get orderPaidInFull => 'مکمل ادا';
+
+  @override
+  String get orderProduction => 'کپڑے اور پیش رفت';
+
+  @override
+  String get orderMoney => 'رقم';
+
+  @override
+  String get orderPayments => 'ادائیگیاں';
+
+  @override
+  String get orderDuplicate => 'دوبارہ آرڈر';
+
+  @override
+  String get orderCancel => 'آرڈر منسوخ کریں';
+
+  @override
+  String get orderCancelTitle => 'یہ آرڈر منسوخ کریں؟';
+
+  @override
+  String get orderCancelMessage =>
+      'یہ ورکشاپ سے ہٹ جائے گا۔ ادائیگیاں محفوظ رہیں گی۔';
+
+  @override
+  String get orderCancelledMessage => 'آرڈر منسوخ ہو گیا';
+
+  @override
+  String get orderDeleteTitle => 'یہ آرڈر حذف کریں؟';
+
+  @override
+  String get orderDeleteMessage =>
+      'آرڈر اور اس کی ادائیگیاں ہمیشہ کے لیے حذف ہو جائیں گی۔';
+
+  @override
+  String get orderDeleted => 'آرڈر حذف ہو گیا';
+
+  @override
+  String get orderMarkDelivered => 'ڈیلیور کر دیا';
+
+  @override
+  String get orderMarkedDelivered => 'ڈیلیور ہو گیا — شکریہ!';
+
+  @override
+  String get orderDeliverWithBalanceTitle => 'بقایا ابھی باقی ہے';
+
+  @override
+  String orderDeliverWithBalanceMessage(String balance) {
+    return '$balance ابھی ادا نہیں ہوئے۔ پھر بھی ڈیلیور کریں؟';
+  }
+
+  @override
+  String orderReminderTitle(String number) {
+    return 'کل ڈیلیوری · $number';
+  }
+
+  @override
+  String orderReminderBody(String name, String pieces) {
+    return '$name — $pieces';
+  }
+
+  @override
+  String get orderReminderAskTitle => 'ڈیلیوری یاد دہانیاں';
+
+  @override
+  String get orderReminderAskMessage =>
+      'ہر ڈیلیوری سے ایک دن پہلے یاد دہانی پائیں تاکہ کوئی آرڈر لیٹ نہ ہو۔ نوٹیفکیشن کی اجازت دیں؟';
+
+  @override
+  String get orderMsgTitle => 'واٹس ایپ پر بھیجیں';
+
+  @override
+  String get orderMsgConfirmLabel => 'آرڈر کی تصدیق';
+
+  @override
+  String get orderMsgReadyLabel => 'تیار ہے';
+
+  @override
+  String get orderMsgPaymentLabel => 'ادائیگی کی یاد دہانی';
+
+  @override
+  String get orderMsgThanksLabel => 'شکریہ';
+
+  @override
+  String orderMsgConfirm(
+    String name,
+    String number,
+    String shop,
+    String pieces,
+    String total,
+    String paid,
+    String balance,
+    String due,
+  ) {
+    return 'السلام علیکم $name،\n$shop پر آپ کا آرڈر $number بُک ہو گیا ہے۔\n$pieces · کل $total\nادا $paid · بقایا $balance\nڈیلیوری: $due';
+  }
+
+  @override
+  String orderMsgReady(String name, String number, String shop) {
+    return 'السلام علیکم $name،\nخوشخبری! آپ کا آرڈر $number $shop پر تیار ہے۔';
+  }
+
+  @override
+  String orderMsgBalanceLine(String balance) {
+    return 'بقایا: $balance';
+  }
+
+  @override
+  String orderMsgPayment(
+    String name,
+    String balance,
+    String number,
+    String shop,
+  ) {
+    return 'السلام علیکم $name،\nیاد دہانی: آرڈر $number پر $balance باقی ہیں۔\n— $shop';
+  }
+
+  @override
+  String orderMsgThanks(String name, String shop, String number) {
+    return '$name، $shop کا انتخاب کرنے کا شکریہ! امید ہے آرڈر $number آپ کو پسند آئے گا۔';
+  }
+
+  @override
+  String get paymentReceive => 'وصول کریں';
+
+  @override
+  String get paymentReceiveTitle => 'ادائیگی وصول کریں';
+
+  @override
+  String get paymentRefund => 'واپسی';
+
+  @override
+  String get paymentRefundTitle => 'رقم واپس کریں';
+
+  @override
+  String paymentBalanceHint(String balance) {
+    return 'بقایا $balance';
+  }
+
+  @override
+  String get paymentAmount => 'رقم';
+
+  @override
+  String get paymentAmountRequired => 'رقم درج کریں';
+
+  @override
+  String get paymentFull => 'پورا بقایا';
+
+  @override
+  String get paymentHalf => 'آدھا';
+
+  @override
+  String get paymentMethod => 'ادائیگی کا طریقہ';
+
+  @override
+  String get paymentNote => 'نوٹ';
+
+  @override
+  String get paymentSave => 'ادائیگی محفوظ کریں';
+
+  @override
+  String get paymentRefundSave => 'واپسی محفوظ کریں';
+
+  @override
+  String get paymentSaved => 'ادائیگی محفوظ ہو گئی';
+
+  @override
+  String get paymentDeleted => 'ادائیگی حذف ہو گئی';
+
+  @override
+  String get paymentDeleteTitle => 'یہ ادائیگی حذف کریں؟';
+
+  @override
+  String paymentDeleteMessage(String amount) {
+    return '$amount اس آرڈر سے ہٹا دیے جائیں گے۔';
+  }
+
+  @override
+  String get invoiceTitle => 'رسید';
+
+  @override
+  String get invoiceShare => 'پی ڈی ایف شیئر کریں';
+
+  @override
+  String get invoiceShareHint => 'واٹس ایپ، ای میل یا محفوظ کریں';
+
+  @override
+  String get invoicePrintA4 => 'A4 پرنٹ';
+
+  @override
+  String get invoicePrintA5 => 'A5 پرنٹ';
+
+  @override
+  String get invoicePrintThermal => 'رسید پرنٹ (80 ملی میٹر)';
+
+  @override
+  String get invoiceFailed => 'رسید نہیں بن سکی';
+
+  @override
+  String get invoiceBillTo => 'بنام';
+
+  @override
+  String get invoiceBooked => 'بُکنگ';
+
+  @override
+  String get invoiceTrial => 'ٹرائل';
+
+  @override
+  String get invoiceDelivery => 'ڈیلیوری';
+
+  @override
+  String get invoiceItem => 'آئٹم';
+
+  @override
+  String get invoiceQty => 'تعداد';
+
+  @override
+  String get invoiceRate => 'ریٹ';
+
+  @override
+  String get invoiceAmount => 'رقم';
+
+  @override
+  String get invoicePayments => 'ادائیگیاں';
+
+  @override
+  String get invoiceTerms => 'شرائط';
+
+  @override
+  String get invoiceThanks => 'آپ کے آرڈر کا شکریہ!';
+
+  @override
+  String get invoiceToken => 'وصولی ٹوکن';
+
+  @override
+  String get workshopTitle => 'ورکشاپ';
+
+  @override
+  String get workshopInWorkshop => 'ورکشاپ میں';
+
+  @override
+  String get workshopDueToday => 'آج ڈیلیوری';
+
+  @override
+  String get workshopOverdue => 'تاخیر شدہ';
+
+  @override
+  String get workshopColumnEmpty => 'یہاں کچھ نہیں — کپڑا یہاں چھوڑیں';
+
+  @override
+  String get workshopEmptyTitle => 'ورکشاپ خالی ہے';
+
+  @override
+  String get workshopEmptyMessage =>
+      'نئے آرڈرز کے کپڑے یہاں مرحلہ وار نظر آئیں گے۔';
+
+  @override
+  String get workshopNewOrder => 'آرڈر بُک کریں';
+
+  @override
+  String workshopMoved(String piece, String stage) {
+    return '$piece ← $stage';
+  }
+
+  @override
+  String workshopMoveNext(String stage) {
+    return '$stage پر لے جانے کے لیے ٹیپ کریں';
+  }
+
+  @override
+  String get workshopMoveTo => 'منتقل کریں…';
+
+  @override
+  String get workshopOpenOrder => 'آرڈر کھولیں';
 }

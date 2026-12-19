@@ -20,22 +20,18 @@ void main() {
     }
   }
 
-  testWidgets('first launch → onboarding → write a note', (tester) async {
+  testWidgets('first launch → shop setup → home', (tester) async {
     await app.main();
     await settle(tester);
 
     if (find.text('Skip').evaluate().isNotEmpty) {
       await tester.tap(find.text('Skip'));
       await settle(tester);
+      await tester.enterText(find.byKey(const Key('setup-name')), 'Test Shop');
+      await tester.tap(find.byKey(const Key('setup-submit')));
+      await settle(tester);
     }
 
-    await tester.tap(find.byType(FloatingActionButton));
-    await settle(tester);
-    final title = 'From integration test ${DateTime.now().millisecond}';
-    await tester.enterText(find.byType(TextField).first, title);
-    await tester.tap(find.text('Save'));
-    await settle(tester);
-
-    expect(find.text(title), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
   });
 }

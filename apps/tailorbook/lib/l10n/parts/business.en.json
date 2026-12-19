@@ -1,0 +1,122 @@
+{
+  "businessSectionTitle": "Business",
+  "businessProfileTitle": "Shop profile",
+  "businessProfileHint": "Name, contact, currency, invoices",
+  "businessProfileSaved": "Shop profile saved",
+  "businessCountrySearch": "Search country or currency",
+  "businessCurrencySymbol": "Currency symbol",
+  "businessOrdersSection": "Orders",
+  "businessOrderPrefix": "Order number prefix",
+  "businessNextOrder": "Next order: {number}",
+  "@businessNextOrder": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "businessPrefixRequired": "Enter a prefix, e.g. TB-",
+  "businessDeliveryDays": "Usual delivery time",
+  "businessDays": "{count, plural, =0{Same day} =1{1 day} other{{count} days}}",
+  "@businessDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessTax": "Tax",
+  "businessTaxHint": "Added to new orders. Leave empty for none.",
+  "businessReminderTime": "Daily reminder",
+  "businessReminderHint": "When to remind you about due orders",
+  "businessInvoiceSection": "Invoices",
+  "businessInvoiceTerms": "Terms printed on invoices",
+  "businessInvoiceTermsHint": "e.g. Please collect within 30 days.",
+  "garmentLibraryTitle": "Garments and prices",
+  "garmentLibraryHint": "Set prices, hide items, add your own designs",
+  "garmentLibrarySummary": "{total} garments · {hidden} hidden",
+  "@garmentLibrarySummary": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "hidden": {
+        "type": "int"
+      }
+    }
+  },
+  "garmentNew": "New garment",
+  "garmentFieldCount": "{count, plural, =1{1 measurement} other{{count} measurements}}",
+  "@garmentFieldCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "garmentNoPrice": "No price",
+  "garmentSaved": "Garment saved",
+  "garmentDeleted": "Garment deleted",
+  "garmentDeleteTitle": "Delete this garment?",
+  "garmentDeleteMessage": "Existing orders keep their details.",
+  "garmentDetails": "Details",
+  "garmentName": "Garment name",
+  "garmentNameRequired": "Please enter a name",
+  "garmentCategory": "Category",
+  "garmentBuiltInHint": "Built-in garment. You can set its price and add measurements.",
+  "garmentPricing": "Price",
+  "garmentPrice": "Stitching price per piece",
+  "garmentPriceHint": "Filled in automatically on new orders",
+  "garmentShowWhenOrdering": "Show when booking orders",
+  "garmentFieldsTitle": "{count, plural, =1{1 measurement} other{{count} measurements}}",
+  "@garmentFieldsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "garmentFieldsRequired": "Add at least one measurement",
+  "garmentAddField": "Add measurement",
+  "garmentCreateField": "Create a new measurement",
+  "garmentNewFieldName": "Measurement name",
+  "garmentFieldRegion": "Body area",
+  "garmentStylesTitle": "Design options",
+  "expensesTitle": "Expenses",
+  "expensesHint": "Rent, salaries, materials",
+  "expensesMonthTotal": "Spent this month",
+  "expensesEmpty": "No expenses recorded",
+  "expensesEmptyHint": "Track rent, salaries and materials to see your real profit.",
+  "expenseNew": "Add expense",
+  "expenseEdit": "Edit expense",
+  "expenseAmount": "Amount",
+  "expenseAmountRequired": "Enter an amount",
+  "expenseCategory": "Category",
+  "expenseDate": "Date",
+  "expenseSaved": "Expense saved",
+  "expenseDeleteTitle": "Delete this expense?",
+  "expensePreviousMonth": "Previous month",
+  "expenseNextMonth": "Next month",
+  "reportsTitle": "Reports",
+  "reportsHint": "Income, expenses, profit, best sellers",
+  "reportsThisMonth": "This month",
+  "reportsLastMonth": "Last month",
+  "reportsLast3Months": "3 months",
+  "reportsThisYear": "This year",
+  "reportsRevenue": "Collected",
+  "reportsExpenses": "Expenses",
+  "reportsProfit": "Profit",
+  "reportsBookedValue": "Orders value",
+  "reportsOrdersBooked": "Orders booked",
+  "reportsOrdersDelivered": "Delivered",
+  "reportsOutstanding": "Still to collect",
+  "reportsPieces": "Pieces",
+  "reportsTopGarments": "Most ordered",
+  "reportsByMethod": "Payments by method",
+  "reportsExpensesByCategory": "Expenses by category",
+  "reportsNoOrders": "No orders in this period",
+  "reportsNoPayments": "No payments in this period",
+  "reportsExport": "Share as PDF",
+  "reportsExportFailed": "Couldn't create the PDF",
+  "reportsPdfFooter": "Made with TailorBook — works offline"
+}
