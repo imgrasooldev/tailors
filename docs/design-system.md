@@ -3,7 +3,7 @@
 ## Re-brand in one line
 
 ```dart
-// apps/template_app/lib/app/app.dart
+// apps/tailorbook/lib/app/app.dart
 static const _theme = AppTheme(seedColor: Color(0xFF00897B), fontFamily: 'Inter');
 ```
 

@@ -27,7 +27,7 @@ jobs:
         run: dart format --set-exit-if-changed packages apps
 
       - name: Generated code is up to date
-        working-directory: apps/template_app
+        working-directory: apps/tailorbook
         run: |
           dart run build_runner build
           flutter gen-l10n
@@ -70,7 +70,7 @@ jobs:
         target: [apk, web]
     defaults:
       run:
-        working-directory: apps/template_app
+        working-directory: apps/tailorbook
     steps:
       - uses: actions/checkout@v5
 
@@ -104,7 +104,7 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        working-directory: apps/template_app
+        working-directory: apps/tailorbook
     steps:
       - uses: actions/checkout@v5
       - uses: kuhnroyal/flutter-fvm-config-action/setup@v3

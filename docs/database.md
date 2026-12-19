@@ -12,7 +12,7 @@
 Drift on the web runs SQLite as WebAssembly. Before the first web build, put
 `sqlite3.wasm` (from the sqlite3 package's GitHub releases) and
 `drift_worker.js` (from drift's releases, same version as `drift` in
-`pubspec.lock`) into `apps/template_app/web/`. Mobile and desktop need nothing.
+`pubspec.lock`) into `apps/tailorbook/web/`. Mobile and desktop need nothing.
 
 ## Adding a table
 

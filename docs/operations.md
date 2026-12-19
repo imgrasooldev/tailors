@@ -17,7 +17,7 @@ if you need side-by-side installs there too.
 
 ## Icons and splash
 
-Replace the three pictures in `apps/template_app/assets/brand/`
+Replace the three pictures in `apps/tailorbook/assets/brand/`
 (`icon.png` 1024², `icon_foreground.png` for Android adaptive icons,
 `splash.png`), then:
 
@@ -40,7 +40,7 @@ The build number always increases — stores refuse to reuse one.
 
 ## Signing (Android)
 
-Create `apps/template_app/android/key.properties` (git-ignored):
+Create `apps/tailorbook/android/key.properties` (git-ignored):
 
 ```properties
 storeFile=upload.jks

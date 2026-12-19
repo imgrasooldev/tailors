@@ -13,7 +13,7 @@ workspace:
   - packages/kit_data
   - packages/kit_ui
   - packages/kit_app
-  - apps/template_app
+  - apps/tailorbook
   - apps/catalog
 
 dev_dependencies:
@@ -50,8 +50,8 @@ melos:
       packageFilters:
         dependsOn: build_runner
     brand:
-      description: App icons (flutter_launcher_icons) + native splash from apps/template_app/assets/brand.
-      run: dart pub global activate flutter_launcher_icons && cd apps/template_app && dart pub global run flutter_launcher_icons -f flutter_launcher_icons.yaml && cd ../.. && dart run tool/brand_splash.dart
+      description: App icons (flutter_launcher_icons) + native splash from apps/tailorbook/assets/brand.
+      run: dart pub global activate flutter_launcher_icons && cd apps/tailorbook && dart pub global run flutter_launcher_icons -f flutter_launcher_icons.yaml && cd ../.. && dart run tool/brand_splash.dart
     version:bump:
       description: "Bump the app version: melos run version:bump -- patch|minor|major"
       run: dart run tool/bump_version.dart

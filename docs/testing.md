@@ -2,7 +2,7 @@
 
 ```bash
 dart run melos run test --no-select     # everything
-cd apps/template_app && flutter test    # one package
+cd apps/tailorbook && flutter test    # one package
 flutter test test/features/notes        # one folder
 ```
 

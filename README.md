@@ -55,7 +55,7 @@ cd my_app
 fvm use                          # pins Flutter 3.50.1 (see .fvmrc) — or use your global Flutter
 flutter pub get                  # one command resolves the whole workspace
 
-cd apps/template_app
+cd apps/tailorbook
 flutter run --dart-define-from-file=env/dev.json
 ```
 
@@ -106,7 +106,7 @@ file per feature** (its module).
 Switch modes by editing one value:
 
 ```json
-// apps/template_app/env/dev.json
+// apps/tailorbook/env/dev.json
 {
   "APP_NAME": "Flutter Kit Dev",
   "APP_ENV": "development",
@@ -125,7 +125,7 @@ offline app can become hybrid later without a data migration.**
 
 ```mermaid
 flowchart TB
-    subgraph APP["apps/template_app"]
+    subgraph APP["apps/tailorbook"]
         direction TB
         CR["lib/app — composition root<br/>DI · router · database · module list"]
         subgraph F["lib/features/(any feature)"]
@@ -263,8 +263,8 @@ extension FailureMessageX on Failure {
 ```bash
 dart pub global activate mason_cli && mason get
 
-mason make feature      --name expense --plural expenses -o apps/template_app/lib/features
-mason make feature_test --name expense --plural expenses -o apps/template_app/test/features
+mason make feature      --name expense --plural expenses -o apps/tailorbook/lib/features
+mason make feature_test --name expense --plural expenses -o apps/tailorbook/test/features
 ```
 
 Then three one-line edits — add `ExpensesModule()` to `app_modules.dart`, add
@@ -420,6 +420,6 @@ and passing repository tests. Walkthrough: [docs/new-feature.md](docs/new-featur
 
 <div align="center">
 
-Built to be copied. Read [`features/notes`](apps/template_app/lib/features/notes) once — every other feature looks the same.
+Built to be copied. Read [`features/notes`](apps/tailorbook/lib/features/notes) once — every other feature looks the same.
 
 </div>

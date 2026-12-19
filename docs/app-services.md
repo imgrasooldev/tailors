@@ -7,7 +7,7 @@ these is either a **feature module** that switches itself on for the right
 data mode, or a **service** the composition root wires per mode.
 
 ```dart
-// apps/template_app/lib/app/app_modules.dart
+// apps/tailorbook/lib/app/app_modules.dart
 const List<FeatureModule> appModules = [
   OnboardingModule(), // every mode
   AuthModule(),       // online + hybrid

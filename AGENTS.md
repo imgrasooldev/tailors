@@ -5,7 +5,7 @@ Rules for anyone — human or AI — changing this repository. Read
 
 ## Before writing code
 
-1. Look at `apps/template_app/lib/features/notes/` — it is the reference
+1. Look at `apps/tailorbook/lib/features/notes/` — it is the reference
    implementation. New code follows its shape and naming.
 2. Search `packages/kit_ui` before creating a widget, and `packages/kit_*`
    before creating a helper. Reuse beats new code.

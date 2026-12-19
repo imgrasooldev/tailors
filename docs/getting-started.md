@@ -27,7 +27,7 @@ mason get             # registers the bricks
 ## 3. Run
 
 ```bash
-cd apps/template_app
+cd apps/tailorbook
 flutter run --dart-define-from-file=env/dev.json
 ```
 
@@ -54,7 +54,7 @@ Individual scripts:
 
 ## 5. Environments
 
-Each file in `apps/template_app/env/` is one build configuration:
+Each file in `apps/tailorbook/env/` is one build configuration:
 
 | Key | Meaning | Example |
 |---|---|---|
@@ -76,7 +76,7 @@ Generated files are committed so the repo analyses cleanly right after clone.
 Regenerate after changing tables or ARB files:
 
 ```bash
-cd apps/template_app
+cd apps/tailorbook
 dart run build_runner build   # Drift
 flutter gen-l10n              # translations
 ```
@@ -89,6 +89,6 @@ CI fails if generated files are out of date.
 |---|---|
 | `resolution: workspace` error | Run `flutter pub get` from the **repo root**, not inside a package |
 | `'package:flutter/material.dart' is deprecated` | Import `package:material_ui/material_ui.dart` |
-| Drift `*.g.dart` missing / stale | `dart run build_runner build` in `apps/template_app` |
+| Drift `*.g.dart` missing / stale | `dart run build_runner build` in `apps/tailorbook` |
 | Web: `sqlite3.wasm` 404 | See [database.md → Web](database.md#web) |
 | `online and hybrid modes need an apiBaseUrl` | Set `API_BASE_URL` in the env file |

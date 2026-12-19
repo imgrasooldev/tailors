@@ -11,14 +11,14 @@ git remote remove origin      # it is your product now
 ```
 
 Keep `packages/` as they are. Rename the app folder if you like
-(`apps/template_app` → `apps/my_product`) and update the path in the root
+(`apps/tailorbook` → `apps/my_product`) and update the path in the root
 `pubspec.yaml` `workspace:` list.
 
 ## 2. Identity
 
 | What | Where |
 |---|---|
-| Dart package name | `apps/<app>/pubspec.yaml` → `name:` (then fix `package:template_app/` imports in `test/`) |
+| Dart package name | `apps/<app>/pubspec.yaml` → `name:` (then fix `package:tailorbook/` imports in `test/`) |
 | Android id | `android/app/build.gradle.kts` → `applicationId`, `namespace` |
 | iOS bundle id | Xcode → Runner → Signing & Capabilities |
 | Display name | `env/*.json` → `APP_NAME`, and `appTitle` in the ARB files |

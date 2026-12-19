@@ -28,7 +28,7 @@ jobs:
       HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
     defaults:
       run:
-        working-directory: apps/template_app
+        working-directory: apps/tailorbook
     steps:
       - uses: actions/checkout@v5
 
@@ -65,22 +65,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: debug-symbols-android
-          path: apps/template_app/build/symbols
+          path: apps/tailorbook/build/symbols
           retention-days: 90
 
       - uses: actions/upload-artifact@v4
         with:
           name: android
           path: |
-            apps/template_app/build/app/outputs/bundle/release/*.aab
-            apps/template_app/build/app/outputs/flutter-apk/*-release.apk
+            apps/tailorbook/build/app/outputs/bundle/release/*.aab
+            apps/tailorbook/build/app/outputs/flutter-apk/*-release.apk
 
   web:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: apps/template_app
+        working-directory: apps/tailorbook
     steps:
       - uses: actions/checkout@v5
       - uses: kuhnroyal/flutter-fvm-config-action/setup@v3
@@ -92,7 +92,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: web
-          path: apps/template_app/web.zip
+          path: apps/tailorbook/web.zip
 
   ios:
     # Unsigned: proves the iOS build works. Sign and upload with Xcode Cloud,
@@ -101,7 +101,7 @@ jobs:
     timeout-minutes: 40
     defaults:
       run:
-        working-directory: apps/template_app
+        working-directory: apps/tailorbook
     steps:
       - uses: actions/checkout@v5
       - uses: kuhnroyal/flutter-fvm-config-action/setup@v3

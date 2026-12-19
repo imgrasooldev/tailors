@@ -34,7 +34,7 @@ Packages under `packages/` are shared by every app built from this kit.
 Never hand-edit `*.g.dart` or `lib/l10n/gen/`. Regenerate and commit:
 
 ```bash
-cd apps/template_app
+cd apps/tailorbook
 dart run build_runner build
 flutter gen-l10n
 ```

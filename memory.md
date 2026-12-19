@@ -11,7 +11,7 @@ Aakhri update: 2026-12-05 — v0.5.0 + fingerprint/face logic (UserVerifier). Pe
 
 ## Dhaancha
 - `packages/`: kit_core (Result, Failure, config, Notifier, RemoteConfig, paging…, Flutter-free), kit_sync (outbox + SyncEngine), kit_network (Dio ApiClient, error mapping), kit_data (Drift, prefs, secure token, backup), kit_ui (design system), kit_app (FeatureModule, bootstrap, platform adapters).
-- `apps/template_app`: misaal app. Har feature ek `FeatureModule`; poori app = `lib/app/app_modules.dart` ki list.
+- `apps/tailorbook`: misaal app. Har feature ek `FeatureModule`; poori app = `lib/app/app_modules.dart` ki list.
 - `apps/catalog`: Widgetbook (kit_ui ke saare widgets), `flutter run -d chrome`.
 - Module khud batata hai kis mode mein on: auth sirf online/hybrid, backup sirf offline, baqi har mode.
 - Module hooks: `enabledIn`, `initialize`, `redirect` (route guard), `routerRefresh`, `settingsSections`, `wrapApp`, `syncAdapters`.
@@ -54,7 +54,7 @@ Aakhri update: 2026-12-05 — v0.5.0 + fingerprint/face logic (UserVerifier). Pe
 - Poora check (CI jaisa): `dart run melos run check --no-select`
 - Coverage: `dart run melos run test:coverage --no-select` phir `dart run melos run coverage --no-select`
 - Drift codegen: `dart run build_runner build` (template_app mein); l10n: `flutter gen-l10n`
-- Icon + splash: `dart run melos run brand` (pictures `apps/template_app/assets/brand/`)
+- Icon + splash: `dart run melos run brand` (pictures `apps/tailorbook/assets/brand/`)
 - Version: `dart run melos run version:bump -- patch|minor|major|build`
 - Chalana: `flutter run --dart-define-from-file=env/dev.json` (dev/staging/prod alag app id + naam, saath install); backend ke baghair online/hybrid: `env/mock.json`
 

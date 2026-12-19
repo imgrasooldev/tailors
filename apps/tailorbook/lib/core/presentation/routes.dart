@@ -1,0 +1,63 @@
+/// Every URL in the app, in one place. Features navigate to each other only
+/// through these, never by importing each other.
+abstract final class AppRoutes {
+  // Tabs
+  static const home = '/home';
+  static const customers = '/customers';
+  static const orders = '/orders';
+  static const workshop = '/workshop';
+  static const more = '/settings';
+
+  // Customers
+  static const customerNew = '/customer/new';
+  static const customerPattern = '/customer/:id';
+  static const customerEditPattern = '/customer/:id/edit';
+  static String customer(String id) => '/customer/$id';
+  static String customerEdit(String id) => '/customer/$id/edit';
+
+  /// New family member under [headId].
+  static String familyMemberNew(String headId) =>
+      '$customerNew?familyOf=$headId';
+
+  // Measurements
+  static const measurementNewPattern = '/measure/:customerId';
+  static const measurementHistoryPattern = '/measure/:customerId/history';
+
+  /// Take measurements. [garmentKey] preselects the garment; [fromId] starts
+  /// from that older version ("copy previous").
+  static String measurementNew(
+    String customerId, {
+    String? garmentKey,
+    String? fromId,
+  }) => Uri(
+    path: '/measure/$customerId',
+    queryParameters: {
+      'garment': ?garmentKey,
+      'from': ?fromId,
+    },
+  ).toString();
+
+  static String measurementHistory(String customerId, String garmentKey) =>
+      '/measure/$customerId/history?garment=$garmentKey';
+
+  // Orders
+  static const orderNewPath = '/order/new';
+  static const orderPattern = '/order/:id';
+  static const orderEditPattern = '/order/:id/edit';
+  static String orderNew({String? customerId}) => Uri(
+    path: orderNewPath,
+    queryParameters: {'customer': ?customerId},
+  ).toString();
+  static String order(String id) => '/order/$id';
+  static String orderEdit(String id) => '/order/$id/edit';
+
+  // Settings / business
+  static const businessProfile = '/settings/business';
+  static const garmentLibrary = '/settings/garments';
+  static const garmentEditPattern = '/settings/garments/:key';
+  static String garmentEdit(String key) =>
+      '/settings/garments/${Uri.encodeComponent(key)}';
+  static const garmentNew = '/settings/garments/new';
+  static const expenses = '/settings/expenses';
+  static const reports = '/settings/reports';
+}

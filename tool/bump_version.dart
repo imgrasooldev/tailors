@@ -1,4 +1,4 @@
-// Bumps the app version in apps/template_app/pubspec.yaml.
+// Bumps the app version in apps/tailorbook/pubspec.yaml.
 //
 //   dart run tool/bump_version.dart patch   1.2.3+7 → 1.2.4+8
 //   dart run tool/bump_version.dart minor   1.2.3+7 → 1.3.0+8
@@ -8,7 +8,7 @@
 // The build number always goes up: the stores refuse to reuse one.
 import 'dart:io';
 
-const _pubspec = 'apps/template_app/pubspec.yaml';
+const _pubspec = 'apps/tailorbook/pubspec.yaml';
 
 void main(List<String> args) {
   final part = args.isEmpty ? 'patch' : args.first;

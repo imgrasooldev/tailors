@@ -19,7 +19,7 @@ code per entity. REST and sync share one store, so a note saved over REST is
 pulled by sync too. Nothing leaves the device (`https://mock.invalid`).
 
 ```bash
-cd apps/template_app
+cd apps/tailorbook
 flutter run --dart-define-from-file=env/mock.json   # hybrid + mock server
 ```
 

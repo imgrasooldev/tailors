@@ -7,7 +7,7 @@ import 'dart:io';
 
 import 'package:image/image.dart' as img;
 
-const _app = 'apps/template_app';
+const _app = 'apps/tailorbook';
 
 /// Logical size of the mark on screen, in dp / points.
 const _markSize = 160;

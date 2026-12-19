@@ -5,8 +5,8 @@
 ```sh
 dart pub global activate mason_cli
 mason get
-mason make feature --name expense --plural expenses -o apps/template_app/lib/features
-mason make feature_test --name expense --plural expenses -o apps/template_app/test/features
+mason make feature --name expense --plural expenses -o apps/tailorbook/lib/features
+mason make feature_test --name expense --plural expenses -o apps/tailorbook/test/features
 ```
 
 This creates the full `domain / data / presentation` skeleton, a module and a
