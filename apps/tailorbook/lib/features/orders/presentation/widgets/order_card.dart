@@ -91,6 +91,10 @@ class OrderCard extends StatelessWidget {
                   style: context.text.bodyMedium,
                 ),
               ],
+              if (_waitingChips(context) case final chips?) ...[
+                Space.gapSm,
+                chips,
+              ],
               if (order.status.isOpen) ...[
                 Space.gapSm,
                 ClipRRect(
@@ -165,4 +169,44 @@ class OrderCard extends StatelessWidget {
       ),
     );
   }
+
+  /// "Waiting N days" and the rack, for orders ready to collect.
+  Widget? _waitingChips(BuildContext context) {
+    final ready = order.status == OrderStatus.ready;
+    if (!ready && order.rack.isEmpty) return null;
+    final l10n = context.l10n;
+    final days = order.daysWaiting(now);
+    final (bg, fg) = waitingColors(context, days);
+    return Wrap(
+      spacing: Space.xs,
+      runSpacing: Space.xs,
+      children: [
+        if (ready && order.readyAt != null)
+          Pill(
+            label: l10n.orderWaitingDays(days),
+            icon: Icons.hourglass_bottom,
+            background: bg,
+            foreground: fg,
+          ),
+        if (order.rack.isNotEmpty)
+          Pill(
+            label: l10n.orderRackLabel(order.rack),
+            icon: Icons.shelves,
+            background: context.colors.secondaryContainer,
+            foreground: context.colors.onSecondaryContainer,
+          ),
+      ],
+    );
+  }
+}
+
+/// Calm for a few days, amber from a week, red from 15 days.
+(Color, Color) waitingColors(BuildContext context, int days) {
+  final colors = context.colors;
+  final palette = context.palette;
+  return switch (days) {
+    >= 15 => (colors.errorContainer, colors.onErrorContainer),
+    >= 7 => (palette.warning.withValues(alpha: 0.16), palette.warning),
+    _ => (palette.success.withValues(alpha: 0.14), palette.success),
+  };
 }

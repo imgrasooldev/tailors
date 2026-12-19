@@ -490,6 +490,10 @@ class _DatesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final (expressPercent, surchargeIsAuto) = context
+        .select<OrderEditorBloc, (int, bool)>(
+          (b) => (b.state.expressPercent, b.state.surchargeIsAuto),
+        );
     final l10n = context.l10n;
     final shop = context.shop;
     final bloc = context.read<OrderEditorBloc>();
@@ -597,13 +601,13 @@ class _DatesSection extends StatelessWidget {
             title: Text(l10n.orderExpress),
             subtitle: Text(l10n.orderExpressHint),
             value: draft.isExpress,
-            onChanged: (v) => bloc.add(
-              OrderEditorTermsChanged(isExpress: v, surcharge: v ? null : 0),
-            ),
+            onChanged: (v) => bloc.add(OrderEditorTermsChanged(isExpress: v)),
           ),
           AnimatedSize(
             duration: const Duration(milliseconds: 200),
-            child: draft.isExpress
+            // A surcharge the tailor typed stays visible even without
+            // express, so no charge is ever hidden.
+            child: draft.isExpress || draft.surcharge > 0
                 ? Padding(
                     padding: const EdgeInsets.fromLTRB(
                       Space.md,
@@ -612,10 +616,22 @@ class _DatesSection extends StatelessWidget {
                       Space.md,
                     ),
                     child: MoneyField(
-                      label: l10n.orderSurcharge,
+                      key: const Key('order-surcharge'),
+                      label: surchargeIsAuto
+                          ? '${l10n.orderSurcharge} · '
+                                '${l10n.orderExpressAuto(expressPercent)}'
+                          : l10n.orderSurcharge,
+                      helperText: surchargeIsAuto
+                          ? l10n.orderExpressAutoHint
+                          : null,
                       value: draft.surcharge,
-                      onChanged: (v) =>
-                          bloc.add(OrderEditorTermsChanged(surcharge: v)),
+                      onChanged: (v) {
+                        // The field echoes outside changes back; only a
+                        // real edit takes the surcharge over.
+                        if (v != draft.surcharge) {
+                          bloc.add(OrderEditorTermsChanged(surcharge: v));
+                        }
+                      },
                     ),
                   )
                 : const SizedBox(width: double.infinity),

@@ -16,6 +16,8 @@ class OrderEditorState extends Equatable {
     this.customer,
     this.defaultDeliveryDays = 7,
     this.dueDayOrders = 0,
+    this.expressPercent = 0,
+    this.surchargeIsAuto = false,
     this.fieldErrors = const {},
     this.failure,
     this.saved,
@@ -28,6 +30,17 @@ class OrderEditorState extends Equatable {
 
   /// Other open orders already due on the chosen delivery day.
   final int dueDayOrders;
+
+  /// The shop's express surcharge, % of the subtotal (0 = none).
+  final int expressPercent;
+
+  /// The surcharge is the one express added, not typed by the tailor:
+  /// it follows the pieces and goes away with express.
+  final bool surchargeIsAuto;
+
+  /// The surcharge express adds for [subtotal].
+  int expressSurchargeFor(int subtotal) =>
+      (subtotal * expressPercent / 100).round();
 
   /// Field → `OrderDraft` error code.
   final Map<String, String> fieldErrors;
@@ -53,6 +66,8 @@ class OrderEditorState extends Equatable {
     Customer? customer,
     int? defaultDeliveryDays,
     int? dueDayOrders,
+    int? expressPercent,
+    bool? surchargeIsAuto,
     Map<String, String>? fieldErrors,
     Failure? failure,
     Order? saved,
@@ -62,6 +77,8 @@ class OrderEditorState extends Equatable {
     customer: customer ?? this.customer,
     defaultDeliveryDays: defaultDeliveryDays ?? this.defaultDeliveryDays,
     dueDayOrders: dueDayOrders ?? this.dueDayOrders,
+    expressPercent: expressPercent ?? this.expressPercent,
+    surchargeIsAuto: surchargeIsAuto ?? this.surchargeIsAuto,
     fieldErrors: fieldErrors ?? this.fieldErrors,
     failure: failure,
     saved: saved ?? this.saved,
@@ -74,6 +91,8 @@ class OrderEditorState extends Equatable {
     customer,
     defaultDeliveryDays,
     dueDayOrders,
+    expressPercent,
+    surchargeIsAuto,
     fieldErrors,
     failure,
     saved,

@@ -6,12 +6,16 @@ import 'package:kit_core/kit_core.dart';
 
 import '../../core/presentation/routes.dart';
 import '../../l10n/l10n.dart';
+import 'data/register_files.dart';
+import 'domain/import/register_importer.dart';
 import 'presentation/expenses/expenses_cubit.dart';
 import 'presentation/expenses/expenses_page.dart';
 import 'presentation/garments/garment_editor_cubit.dart';
 import 'presentation/garments/garment_editor_page.dart';
 import 'presentation/garments/garment_library_cubit.dart';
 import 'presentation/garments/garment_library_page.dart';
+import 'presentation/import/import_register_cubit.dart';
+import 'presentation/import/import_register_page.dart';
 import 'presentation/profile/business_profile_cubit.dart';
 import 'presentation/profile/business_profile_page.dart';
 import 'presentation/reports/reports_cubit.dart';
@@ -33,6 +37,13 @@ class BusinessModule extends FeatureModule {
     ..registerFactory(() => ExpensesCubit(di(), di()))
     ..registerFactory(
       () => ReportsCubit(orders: di(), expenses: di(), clock: di()),
+    )
+    ..registerLazySingleton<RegisterFiles>(PlatformRegisterFiles.new)
+    ..registerFactory(
+      () => ImportRegisterCubit(
+        di(),
+        RegisterImporter(customers: di(), measurements: di()),
+      ),
     );
 
   @override
@@ -73,6 +84,13 @@ class BusinessModule extends FeatureModule {
       builder: (context, state) => BlocProvider(
         create: (_) => di<ExpensesCubit>()..start(),
         child: const ExpensesPage(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.importRegister,
+      builder: (context, state) => BlocProvider(
+        create: (_) => di<ImportRegisterCubit>(),
+        child: const ImportRegisterPage(),
       ),
     ),
     GoRoute(

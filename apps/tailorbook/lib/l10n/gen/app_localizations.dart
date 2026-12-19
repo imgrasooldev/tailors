@@ -1418,6 +1418,240 @@ abstract class AppLocalizations {
   /// **'Made with TailorBook — works offline'**
   String get reportsPdfFooter;
 
+  /// No description provided for @businessExpressPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Express surcharge'**
+  String get businessExpressPercent;
+
+  /// No description provided for @businessExpressPercentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Added automatically to express orders, as % of the stitching price. 0 = off.'**
+  String get businessExpressPercentHint;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Excel / CSV'**
+  String get importTitle;
+
+  /// No description provided for @importHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your old customer register in'**
+  String get importHint;
+
+  /// No description provided for @importIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your register with you'**
+  String get importIntroTitle;
+
+  /// No description provided for @importIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Names, phone numbers and measurements come straight in from a spreadsheet. The file stays on your phone.'**
+  String get importIntroBody;
+
+  /// No description provided for @importStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'In Excel or Google Sheets, save the sheet as CSV (UTF-8).'**
+  String get importStep1;
+
+  /// No description provided for @importStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the file here.'**
+  String get importStep2;
+
+  /// No description provided for @importStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what each column is, then import.'**
+  String get importStep3;
+
+  /// No description provided for @importPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose CSV file'**
+  String get importPick;
+
+  /// No description provided for @importTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a sample file'**
+  String get importTemplate;
+
+  /// No description provided for @importUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be read. Save it as CSV and try again.'**
+  String get importUnreadable;
+
+  /// No description provided for @importEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The file needs a header row and at least one customer.'**
+  String get importEmpty;
+
+  /// No description provided for @importRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row} other{{count} rows}}'**
+  String importRows(int count);
+
+  /// No description provided for @importChangeFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Change file'**
+  String get importChangeFile;
+
+  /// No description provided for @importGarment.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements are for'**
+  String get importGarment;
+
+  /// No description provided for @importGarmentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No measurements'**
+  String get importGarmentNone;
+
+  /// No description provided for @importGarmentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns named like a measurement (Chest, Waist…) are saved for this garment.'**
+  String get importGarmentHint;
+
+  /// No description provided for @importColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get importColumns;
+
+  /// No description provided for @importColumnSample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. {sample}'**
+  String importColumnSample(String sample);
+
+  /// No description provided for @importIgnore.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this column'**
+  String get importIgnore;
+
+  /// No description provided for @importNeedsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which column has the customer names.'**
+  String get importNeedsName;
+
+  /// No description provided for @importPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get importPreview;
+
+  /// No description provided for @importMeasurementsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 measurement} other{{count} measurements}}'**
+  String importMeasurementsCount(int count);
+
+  /// No description provided for @importAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Import 1 customer} other{Import {count} customers}}'**
+  String importAction(int count);
+
+  /// No description provided for @importProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing {done} of {total}…'**
+  String importProgress(int done, int total);
+
+  /// No description provided for @importDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished'**
+  String get importDoneTitle;
+
+  /// No description provided for @importDoneImported.
+  ///
+  /// In en, this message translates to:
+  /// **'New customers'**
+  String get importDoneImported;
+
+  /// No description provided for @importDoneDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your book (same phone)'**
+  String get importDoneDuplicates;
+
+  /// No description provided for @importDoneEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped, no name'**
+  String get importDoneEmpty;
+
+  /// No description provided for @importDoneFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be saved'**
+  String get importDoneFailed;
+
+  /// No description provided for @importDoneMeasurements.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement records'**
+  String get importDoneMeasurements;
+
+  /// No description provided for @importViewCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'View customers'**
+  String get importViewCustomers;
+
+  /// No description provided for @importAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Import another file'**
+  String get importAnother;
+
+  /// No description provided for @importColName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get importColName;
+
+  /// No description provided for @importColPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get importColPhone;
+
+  /// No description provided for @importColWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get importColWhatsApp;
+
+  /// No description provided for @importColAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get importColAddress;
+
+  /// No description provided for @importColNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get importColNotes;
+
   /// No description provided for @navHome.
   ///
   /// In en, this message translates to:
@@ -2621,6 +2855,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back up now'**
   String get dashboardBackupAction;
+
+  /// No description provided for @dashboardOldestWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'oldest {days}d'**
+  String dashboardOldestWaiting(int days);
 
   /// No description provided for @measureTitle.
   ///
@@ -4034,6 +4274,636 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No other orders due that day} =1{1 order already due that day} other{{count} orders already due that day}}'**
   String orderEditorDayLoad(int count);
 
+  /// No description provided for @orderWaitingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Ready today} =1{Waiting 1 day} other{Waiting {days} days}}'**
+  String orderWaitingDays(int days);
+
+  /// No description provided for @orderRackLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rack {rack}'**
+  String orderRackLabel(String rack);
+
+  /// No description provided for @ordersWaitingBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 order waiting to be collected} other{{count} orders waiting to be collected}}'**
+  String ordersWaitingBanner(int count);
+
+  /// No description provided for @ordersWaitingBannerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for {days}+ days. Uncollected clothes keep your money stuck.'**
+  String ordersWaitingBannerHint(int days);
+
+  /// No description provided for @ordersWaitingBannerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reminders'**
+  String get ordersWaitingBannerAction;
+
+  /// No description provided for @ordersWaitingSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be collected'**
+  String get ordersWaitingSheetTitle;
+
+  /// No description provided for @ordersWaitingSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each button opens WhatsApp with a polite pickup reminder. You tap send.'**
+  String get ordersWaitingSheetHint;
+
+  /// No description provided for @orderRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind'**
+  String get orderRemind;
+
+  /// No description provided for @orderReminded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get orderReminded;
+
+  /// No description provided for @orderMsgPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam o Alaikum {name},\nA gentle reminder: your order {number} has been ready at {shop} for {days} days. Please collect it at your convenience.'**
+  String orderMsgPickup(String name, String number, String shop, int days);
+
+  /// No description provided for @orderSetRack.
+  ///
+  /// In en, this message translates to:
+  /// **'Set rack'**
+  String get orderSetRack;
+
+  /// No description provided for @orderRackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rack / shelf'**
+  String get orderRackTitle;
+
+  /// No description provided for @orderRackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. B-12'**
+  String get orderRackHint;
+
+  /// No description provided for @orderRackHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the finished clothes are kept, so anyone can find them at pickup.'**
+  String get orderRackHelp;
+
+  /// No description provided for @orderRackRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently used'**
+  String get orderRackRecent;
+
+  /// No description provided for @orderRackClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear rack'**
+  String get orderRackClear;
+
+  /// No description provided for @orderRackSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Rack saved'**
+  String get orderRackSaved;
+
+  /// No description provided for @orderKarigar.
+  ///
+  /// In en, this message translates to:
+  /// **'Karigar: {name}'**
+  String orderKarigar(String name);
+
+  /// No description provided for @orderExpressAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Express +{percent}%'**
+  String orderExpressAuto(int percent);
+
+  /// No description provided for @orderExpressAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Express charge added automatically. Edit it if needed.'**
+  String get orderExpressAutoHint;
+
+  /// No description provided for @workersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Karigars'**
+  String get workersTitle;
+
+  /// No description provided for @workersSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get workersSectionTitle;
+
+  /// No description provided for @workersMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Karigars & wages'**
+  String get workersMoreTitle;
+
+  /// No description provided for @workersMoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Piece rates, advances and pay slips'**
+  String get workersMoreHint;
+
+  /// No description provided for @workersAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add karigar'**
+  String get workersAdd;
+
+  /// No description provided for @workersTotalPayable.
+  ///
+  /// In en, this message translates to:
+  /// **'Total to pay'**
+  String get workersTotalPayable;
+
+  /// No description provided for @workersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No karigars} =1{1 karigar} other{{count} karigars}}'**
+  String workersCount(int count);
+
+  /// No description provided for @workersAdvanceOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} out as advance'**
+  String workersAdvanceOut(String amount);
+
+  /// No description provided for @workersEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay karigars by the piece'**
+  String get workersEmptyTitle;
+
+  /// No description provided for @workersEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your karigars with a rate for each garment. Assign pieces on the workshop board — every stitched piece adds to their wages and advances are subtracted for you.'**
+  String get workersEmptyMessage;
+
+  /// No description provided for @workerToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to pay'**
+  String workerToPay(String amount);
+
+  /// No description provided for @workerAdvanceBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance {amount}'**
+  String workerAdvanceBalance(String amount);
+
+  /// No description provided for @workerSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get workerSettled;
+
+  /// No description provided for @workerInHandCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in hand'**
+  String workerInHandCount(int count);
+
+  /// No description provided for @workerDoneCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} done'**
+  String workerDoneCount(int count);
+
+  /// No description provided for @workerInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get workerInactive;
+
+  /// No description provided for @workerNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New karigar'**
+  String get workerNew;
+
+  /// No description provided for @workerEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit karigar'**
+  String get workerEdit;
+
+  /// No description provided for @workerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get workerName;
+
+  /// No description provided for @workerNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the karigar\'s name'**
+  String get workerNameRequired;
+
+  /// No description provided for @workerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get workerPhone;
+
+  /// No description provided for @workerSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill'**
+  String get workerSkill;
+
+  /// No description provided for @workerSkillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Shalwar kameez, waistcoat'**
+  String get workerSkillHint;
+
+  /// No description provided for @workerActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get workerActive;
+
+  /// No description provided for @workerActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive karigars are not offered when assigning work'**
+  String get workerActiveHint;
+
+  /// No description provided for @workerNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get workerNotes;
+
+  /// No description provided for @workerDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get workerDetailsTitle;
+
+  /// No description provided for @workerRatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates per piece'**
+  String get workerRatesTitle;
+
+  /// No description provided for @workerRatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in when you assign a piece. Leave blank for garments they don\'t make.'**
+  String get workerRatesHint;
+
+  /// No description provided for @workerRateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates can\'t be negative'**
+  String get workerRateInvalid;
+
+  /// No description provided for @workerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Karigar saved'**
+  String get workerSaved;
+
+  /// No description provided for @workerDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Karigar removed'**
+  String get workerDeleted;
+
+  /// No description provided for @workerDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this karigar?'**
+  String get workerDeleteTitle;
+
+  /// No description provided for @workerDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pieces they haven\'t stitched yet become unassigned.'**
+  String get workerDeleteMessage;
+
+  /// No description provided for @workerBalanceOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get workerBalanceOwed;
+
+  /// No description provided for @workerBalanceAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in advance'**
+  String get workerBalanceAdvance;
+
+  /// No description provided for @workerBalanceSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'All settled'**
+  String get workerBalanceSettled;
+
+  /// No description provided for @workerPeriodThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get workerPeriodThisWeek;
+
+  /// No description provided for @workerPeriodLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get workerPeriodLastWeek;
+
+  /// No description provided for @workerPeriodThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get workerPeriodThisMonth;
+
+  /// No description provided for @workerPeriodAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get workerPeriodAll;
+
+  /// No description provided for @workerSummaryPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Pieces stitched'**
+  String get workerSummaryPieces;
+
+  /// No description provided for @workerSummaryEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get workerSummaryEarned;
+
+  /// No description provided for @workerSummaryAdvances.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances'**
+  String get workerSummaryAdvances;
+
+  /// No description provided for @workerSummaryPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get workerSummaryPayouts;
+
+  /// No description provided for @workerSummaryBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus'**
+  String get workerSummaryBonus;
+
+  /// No description provided for @workerSummaryDeductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductions'**
+  String get workerSummaryDeductions;
+
+  /// No description provided for @workerSummaryNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net for period'**
+  String get workerSummaryNet;
+
+  /// No description provided for @workerInHandTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In hand'**
+  String get workerInHandTitle;
+
+  /// No description provided for @workerInHandEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pieces in hand. Assign pieces from the workshop board.'**
+  String get workerInHandEmpty;
+
+  /// No description provided for @workerDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stitched'**
+  String get workerDoneTitle;
+
+  /// No description provided for @workerDoneEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing stitched in this period'**
+  String get workerDoneEmpty;
+
+  /// No description provided for @workerPaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get workerPaymentsTitle;
+
+  /// No description provided for @workerPaymentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No advances or payments in this period'**
+  String get workerPaymentsEmpty;
+
+  /// No description provided for @workerDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String workerDue(String date);
+
+  /// No description provided for @workerPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay / Advance'**
+  String get workerPay;
+
+  /// No description provided for @workerShareSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share slip'**
+  String get workerShareSlip;
+
+  /// No description provided for @workerSlipWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get workerSlipWhatsApp;
+
+  /// No description provided for @workerSlipWhatsAppHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Text summary for the karigar'**
+  String get workerSlipWhatsAppHint;
+
+  /// No description provided for @workerSlipPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF slip'**
+  String get workerSlipPdf;
+
+  /// No description provided for @workerSlipPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print or share a wage slip'**
+  String get workerSlipPdfHint;
+
+  /// No description provided for @workerEntryAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance'**
+  String get workerEntryAdvance;
+
+  /// No description provided for @workerEntryPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get workerEntryPayout;
+
+  /// No description provided for @workerEntryBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus'**
+  String get workerEntryBonus;
+
+  /// No description provided for @workerEntryDeduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Deduction'**
+  String get workerEntryDeduction;
+
+  /// No description provided for @workerEntryAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get workerEntryAmount;
+
+  /// No description provided for @workerEntryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get workerEntryDate;
+
+  /// No description provided for @workerEntryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get workerEntryNote;
+
+  /// No description provided for @workerEntryAmountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount'**
+  String get workerEntryAmountRequired;
+
+  /// No description provided for @workerEntryBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance now: {amount}'**
+  String workerEntryBalanceHint(String amount);
+
+  /// No description provided for @workerEntrySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} of {amount} saved'**
+  String workerEntrySaved(String kind, String amount);
+
+  /// No description provided for @workerEntryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get workerEntryDeleted;
+
+  /// No description provided for @workerEntryDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get workerEntryDeleteTitle;
+
+  /// No description provided for @workerEntryDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The karigar\'s balance will be recalculated.'**
+  String get workerEntryDeleteMessage;
+
+  /// No description provided for @workerSlipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wage slip'**
+  String get workerSlipTitle;
+
+  /// No description provided for @workerSlipHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} — work summary'**
+  String workerSlipHeading(String name);
+
+  /// No description provided for @workerSlipPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get workerSlipPeriod;
+
+  /// No description provided for @workerSlipGarment.
+  ///
+  /// In en, this message translates to:
+  /// **'Garment'**
+  String get workerSlipGarment;
+
+  /// No description provided for @workerSlipQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get workerSlipQty;
+
+  /// No description provided for @workerSlipRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get workerSlipRate;
+
+  /// No description provided for @workerSlipAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get workerSlipAmount;
+
+  /// No description provided for @workerSlipBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance now'**
+  String get workerSlipBalance;
+
+  /// No description provided for @workerSlipFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your hard work.'**
+  String get workerSlipFooter;
+
+  /// No description provided for @workerSlipFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the slip'**
+  String get workerSlipFailed;
+
+  /// No description provided for @workerPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 piece} other{{count} pieces}}'**
+  String workerPieces(int count);
+
   /// No description provided for @workshopTitle.
   ///
   /// In en, this message translates to:
@@ -4111,6 +4981,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Nothing in progress} =1{1 piece in progress} other{{count} pieces in progress}}'**
   String workshopSubtitle(int count);
+
+  /// No description provided for @workshopKarigars.
+  ///
+  /// In en, this message translates to:
+  /// **'Karigars'**
+  String get workshopKarigars;
+
+  /// No description provided for @workshopAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign karigar'**
+  String get workshopAssign;
+
+  /// No description provided for @workshopAssignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who will stitch this?'**
+  String get workshopAssignTitle;
+
+  /// No description provided for @workshopUnassign.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassign'**
+  String get workshopUnassign;
+
+  /// No description provided for @workshopAssignRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate per piece'**
+  String get workshopAssignRate;
+
+  /// No description provided for @workshopAssignTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} × {rate} = {total}'**
+  String workshopAssignTotal(int qty, String rate, String total);
+
+  /// No description provided for @workshopAssignConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get workshopAssignConfirm;
+
+  /// No description provided for @workshopAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} → {name}'**
+  String workshopAssigned(String piece, String name);
+
+  /// No description provided for @workshopUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Karigar removed from {piece}'**
+  String workshopUnassigned(String piece);
+
+  /// No description provided for @workshopAssignEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No karigars yet. Add one to track piece-rate wages.'**
+  String get workshopAssignEmpty;
+
+  /// No description provided for @workshopFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get workshopFilterAll;
+
+  /// No description provided for @workshopFilterUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get workshopFilterUnassigned;
 }
 
 class _AppLocalizationsDelegate

@@ -35,5 +35,47 @@
         "type": "int"
       }
     }
-  }
+  },
+  "workshopKarigars": "Karigars",
+  "workshopAssign": "Assign karigar",
+  "workshopAssignTitle": "Who will stitch this?",
+  "workshopUnassign": "Unassign",
+  "workshopAssignRate": "Rate per piece",
+  "workshopAssignTotal": "{qty} × {rate} = {total}",
+  "@workshopAssignTotal": {
+    "placeholders": {
+      "qty": {
+        "type": "int"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopAssignConfirm": "Assign",
+  "workshopAssigned": "{piece} → {name}",
+  "@workshopAssigned": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopUnassigned": "Karigar removed from {piece}",
+  "@workshopUnassigned": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopAssignEmpty": "No karigars yet. Add one to track piece-rate wages.",
+  "workshopFilterAll": "All",
+  "workshopFilterUnassigned": "Unassigned"
 }

@@ -748,6 +748,157 @@ class AppLocalizationsUr extends AppLocalizations {
   String get reportsPdfFooter => 'ٹیلر بک سے تیار کردہ — آف لائن';
 
   @override
+  String get businessExpressPercent => 'ایکسپریس اضافی چارج';
+
+  @override
+  String get businessExpressPercentHint =>
+      'ایکسپریس آرڈر پر سلائی کی قیمت کا اتنا فیصد خود بخود لگے گا۔ 0 = بند۔';
+
+  @override
+  String get importTitle => 'ایکسل / CSV سے لائیں';
+
+  @override
+  String get importHint => 'اپنا پرانا گاہکوں کا رجسٹر ایپ میں لائیں';
+
+  @override
+  String get importIntroTitle => 'اپنا رجسٹر ساتھ لائیں';
+
+  @override
+  String get importIntroBody =>
+      'نام، فون نمبر اور ناپ سیدھے شیٹ سے آ جاتے ہیں۔ فائل آپ کے فون پر ہی رہتی ہے۔';
+
+  @override
+  String get importStep1 =>
+      'ایکسل یا گوگل شیٹس میں شیٹ کو CSV (UTF-8) کے طور پر محفوظ کریں۔';
+
+  @override
+  String get importStep2 => 'یہاں فائل چنیں۔';
+
+  @override
+  String get importStep3 => 'ہر کالم کیا ہے، دیکھ لیں، پھر لے آئیں۔';
+
+  @override
+  String get importPick => 'CSV فائل چنیں';
+
+  @override
+  String get importTemplate => 'نمونہ فائل شیئر کریں';
+
+  @override
+  String get importUnreadable =>
+      'یہ فائل پڑھی نہیں جا سکی۔ اسے CSV میں محفوظ کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get importEmpty =>
+      'فائل میں سرخیوں کی ایک قطار اور کم از کم ایک گاہک ہونا چاہیے۔';
+
+  @override
+  String importRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قطاریں',
+      one: '1 قطار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importChangeFile => 'فائل بدلیں';
+
+  @override
+  String get importGarment => 'ناپ کس لباس کے ہیں';
+
+  @override
+  String get importGarmentNone => 'ناپ نہیں';
+
+  @override
+  String get importGarmentHint =>
+      'ناپ والے کالم (چھاتی، کمر…) اس لباس کے لیے محفوظ ہوں گے۔';
+
+  @override
+  String get importColumns => 'کالم';
+
+  @override
+  String importColumnSample(String sample) {
+    return 'مثلاً $sample';
+  }
+
+  @override
+  String get importIgnore => 'یہ کالم چھوڑ دیں';
+
+  @override
+  String get importNeedsName => 'بتائیں کس کالم میں گاہکوں کے نام ہیں۔';
+
+  @override
+  String get importPreview => 'جھلک';
+
+  @override
+  String importMeasurementsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ناپ',
+      one: '1 ناپ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count گاہک لائیں',
+      one: '1 گاہک لائیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importProgress(int done, int total) {
+    return '$total میں سے $done آ گئے…';
+  }
+
+  @override
+  String get importDoneTitle => 'رجسٹر آ گیا';
+
+  @override
+  String get importDoneImported => 'نئے گاہک';
+
+  @override
+  String get importDoneDuplicates => 'پہلے سے موجود (وہی فون)';
+
+  @override
+  String get importDoneEmpty => 'نام نہیں تھا، چھوڑ دیے';
+
+  @override
+  String get importDoneFailed => 'محفوظ نہ ہو سکے';
+
+  @override
+  String get importDoneMeasurements => 'ناپ کے ریکارڈ';
+
+  @override
+  String get importViewCustomers => 'گاہک دیکھیں';
+
+  @override
+  String get importAnother => 'ایک اور فائل لائیں';
+
+  @override
+  String get importColName => 'نام';
+
+  @override
+  String get importColPhone => 'فون';
+
+  @override
+  String get importColWhatsApp => 'واٹس ایپ';
+
+  @override
+  String get importColAddress => 'پتہ';
+
+  @override
+  String get importColNotes => 'نوٹس';
+
+  @override
   String get navHome => 'ہوم';
 
   @override
@@ -1434,6 +1585,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get dashboardBackupAction => 'ابھی بیک اپ بنائیں';
+
+  @override
+  String dashboardOldestWaiting(int days) {
+    return 'سب سے پرانا $days دن';
+  }
 
   @override
   String get measureTitle => 'ناپ';
@@ -2291,6 +2447,391 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String orderWaitingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days دن سے منتظر',
+      one: '1 دن سے منتظر',
+      zero: 'آج تیار ہوا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderRackLabel(String rack) {
+    return 'ریک $rack';
+  }
+
+  @override
+  String ordersWaitingBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آرڈر لینے کے منتظر ہیں',
+      one: '1 آرڈر لینے کا منتظر ہے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ordersWaitingBannerHint(int days) {
+    return '$days دن سے زیادہ سے تیار ہیں۔ نہ لیے گئے کپڑوں میں آپ کے پیسے پھنسے ہیں۔';
+  }
+
+  @override
+  String get ordersWaitingBannerAction => 'یاد دہانی بھیجیں';
+
+  @override
+  String get ordersWaitingSheetTitle => 'لینے کے منتظر آرڈر';
+
+  @override
+  String get ordersWaitingSheetHint =>
+      'ہر بٹن واٹس ایپ پر نرم سی یاد دہانی کھولتا ہے۔ بھیجنا آپ کے ہاتھ میں ہے۔';
+
+  @override
+  String get orderRemind => 'یاد دلائیں';
+
+  @override
+  String get orderReminded => 'بھیج دیا';
+
+  @override
+  String orderMsgPickup(String name, String number, String shop, int days) {
+    return 'السلام علیکم $name،\nیاد دہانی: آپ کا آرڈر $number $shop پر $days دن سے تیار ہے۔ براہ کرم اپنی سہولت سے لے جائیں۔';
+  }
+
+  @override
+  String get orderSetRack => 'ریک لکھیں';
+
+  @override
+  String get orderRackTitle => 'ریک / خانہ';
+
+  @override
+  String get orderRackHint => 'مثلاً B-12';
+
+  @override
+  String get orderRackHelp =>
+      'تیار کپڑے کہاں رکھے ہیں، تاکہ لینے کے وقت کوئی بھی ڈھونڈ لے۔';
+
+  @override
+  String get orderRackRecent => 'حال ہی میں استعمال شدہ';
+
+  @override
+  String get orderRackClear => 'ریک ہٹائیں';
+
+  @override
+  String get orderRackSaved => 'ریک محفوظ ہو گیا';
+
+  @override
+  String orderKarigar(String name) {
+    return 'کاریگر: $name';
+  }
+
+  @override
+  String orderExpressAuto(int percent) {
+    return 'ایکسپریس +$percent%';
+  }
+
+  @override
+  String get orderExpressAutoHint =>
+      'ایکسپریس چارج خود بخود لگ گیا۔ چاہیں تو بدل دیں۔';
+
+  @override
+  String get workersTitle => 'کاریگر';
+
+  @override
+  String get workersSectionTitle => 'ٹیم';
+
+  @override
+  String get workersMoreTitle => 'کاریگر اور اُجرت';
+
+  @override
+  String get workersMoreHint => 'فی پیس ریٹ، ایڈوانس اور پرچی';
+
+  @override
+  String get workersAdd => 'کاریگر شامل کریں';
+
+  @override
+  String get workersTotalPayable => 'کُل ادائیگی باقی';
+
+  @override
+  String workersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count کاریگر',
+      one: '1 کاریگر',
+      zero: 'کوئی کاریگر نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String workersAdvanceOut(String amount) {
+    return '$amount ایڈوانس میں دیے ہوئے';
+  }
+
+  @override
+  String get workersEmptyTitle => 'کاریگروں کو فی پیس اُجرت دیں';
+
+  @override
+  String get workersEmptyMessage =>
+      'اپنے کاریگر اور ہر کپڑے کا ریٹ شامل کریں۔ ورکشاپ بورڈ پر پیس دیں — ہر سلا ہوا پیس خود اُجرت میں جُڑ جائے گا اور ایڈوانس خود کٹ جائے گا۔';
+
+  @override
+  String workerToPay(String amount) {
+    return '$amount دینے ہیں';
+  }
+
+  @override
+  String workerAdvanceBalance(String amount) {
+    return 'ایڈوانس $amount';
+  }
+
+  @override
+  String get workerSettled => 'حساب برابر';
+
+  @override
+  String workerInHandCount(int count) {
+    return '$count ہاتھ میں';
+  }
+
+  @override
+  String workerDoneCount(int count) {
+    return '$count مکمل';
+  }
+
+  @override
+  String get workerInactive => 'غیر فعال';
+
+  @override
+  String get workerNew => 'نیا کاریگر';
+
+  @override
+  String get workerEdit => 'کاریگر میں ترمیم';
+
+  @override
+  String get workerName => 'نام';
+
+  @override
+  String get workerNameRequired => 'کاریگر کا نام لکھیں';
+
+  @override
+  String get workerPhone => 'فون';
+
+  @override
+  String get workerSkill => 'مہارت';
+
+  @override
+  String get workerSkillHint => 'مثلاً شلوار قمیض، واسکٹ';
+
+  @override
+  String get workerActive => 'فعال';
+
+  @override
+  String get workerActiveHint =>
+      'غیر فعال کاریگر کام دیتے وقت نظر نہیں آئیں گے';
+
+  @override
+  String get workerNotes => 'نوٹس';
+
+  @override
+  String get workerDetailsTitle => 'تفصیل';
+
+  @override
+  String get workerRatesTitle => 'فی پیس ریٹ';
+
+  @override
+  String get workerRatesHint =>
+      'پیس دیتے وقت خود لگ جائے گا۔ جو کپڑا نہیں سیتے اسے خالی چھوڑ دیں۔';
+
+  @override
+  String get workerRateInvalid => 'ریٹ منفی نہیں ہو سکتا';
+
+  @override
+  String get workerSaved => 'کاریگر محفوظ ہو گیا';
+
+  @override
+  String get workerDeleted => 'کاریگر ہٹا دیا گیا';
+
+  @override
+  String get workerDeleteTitle => 'یہ کاریگر ہٹا دیں؟';
+
+  @override
+  String get workerDeleteMessage =>
+      'جو پیس ابھی نہیں سِلے وہ کسی کے نام نہیں رہیں گے۔';
+
+  @override
+  String get workerBalanceOwed => 'آپ نے دینے ہیں';
+
+  @override
+  String get workerBalanceAdvance => 'ایڈوانس دیا ہوا';
+
+  @override
+  String get workerBalanceSettled => 'حساب برابر';
+
+  @override
+  String get workerPeriodThisWeek => 'یہ ہفتہ';
+
+  @override
+  String get workerPeriodLastWeek => 'پچھلا ہفتہ';
+
+  @override
+  String get workerPeriodThisMonth => 'یہ مہینہ';
+
+  @override
+  String get workerPeriodAll => 'شروع سے';
+
+  @override
+  String get workerSummaryPieces => 'سِلے ہوئے پیس';
+
+  @override
+  String get workerSummaryEarned => 'اُجرت';
+
+  @override
+  String get workerSummaryAdvances => 'ایڈوانس';
+
+  @override
+  String get workerSummaryPayouts => 'ادا کیا';
+
+  @override
+  String get workerSummaryBonus => 'انعام';
+
+  @override
+  String get workerSummaryDeductions => 'کٹوتی';
+
+  @override
+  String get workerSummaryNet => 'اس مدت کا خالص';
+
+  @override
+  String get workerInHandTitle => 'ہاتھ میں';
+
+  @override
+  String get workerInHandEmpty =>
+      'ہاتھ میں کوئی پیس نہیں۔ ورکشاپ بورڈ سے پیس دیں۔';
+
+  @override
+  String get workerDoneTitle => 'سِلے ہوئے';
+
+  @override
+  String get workerDoneEmpty => 'اس مدت میں کچھ نہیں سِلا';
+
+  @override
+  String get workerPaymentsTitle => 'لین دین';
+
+  @override
+  String get workerPaymentsEmpty => 'اس مدت میں کوئی ایڈوانس یا ادائیگی نہیں';
+
+  @override
+  String workerDue(String date) {
+    return 'ڈیلیوری $date';
+  }
+
+  @override
+  String get workerPay => 'ادائیگی / ایڈوانس';
+
+  @override
+  String get workerShareSlip => 'پرچی بھیجیں';
+
+  @override
+  String get workerSlipWhatsApp => 'واٹس ایپ پر بھیجیں';
+
+  @override
+  String get workerSlipWhatsAppHint => 'کاریگر کے لیے حساب کا پیغام';
+
+  @override
+  String get workerSlipPdf => 'پی ڈی ایف پرچی';
+
+  @override
+  String get workerSlipPdfHint => 'اُجرت کی پرچی پرنٹ یا شیئر کریں';
+
+  @override
+  String get workerEntryAdvance => 'ایڈوانس';
+
+  @override
+  String get workerEntryPayout => 'ادائیگی';
+
+  @override
+  String get workerEntryBonus => 'انعام';
+
+  @override
+  String get workerEntryDeduction => 'کٹوتی';
+
+  @override
+  String get workerEntryAmount => 'رقم';
+
+  @override
+  String get workerEntryDate => 'تاریخ';
+
+  @override
+  String get workerEntryNote => 'نوٹ (اختیاری)';
+
+  @override
+  String get workerEntryAmountRequired => 'رقم لکھیں';
+
+  @override
+  String workerEntryBalanceHint(String amount) {
+    return 'موجودہ بقایا: $amount';
+  }
+
+  @override
+  String workerEntrySaved(String kind, String amount) {
+    return '$kind $amount محفوظ';
+  }
+
+  @override
+  String get workerEntryDeleted => 'اندراج حذف ہو گیا';
+
+  @override
+  String get workerEntryDeleteTitle => 'یہ اندراج حذف کریں؟';
+
+  @override
+  String get workerEntryDeleteMessage => 'کاریگر کا حساب دوبارہ بن جائے گا۔';
+
+  @override
+  String get workerSlipTitle => 'اُجرت کی پرچی';
+
+  @override
+  String workerSlipHeading(String name) {
+    return '$name — کام کا حساب';
+  }
+
+  @override
+  String get workerSlipPeriod => 'مدت';
+
+  @override
+  String get workerSlipGarment => 'کپڑا';
+
+  @override
+  String get workerSlipQty => 'تعداد';
+
+  @override
+  String get workerSlipRate => 'ریٹ';
+
+  @override
+  String get workerSlipAmount => 'رقم';
+
+  @override
+  String get workerSlipBalance => 'موجودہ بقایا';
+
+  @override
+  String get workerSlipFooter => 'آپ کی محنت کا شکریہ۔';
+
+  @override
+  String get workerSlipFailed => 'پرچی نہیں بن سکی';
+
+  @override
+  String workerPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count پیس',
+      one: '1 پیس',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get workshopTitle => 'ورکشاپ';
 
   @override
@@ -2342,4 +2883,47 @@ class AppLocalizationsUr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get workshopKarigars => 'کاریگر';
+
+  @override
+  String get workshopAssign => 'کاریگر کو دیں';
+
+  @override
+  String get workshopAssignTitle => 'یہ کون سیئے گا؟';
+
+  @override
+  String get workshopUnassign => 'کاریگر ہٹائیں';
+
+  @override
+  String get workshopAssignRate => 'فی پیس ریٹ';
+
+  @override
+  String workshopAssignTotal(int qty, String rate, String total) {
+    return '$qty × $rate = $total';
+  }
+
+  @override
+  String get workshopAssignConfirm => 'دے دیں';
+
+  @override
+  String workshopAssigned(String piece, String name) {
+    return '$piece ← $name';
+  }
+
+  @override
+  String workshopUnassigned(String piece) {
+    return '$piece سے کاریگر ہٹا دیا';
+  }
+
+  @override
+  String get workshopAssignEmpty =>
+      'ابھی کوئی کاریگر نہیں۔ فی پیس اُجرت کے لیے شامل کریں۔';
+
+  @override
+  String get workshopFilterAll => 'سب';
+
+  @override
+  String get workshopFilterUnassigned => 'بغیر کاریگر';
 }

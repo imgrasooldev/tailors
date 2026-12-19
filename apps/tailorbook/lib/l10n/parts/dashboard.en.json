@@ -43,5 +43,13 @@
       }
     }
   },
-  "dashboardBackupAction": "Back up now"
+  "dashboardBackupAction": "Back up now",
+  "dashboardOldestWaiting": "oldest {days}d",
+  "@dashboardOldestWaiting": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -37,6 +37,12 @@ class BusinessSection extends StatelessWidget {
         l10n.expensesHint,
         AppRoutes.expenses,
       ),
+      (
+        Icons.upload_file_outlined,
+        l10n.importTitle,
+        l10n.importHint,
+        AppRoutes.importRegister,
+      ),
     ];
     return Card(
       child: Column(

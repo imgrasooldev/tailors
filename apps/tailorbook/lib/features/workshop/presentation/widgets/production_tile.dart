@@ -2,13 +2,15 @@ import 'package:kit_ui/kit_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/domain/entities/order.dart';
+import '../../../../core/domain/entities/worker.dart';
 import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/theme/tailor_theme.dart';
 import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
+import 'assign_worker_sheet.dart';
 
 /// One piece on the board. Tap: next stage. Hold: drag to another column.
-/// Menu: any stage, or open the order.
+/// Menu: any stage, assign a karigar, or open the order.
 class ProductionTile extends StatelessWidget {
   const new({
     required this.card,
@@ -16,6 +18,8 @@ class ProductionTile extends StatelessWidget {
     required this.onAdvance,
     required this.onMoveTo,
     required this.onOpenOrder,
+    this.worker,
+    this.onAssign,
     super.key,
   });
 
@@ -25,6 +29,10 @@ class ProductionTile extends StatelessWidget {
   final ValueChanged<ProductionStage> onMoveTo;
   final VoidCallback onOpenOrder;
 
+  /// The karigar stitching this piece, if any.
+  final Worker? worker;
+  final VoidCallback? onAssign;
+
   @override
   Widget build(BuildContext context) {
     final tile = _TileBody(
@@ -33,6 +41,8 @@ class ProductionTile extends StatelessWidget {
       onAdvance: onAdvance,
       onMoveTo: onMoveTo,
       onOpenOrder: onOpenOrder,
+      worker: worker,
+      onAssign: onAssign,
     );
     return LongPressDraggable<ProductionCard>(
       data: card,
@@ -41,7 +51,12 @@ class ProductionTile extends StatelessWidget {
         child: Material(
           elevation: 8,
           borderRadius: Corners.lgBorder,
-          child: _TileBody(card: card, now: now, onMoveTo: (_) {}),
+          child: _TileBody(
+            card: card,
+            now: now,
+            worker: worker,
+            onMoveTo: (_) {},
+          ),
         ),
       ),
       childWhenDragging: Opacity(opacity: 0.35, child: tile),
@@ -50,6 +65,8 @@ class ProductionTile extends StatelessWidget {
   }
 }
 
+enum _TileAction { openOrder, assign }
+
 class _TileBody extends StatelessWidget {
   const new({
     required this.card,
@@ -57,6 +74,8 @@ class _TileBody extends StatelessWidget {
     required this.onMoveTo,
     this.onAdvance,
     this.onOpenOrder,
+    this.worker,
+    this.onAssign,
   });
 
   final ProductionCard card;
@@ -64,6 +83,8 @@ class _TileBody extends StatelessWidget {
   final VoidCallback? onAdvance;
   final ValueChanged<ProductionStage> onMoveTo;
   final VoidCallback? onOpenOrder;
+  final Worker? worker;
+  final VoidCallback? onAssign;
 
   @override
   Widget build(BuildContext context) {
@@ -108,18 +129,30 @@ class _TileBody extends StatelessWidget {
                       ),
                     ),
                   if (onOpenOrder != null)
-                    PopupMenuButton<ProductionStage?>(
+                    PopupMenuButton<Object>(
                       tooltip: l10n.workshopMoveTo,
                       icon: const Icon(Icons.more_vert, size: 20),
-                      onSelected: (stage) =>
-                          stage == null ? onOpenOrder!() : onMoveTo(stage),
+                      onSelected: (value) => switch (value) {
+                        ProductionStage stage => onMoveTo(stage),
+                        _TileAction.assign => onAssign?.call(),
+                        _ => onOpenOrder!(),
+                      },
                       itemBuilder: (_) => [
                         PopupMenuItem(
+                          value: _TileAction.openOrder,
                           child: ListTile(
                             leading: const Icon(Icons.open_in_new),
                             title: Text(l10n.workshopOpenOrder),
                           ),
                         ),
+                        if (onAssign != null)
+                          PopupMenuItem(
+                            value: _TileAction.assign,
+                            child: ListTile(
+                              leading: const Icon(Icons.engineering_outlined),
+                              title: Text(l10n.workshopAssign),
+                            ),
+                          ),
                         const PopupMenuDivider(),
                         for (final stage in ProductionStage.values)
                           if (stage != item.stage)
@@ -149,12 +182,22 @@ class _TileBody extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: DueLabel(
-                      dueAt: card.dueAt,
-                      now: now,
-                      done: item.stage == ProductionStage.ready,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: DueLabel(
+                          dueAt: card.dueAt,
+                          now: now,
+                          done: item.stage == ProductionStage.ready,
+                        ),
+                      ),
                     ),
                   ),
+                  if (worker case final worker?) ...[
+                    Space.gapXs,
+                    WorkerChip(worker: worker),
+                  ],
                   if (next != null && onAdvance != null)
                     Tooltip(
                       message: l10n.workshopMoveNext(l10n.stage(next)),

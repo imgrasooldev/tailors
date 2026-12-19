@@ -14,6 +14,7 @@ import '../features/onboarding/onboarding_module.dart';
 import '../features/orders/orders_module.dart';
 import '../features/review/review_module.dart';
 import '../features/settings/settings_module.dart';
+import '../features/workers/workers_module.dart';
 import '../features/workshop/workshop_module.dart';
 import 'core_module.dart';
 
@@ -33,6 +34,7 @@ const List<FeatureModule> appModules = [
   MeasurementsModule(),
   OrdersModule(),
   WorkshopModule(),
+  WorkersModule(),
   BusinessModule(),
   SettingsModule(),
   BackupModule(),

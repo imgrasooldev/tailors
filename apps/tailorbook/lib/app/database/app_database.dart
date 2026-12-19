@@ -22,20 +22,44 @@ part 'app_database.g.dart';
     CustomGarments,
     CustomFields,
     GarmentPreferences,
+    Workers,
+    WorkerEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      // Example for the next version:
-      // if (from < 2) await migrator.addColumn(customers, customers.photo);
+      if (from < 2) {
+        // Karigar wages, rack / waiting-to-collect, express surcharge.
+        await migrator.addColumn(orderItems, orderItems.workerId);
+        await migrator.addColumn(orderItems, orderItems.workerRate);
+        await migrator.addColumn(orderItems, orderItems.stitchedAt);
+        await migrator.addColumn(orders, orders.rack);
+        await migrator.addColumn(orders, orders.readyAt);
+        await migrator.addColumn(
+          businessProfiles,
+          businessProfiles.expressPercent,
+        );
+        await migrator.createTable(workers);
+        await migrator.createTable(workerEntries);
+        await migrator.createIndex(orderItemsWorker);
+        await migrator.createIndex(workerEntriesWorker);
+        // Pieces already past stitching count as stitched at their last edit.
+        await customStatement(
+          'UPDATE order_items SET stitched_at = updated_at WHERE stage IN '
+          "('finishing', 'trial', 'ready', 'delivered')",
+        );
+        await customStatement(
+          "UPDATE orders SET ready_at = updated_at WHERE status = 'ready'",
+        );
+      }
     },
     beforeOpen: (details) async {
       await createSyncTables(this);

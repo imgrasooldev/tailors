@@ -8,12 +8,14 @@ import '../core/data/repositories/local_expense_repository.dart';
 import '../core/data/repositories/local_garment_repository.dart';
 import '../core/data/repositories/local_measurement_repository.dart';
 import '../core/data/repositories/local_order_repository.dart';
+import '../core/data/repositories/local_worker_repository.dart';
 import '../core/domain/repositories/business_repository.dart';
 import '../core/domain/repositories/customer_repository.dart';
 import '../core/domain/repositories/expense_repository.dart';
 import '../core/domain/repositories/garment_repository.dart';
 import '../core/domain/repositories/measurement_repository.dart';
 import '../core/domain/repositories/order_repository.dart';
+import '../core/domain/repositories/worker_repository.dart';
 import '../core/presentation/shop/shop_cubit.dart';
 
 /// The shop's business data — customers, measurements, orders, money —
@@ -46,6 +48,9 @@ class CoreModule extends FeatureModule {
       )
       ..registerLazySingleton<OrderRepository>(
         () => LocalOrderRepository(db: di(), ids: di(), clock: di()),
+      )
+      ..registerLazySingleton<WorkerRepository>(
+        () => LocalWorkerRepository(db: di(), ids: di(), clock: di()),
       )
       ..registerLazySingleton<ExpenseRepository>(
         () => LocalExpenseRepository(db: di(), ids: di(), clock: di()),

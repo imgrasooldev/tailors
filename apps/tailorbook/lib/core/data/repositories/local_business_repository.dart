@@ -68,6 +68,7 @@ class LocalBusinessRepository implements BusinessRepository {
               defaultDeliveryDays: Value(p.defaultDeliveryDays),
               invoiceTerms: Value(p.invoiceTerms),
               reminderHour: Value(p.reminderHour),
+              expressPercent: Value(p.expressPercent),
             ),
             onConflict: DoUpdate(
               (old) => BusinessProfilesCompanion(
@@ -88,6 +89,7 @@ class LocalBusinessRepository implements BusinessRepository {
                 defaultDeliveryDays: Value(p.defaultDeliveryDays),
                 invoiceTerms: Value(p.invoiceTerms),
                 reminderHour: Value(p.reminderHour),
+                expressPercent: Value(p.expressPercent),
               ),
             ),
           );
@@ -116,6 +118,7 @@ class LocalBusinessRepository implements BusinessRepository {
     defaultDeliveryDays: r.defaultDeliveryDays,
     invoiceTerms: r.invoiceTerms,
     reminderHour: r.reminderHour,
+    expressPercent: r.expressPercent,
   );
 }
 

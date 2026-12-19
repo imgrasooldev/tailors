@@ -205,11 +205,15 @@ class LocalOrderRepository implements OrderRepository {
           final item = await (_db.select(
             _db.orderItems,
           )..where((t) => t.id.equals(itemId))).getSingle();
+          // The karigar earns a piece once it leaves stitching; moving it
+          // back before that takes the credit away again.
+          final stitched = stage.index > ProductionStage.stitching.index;
           await (_db.update(
             _db.orderItems,
           )..where((t) => t.id.equals(itemId))).write(
             OrderItemsCompanion(
               stage: Value(stage.name),
+              stitchedAt: Value(stitched ? (item.stitchedAt ?? now) : null),
               updatedAt: Value(now),
             ),
           );
@@ -221,6 +225,13 @@ class LocalOrderRepository implements OrderRepository {
   Future<Result<void>> markDelivered(String orderId) => storage(
     () => _db.transaction(() async {
       final now = _clock.nowUtc();
+      await (_db.update(_db.orderItems)..where(
+            (t) =>
+                t.orderId.equals(orderId) &
+                t.deletedAt.isNull() &
+                t.stitchedAt.isNull(),
+          ))
+          .write(OrderItemsCompanion(stitchedAt: Value(now)));
       await (_db.update(
         _db.orderItems,
       )..where((t) => t.orderId.equals(orderId) & t.deletedAt.isNull())).write(
@@ -237,6 +248,18 @@ class LocalOrderRepository implements OrderRepository {
         ),
       );
     }),
+  );
+
+  @override
+  Future<Result<void>> setRack(String orderId, String rack) => storage(
+    () async {
+      await (_db.update(_db.orders)..where((t) => t.id.equals(orderId))).write(
+        OrdersCompanion(
+          rack: Value(rack.trim()),
+          updatedAt: Value(_clock.nowUtc()),
+        ),
+      );
+    },
   );
 
   @override
@@ -389,6 +412,11 @@ class LocalOrderRepository implements OrderRepository {
       OrdersCompanion(
         status: Value(status.name),
         deliveredAt: Value(status == OrderStatus.delivered ? now : null),
+        // Keeps the first "ready" time so waiting days don't reset.
+        readyAt: Value(switch (status) {
+          OrderStatus.ready || OrderStatus.delivered => order.readyAt ?? now,
+          _ => null,
+        }),
         updatedAt: Value(now),
       ),
     );
@@ -456,6 +484,8 @@ class LocalOrderRepository implements OrderRepository {
           taxPercent: r.taxPercent,
           paid: paidBy[r.id] ?? 0,
           notes: r.notes,
+          rack: r.rack,
+          readyAt: r.readyAt,
           items: itemsBy[r.id] ?? const [],
           createdAt: r.createdAt,
           updatedAt: r.updatedAt,
@@ -484,6 +514,9 @@ class LocalOrderRepository implements OrderRepository {
       r.stage,
       ProductionStage.received,
     ),
+    workerId: r.workerId,
+    workerRate: r.workerRate,
+    stitchedAt: r.stitchedAt,
   );
 
   static Payment _payment(PaymentRow r) => Payment(

@@ -288,6 +288,83 @@
   "reportsExport": "Share as PDF",
   "reportsExportFailed": "Couldn't create the PDF",
   "reportsPdfFooter": "Made with TailorBook — works offline",
+  "businessExpressPercent": "Express surcharge",
+  "businessExpressPercentHint": "Added automatically to express orders, as % of the stitching price. 0 = off.",
+  "importTitle": "Import from Excel / CSV",
+  "importHint": "Bring your old customer register in",
+  "importIntroTitle": "Bring your register with you",
+  "importIntroBody": "Names, phone numbers and measurements come straight in from a spreadsheet. The file stays on your phone.",
+  "importStep1": "In Excel or Google Sheets, save the sheet as CSV (UTF-8).",
+  "importStep2": "Pick the file here.",
+  "importStep3": "Check what each column is, then import.",
+  "importPick": "Choose CSV file",
+  "importTemplate": "Share a sample file",
+  "importUnreadable": "This file could not be read. Save it as CSV and try again.",
+  "importEmpty": "The file needs a header row and at least one customer.",
+  "importRows": "{count, plural, =1{1 row} other{{count} rows}}",
+  "@importRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importChangeFile": "Change file",
+  "importGarment": "Measurements are for",
+  "importGarmentNone": "No measurements",
+  "importGarmentHint": "Columns named like a measurement (Chest, Waist…) are saved for this garment.",
+  "importColumns": "Columns",
+  "importColumnSample": "e.g. {sample}",
+  "@importColumnSample": {
+    "placeholders": {
+      "sample": {
+        "type": "String"
+      }
+    }
+  },
+  "importIgnore": "Skip this column",
+  "importNeedsName": "Choose which column has the customer names.",
+  "importPreview": "Preview",
+  "importMeasurementsCount": "{count, plural, =1{1 measurement} other{{count} measurements}}",
+  "@importMeasurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importAction": "{count, plural, =1{Import 1 customer} other{Import {count} customers}}",
+  "@importAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importProgress": "Importing {done} of {total}…",
+  "@importProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "importDoneTitle": "Import finished",
+  "importDoneImported": "New customers",
+  "importDoneDuplicates": "Already in your book (same phone)",
+  "importDoneEmpty": "Skipped, no name",
+  "importDoneFailed": "Could not be saved",
+  "importDoneMeasurements": "Measurement records",
+  "importViewCustomers": "View customers",
+  "importAnother": "Import another file",
+  "importColName": "Name",
+  "importColPhone": "Phone",
+  "importColWhatsApp": "WhatsApp",
+  "importColAddress": "Address",
+  "importColNotes": "Notes",
   "navHome": "Home",
   "navCustomers": "Customers",
   "navOrders": "Orders",
@@ -598,6 +675,14 @@
     }
   },
   "dashboardBackupAction": "Back up now",
+  "dashboardOldestWaiting": "oldest {days}d",
+  "@dashboardOldestWaiting": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "measureTitle": "Measurements",
   "measureSaved": "Measurements saved",
   "measureSave": "Save measurements",
@@ -1117,6 +1202,249 @@
       }
     }
   },
+  "orderWaitingDays": "{days, plural, =0{Ready today} =1{Waiting 1 day} other{Waiting {days} days}}",
+  "@orderWaitingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "orderRackLabel": "Rack {rack}",
+  "@orderRackLabel": {
+    "placeholders": {
+      "rack": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersWaitingBanner": "{count, plural, =1{1 order waiting to be collected} other{{count} orders waiting to be collected}}",
+  "@ordersWaitingBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersWaitingBannerHint": "Ready for {days}+ days. Uncollected clothes keep your money stuck.",
+  "@ordersWaitingBannerHint": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersWaitingBannerAction": "Send reminders",
+  "ordersWaitingSheetTitle": "Waiting to be collected",
+  "ordersWaitingSheetHint": "Each button opens WhatsApp with a polite pickup reminder. You tap send.",
+  "orderRemind": "Remind",
+  "orderReminded": "Sent",
+  "orderMsgPickup": "Assalam o Alaikum {name},\nA gentle reminder: your order {number} has been ready at {shop} for {days} days. Please collect it at your convenience.",
+  "@orderMsgPickup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "orderSetRack": "Set rack",
+  "orderRackTitle": "Rack / shelf",
+  "orderRackHint": "e.g. B-12",
+  "orderRackHelp": "Where the finished clothes are kept, so anyone can find them at pickup.",
+  "orderRackRecent": "Recently used",
+  "orderRackClear": "Clear rack",
+  "orderRackSaved": "Rack saved",
+  "orderKarigar": "Karigar: {name}",
+  "@orderKarigar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderExpressAuto": "Express +{percent}%",
+  "@orderExpressAuto": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "orderExpressAutoHint": "Express charge added automatically. Edit it if needed.",
+  "workersTitle": "Karigars",
+  "workersSectionTitle": "Team",
+  "workersMoreTitle": "Karigars & wages",
+  "workersMoreHint": "Piece rates, advances and pay slips",
+  "workersAdd": "Add karigar",
+  "workersTotalPayable": "Total to pay",
+  "workersCount": "{count, plural, =0{No karigars} =1{1 karigar} other{{count} karigars}}",
+  "@workersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workersAdvanceOut": "{amount} out as advance",
+  "@workersAdvanceOut": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "workersEmptyTitle": "Pay karigars by the piece",
+  "workersEmptyMessage": "Add your karigars with a rate for each garment. Assign pieces on the workshop board — every stitched piece adds to their wages and advances are subtracted for you.",
+  "workerToPay": "{amount} to pay",
+  "@workerToPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "workerAdvanceBalance": "Advance {amount}",
+  "@workerAdvanceBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "workerSettled": "Settled",
+  "workerInHandCount": "{count} in hand",
+  "@workerInHandCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workerDoneCount": "{count} done",
+  "@workerDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workerInactive": "Inactive",
+  "workerNew": "New karigar",
+  "workerEdit": "Edit karigar",
+  "workerName": "Name",
+  "workerNameRequired": "Enter the karigar's name",
+  "workerPhone": "Phone",
+  "workerSkill": "Skill",
+  "workerSkillHint": "e.g. Shalwar kameez, waistcoat",
+  "workerActive": "Active",
+  "workerActiveHint": "Inactive karigars are not offered when assigning work",
+  "workerNotes": "Notes",
+  "workerDetailsTitle": "Details",
+  "workerRatesTitle": "Rates per piece",
+  "workerRatesHint": "Filled in when you assign a piece. Leave blank for garments they don't make.",
+  "workerRateInvalid": "Rates can't be negative",
+  "workerSaved": "Karigar saved",
+  "workerDeleted": "Karigar removed",
+  "workerDeleteTitle": "Remove this karigar?",
+  "workerDeleteMessage": "Pieces they haven't stitched yet become unassigned.",
+  "workerBalanceOwed": "You owe",
+  "workerBalanceAdvance": "Paid in advance",
+  "workerBalanceSettled": "All settled",
+  "workerPeriodThisWeek": "This week",
+  "workerPeriodLastWeek": "Last week",
+  "workerPeriodThisMonth": "This month",
+  "workerPeriodAll": "All time",
+  "workerSummaryPieces": "Pieces stitched",
+  "workerSummaryEarned": "Earned",
+  "workerSummaryAdvances": "Advances",
+  "workerSummaryPayouts": "Paid",
+  "workerSummaryBonus": "Bonus",
+  "workerSummaryDeductions": "Deductions",
+  "workerSummaryNet": "Net for period",
+  "workerInHandTitle": "In hand",
+  "workerInHandEmpty": "No pieces in hand. Assign pieces from the workshop board.",
+  "workerDoneTitle": "Stitched",
+  "workerDoneEmpty": "Nothing stitched in this period",
+  "workerPaymentsTitle": "Payments",
+  "workerPaymentsEmpty": "No advances or payments in this period",
+  "workerDue": "Due {date}",
+  "@workerDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "workerPay": "Pay / Advance",
+  "workerShareSlip": "Share slip",
+  "workerSlipWhatsApp": "Send on WhatsApp",
+  "workerSlipWhatsAppHint": "Text summary for the karigar",
+  "workerSlipPdf": "Share PDF slip",
+  "workerSlipPdfHint": "Print or share a wage slip",
+  "workerEntryAdvance": "Advance",
+  "workerEntryPayout": "Payment",
+  "workerEntryBonus": "Bonus",
+  "workerEntryDeduction": "Deduction",
+  "workerEntryAmount": "Amount",
+  "workerEntryDate": "Date",
+  "workerEntryNote": "Note (optional)",
+  "workerEntryAmountRequired": "Enter an amount",
+  "workerEntryBalanceHint": "Balance now: {amount}",
+  "@workerEntryBalanceHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "workerEntrySaved": "{kind} of {amount} saved",
+  "@workerEntrySaved": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "workerEntryDeleted": "Entry deleted",
+  "workerEntryDeleteTitle": "Delete this entry?",
+  "workerEntryDeleteMessage": "The karigar's balance will be recalculated.",
+  "workerSlipTitle": "Wage slip",
+  "workerSlipHeading": "{name} — work summary",
+  "@workerSlipHeading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workerSlipPeriod": "Period",
+  "workerSlipGarment": "Garment",
+  "workerSlipQty": "Qty",
+  "workerSlipRate": "Rate",
+  "workerSlipAmount": "Amount",
+  "workerSlipBalance": "Balance now",
+  "workerSlipFooter": "Thank you for your hard work.",
+  "workerSlipFailed": "Couldn't create the slip",
+  "workerPieces": "{count, plural, =1{1 piece} other{{count} pieces}}",
+  "@workerPieces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workshopTitle": "Workshop",
   "workshopInWorkshop": "In workshop",
   "workshopDueToday": "Due today",
@@ -1153,5 +1481,47 @@
         "type": "int"
       }
     }
-  }
+  },
+  "workshopKarigars": "Karigars",
+  "workshopAssign": "Assign karigar",
+  "workshopAssignTitle": "Who will stitch this?",
+  "workshopUnassign": "Unassign",
+  "workshopAssignRate": "Rate per piece",
+  "workshopAssignTotal": "{qty} × {rate} = {total}",
+  "@workshopAssignTotal": {
+    "placeholders": {
+      "qty": {
+        "type": "int"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopAssignConfirm": "Assign",
+  "workshopAssigned": "{piece} → {name}",
+  "@workshopAssigned": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopUnassigned": "Karigar removed from {piece}",
+  "@workshopUnassigned": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopAssignEmpty": "No karigars yet. Add one to track piece-rate wages.",
+  "workshopFilterAll": "All",
+  "workshopFilterUnassigned": "Unassigned"
 }

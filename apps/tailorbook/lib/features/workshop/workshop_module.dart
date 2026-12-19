@@ -19,7 +19,7 @@ class WorkshopModule extends FeatureModule {
 
   @override
   void register(GetIt di, AppConfig config) {
-    di.registerFactory(() => WorkshopCubit(di(), di()));
+    di.registerFactory(() => WorkshopCubit(di(), di(), di()));
   }
 
   @override

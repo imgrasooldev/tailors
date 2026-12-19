@@ -27,11 +27,13 @@ import 'package:tailorbook/core/domain/entities/customer.dart';
 import 'package:tailorbook/core/domain/entities/measurement.dart';
 import 'package:tailorbook/core/domain/entities/order.dart';
 import 'package:tailorbook/core/domain/entities/payment.dart';
+import 'package:tailorbook/core/domain/entities/worker.dart';
 import 'package:tailorbook/core/domain/repositories/business_repository.dart';
 import 'package:tailorbook/core/domain/repositories/customer_repository.dart';
 import 'package:tailorbook/core/domain/repositories/expense_repository.dart';
 import 'package:tailorbook/core/domain/repositories/measurement_repository.dart';
 import 'package:tailorbook/core/domain/repositories/order_repository.dart';
+import 'package:tailorbook/core/domain/repositories/worker_repository.dart';
 import 'package:tailorbook/core/presentation/routes.dart';
 import 'package:tailorbook/core/presentation/theme/tailor_theme.dart';
 import 'package:tailorbook/features/onboarding/data/onboarding_repository.dart';
@@ -154,6 +156,48 @@ Future<Map<String, String>> _seed() async {
     first ??= r.valueOrNull!.id;
   }
   final cards = await orders.watchProduction().first;
+  // Two karigars, assigned before stages move so stitched pieces earn.
+  final workers = di<WorkerRepository>();
+  final rashid = (await workers.saveWorker(
+    const WorkerDraft(
+      name: 'Rashid Ahmed',
+      phone: '0301 2223344',
+      skill: 'Shalwar kameez, kurta',
+      rates: {
+        'shalwar_kameez': 600,
+        'kurta_pajama': 500,
+        'ladies_suit': 800,
+        'frock_kurti': 700,
+      },
+    ),
+  )).valueOrNull!;
+  final bilal = (await workers.saveWorker(
+    const WorkerDraft(
+      name: 'Bilal Khan',
+      phone: '0333 5556677',
+      skill: 'Sherwani, bridal',
+      rates: {'sherwani': 3000, 'lehenga_choli': 4000},
+    ),
+  )).valueOrNull!;
+  for (final card in cards) {
+    final key = card.item.garmentKey;
+    final worker = bilal.rates.containsKey(key) ? bilal : rashid;
+    await workers.assign(card.item.id, worker.id, rate: worker.rateFor(key));
+  }
+  for (final (worker, kind, amount, daysAgo) in [
+    (rashid, WorkerEntryKind.advance, 1000, 1),
+    (rashid, WorkerEntryKind.bonus, 200, 0),
+    (bilal, WorkerEntryKind.advance, 5000, 2),
+  ]) {
+    await workers.addEntry(
+      WorkerEntryDraft(
+        workerId: worker.id,
+        kind: kind,
+        amount: amount,
+        at: now.subtract(Duration(days: daysAgo)),
+      ),
+    );
+  }
   const stages = ProductionStage.board;
   for (final (i, card) in cards.indexed) {
     final stage = stages[(i * 2) % (stages.length - 1)];
@@ -168,7 +212,7 @@ Future<Map<String, String>> _seed() async {
       ExpenseDraft(category: cat, amount: amt, spentAt: now),
     );
   }
-  return {'customer': ids[0], 'order': first!};
+  return {'customer': ids[0], 'order': first!, 'worker': rashid.id};
 }
 
 void main() {
@@ -237,6 +281,12 @@ void main() {
     await shot('09_more', AppRoutes.more);
     await shot('10_reports', AppRoutes.reports);
     await shot('11_garments', AppRoutes.garmentLibrary);
+    await shot('12_karigars', AppRoutes.workers);
+    await shot('13_karigar', AppRoutes.worker(ids['worker']!));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
+    await settle(tester);
+    await snap('13b_karigar_work');
+    await shot('14_karigar_edit', AppRoutes.workerEdit(ids['worker']!));
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));

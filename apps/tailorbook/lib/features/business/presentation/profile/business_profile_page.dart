@@ -83,6 +83,9 @@ class _ProfileFormState extends State<_ProfileForm> {
   late final _tax = TextEditingController(
     text: _p.taxPercent == 0 ? '' : _trim(_p.taxPercent),
   );
+  late final _express = TextEditingController(
+    text: _p.expressPercent == 0 ? '' : '${_p.expressPercent}',
+  );
   late final _prefix = TextEditingController(text: _p.orderPrefix);
   late final _terms = TextEditingController(text: _p.invoiceTerms);
 
@@ -108,6 +111,7 @@ class _ProfileFormState extends State<_ProfileForm> {
       _address,
       _symbol,
       _tax,
+      _express,
       _prefix,
       _terms,
     ]) {
@@ -283,6 +287,30 @@ class _ProfileFormState extends State<_ProfileForm> {
                     labelText: l10n.businessTax,
                     suffixText: '%',
                     helperText: l10n.businessTaxHint,
+                  ),
+                ),
+                TextField(
+                  key: const Key('business-express'),
+                  controller: _express,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(3),
+                  ],
+                  onChanged: (v) => cubit.update(
+                    (p) => p.copyWith(
+                      expressPercent: (int.tryParse(v) ?? 0).clamp(
+                        0,
+                        BusinessProfileCubit.maxExpressPercent,
+                      ),
+                    ),
+                  ),
+                  decoration: InputDecoration(
+                    labelText: l10n.businessExpressPercent,
+                    suffixText: '%',
+                    prefixIcon: const Icon(Icons.bolt),
+                    helperText: l10n.businessExpressPercentHint,
+                    helperMaxLines: 2,
                   ),
                 ),
                 ListTile(

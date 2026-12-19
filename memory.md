@@ -1,6 +1,6 @@
 # TailorBook — memory
 
-Aakhri update: 2026-12-19. Ye repo ab **TailorBook** app hai (branch `feat/tailorbook-mvp`), boilerplate se bani. Neeche purana "Flutter Kit" hissa boilerplate ki tafseel hai.
+Aakhri update: 2026-12-19 (v2). Ye repo ab **TailorBook** app hai (branch `feat/tailorbook-mvp`), boilerplate se bani. Neeche purana "Flutter Kit" hissa boilerplate ki tafseel hai.
 
 ## TailorBook kya hai
 - Darzi (tailor) ke liye **mukammal offline** app: koi server/website nahi. `env/*.json` sab `DATA_MODE=offline`. Release Android manifest se INTERNET permission hata di gayi (`tools:node="remove"`).
@@ -13,6 +13,15 @@ Aakhri update: 2026-12-19. Ye repo ab **TailorBook** app hai (branch `feat/tailo
 - Paisa = int minor units; naap = inches mein save (cm sirf dikhane ke liye). Har naap save = naya version; order piece naap ka snapshot rakhta hai.
 - Strings: `lib/l10n/parts/<feature>.<lang>.json` → `dart run tool/merge_arb.dart` → `flutter gen-l10n`.
 - Theme: `TailorTheme` (navy `#1E3A5F` + brass). Tests mein `TailorTheme.splashOverride = InkRipple.splashFactory`.
+
+## v2 (2026-12-19): research se aaye features
+- Database schema **v2** (migration test `test/core/workers_test.dart`): karigar (Workers, WorkerEntries), order item par `workerId/workerRate/stitchedAt`, order par `rack/readyAt`, profile par `expressPercent`.
+- Karigar ki kamai = jo piece stitching se aage nikla × rate; balance = kamai + bonus − advance − payout − katoti. Cancelled order ki kamai nahi.
+- Orders: chips par ginti, "Aaj delivery", swipe, WhatsApp, delivery calendar, "Ready" mein intezar ke din + rack + pickup reminders.
+- Home: chhote tiles, backup reminder (`BackupHistory` core interface). Customer: khata ledger + balance reminder.
+- Import: CSV/Excel se customers + naap (More → Business).
+- Research ka nichoD: free = dukaan chalana; Pro (baad mein, Play Billing one-time ~PKR 2,499) = karigar, printing, packages, loyalty, inventory, staff roles.
+- Screenshot harness: `flutter test test/screens --run-skipped --update-goldens` (360dp, real fonts).
 
 ## Windows par dhyan
 - Ye folder path bohat lamba hai: `melos check` ka format step aur parallel `melos test` Windows path limit (260) se fail hote hain. Har package mein alag `flutter test` aur `dart format lib test` chalayein. CI (Linux) par masla nahi.

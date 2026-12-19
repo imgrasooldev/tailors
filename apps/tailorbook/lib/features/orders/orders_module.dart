@@ -36,7 +36,7 @@ class OrdersModule extends FeatureModule {
         (filter, _) => OrdersCubit(di(), di(), filter: filter),
       )
       ..registerFactory(() => DeliveryCalendarCubit(di(), di()))
-      ..registerFactory(() => OrderDetailCubit(di(), di(), di()))
+      ..registerFactory(() => OrderDetailCubit(di(), di(), di(), workers: di()))
       ..registerFactory(
         () => OrderEditorBloc(
           orders: di(),

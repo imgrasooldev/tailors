@@ -49,6 +49,9 @@ class BusinessProfileCubit extends Cubit<BusinessProfileState> {
   static const nameRequired = 'name_required';
   static const prefixRequired = 'prefix_required';
 
+  /// Express can at most triple the price.
+  static const maxExpressPercent = 200;
+
   Future<void> load() async {
     final result = await _repository.getProfile();
     emit(

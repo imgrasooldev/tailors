@@ -65,4 +65,15 @@ abstract final class AppRoutes {
   static const garmentNew = '/settings/garments/new';
   static const expenses = '/settings/expenses';
   static const reports = '/settings/reports';
+
+  /// Import customers (and measurements) from a CSV / Excel register.
+  static const importRegister = '/settings/import';
+
+  // Karigars (workers paid per piece)
+  static const workers = '/workers';
+  static const workerNew = '/workers/new';
+  static const workerPattern = '/workers/:id';
+  static const workerEditPattern = '/workers/:id/edit';
+  static String worker(String id) => '/workers/$id';
+  static String workerEdit(String id) => '/workers/$id/edit';
 }

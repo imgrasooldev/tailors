@@ -29,5 +29,6 @@
   "dashboardBackupTitle": "اپنی ڈائری محفوظ رکھیں",
   "dashboardBackupNever": "سارا ریکارڈ صرف اسی فون میں ہے۔ فون گم ہونے یا بدلنے کی صورت کے لیے بیک اپ فائل محفوظ کر لیں۔",
   "dashboardBackupDays": "{days, plural, =1{آخری بیک اپ 1 دن پہلے بنا تھا۔ نیا بیک اپ بنا لیں۔} other{آخری بیک اپ {days} دن پہلے بنا تھا۔ نیا بیک اپ بنا لیں۔}}",
-  "dashboardBackupAction": "ابھی بیک اپ بنائیں"
+  "dashboardBackupAction": "ابھی بیک اپ بنائیں",
+  "dashboardOldestWaiting": "سب سے پرانا {days} دن"
 }

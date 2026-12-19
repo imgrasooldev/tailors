@@ -20,6 +20,21 @@ abstract final class Codecs {
     }
   }
 
+  static String encodeInts(Map<String, int> map) => jsonEncode(map);
+
+  static Map<String, int> decodeInts(String json) {
+    try {
+      final raw = jsonDecode(json);
+      if (raw is! Map) return const {};
+      return {
+        for (final e in raw.entries)
+          if (e.value is num) '${e.key}': (e.value as num).toInt(),
+      };
+    } on FormatException {
+      return const {};
+    }
+  }
+
   static String encodeStrings(Map<String, String> map) => jsonEncode(map);
 
   static Map<String, String> decodeStrings(String json) {

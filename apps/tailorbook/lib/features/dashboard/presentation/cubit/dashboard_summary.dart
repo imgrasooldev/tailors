@@ -10,6 +10,7 @@ class DashboardSummary extends Equatable {
     this.dueToday = 0,
     this.overdue = 0,
     this.readyForPickup = 0,
+    this.oldestWaitingDays = 0,
     this.monthRevenue = 0,
     this.outstanding = 0,
     this.dueSoon = const [],
@@ -61,6 +62,13 @@ class DashboardSummary extends Equatable {
       dueToday: open.where((o) => localDaysBetween(now, o.dueAt) == 0).length,
       overdue: overdue.length,
       readyForPickup: open.where((o) => o.status == OrderStatus.ready).length,
+      oldestWaitingDays: open.where((o) => o.status == OrderStatus.ready).fold(
+        0,
+        (oldest, o) {
+          final days = o.daysWaiting(now);
+          return days > oldest ? days : oldest;
+        },
+      ),
       monthRevenue: monthPayments.fold(0, (sum, p) => sum + p.signedAmount),
       outstanding: orders
           .where((o) => o.status != OrderStatus.cancelled && o.balance > 0)
@@ -78,6 +86,9 @@ class DashboardSummary extends Equatable {
   final int dueToday;
   final int overdue;
   final int readyForPickup;
+
+  /// Days the longest-waiting ready order has sat uncollected.
+  final int oldestWaitingDays;
 
   /// Minor units received this calendar month (refunds subtracted).
   final int monthRevenue;
@@ -114,6 +125,7 @@ class DashboardSummary extends Equatable {
     dueToday,
     overdue,
     readyForPickup,
+    oldestWaitingDays,
     monthRevenue,
     outstanding,
     dueSoon,

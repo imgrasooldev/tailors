@@ -28,6 +28,9 @@ class BusinessProfiles extends Table with SyncColumns {
       integer().withDefault(const Constant(7))();
   TextColumn get invoiceTerms => text().withDefault(const Constant(''))();
   IntColumn get reminderHour => integer().withDefault(const Constant(10))();
+
+  /// v2: express orders add this % to the subtotal.
+  IntColumn get expressPercent => integer().withDefault(const Constant(0))();
 }
 
 @DataClassName('CustomerRow')
@@ -77,11 +80,18 @@ class Orders extends Table with SyncColumns {
   IntColumn get surcharge => integer().withDefault(const Constant(0))();
   RealColumn get taxPercent => real().withDefault(const Constant(0))();
   TextColumn get notes => text().withDefault(const Constant(''))();
+
+  /// v2: where the finished order hangs (rack / shelf number).
+  TextColumn get rack => text().withDefault(const Constant(''))();
+
+  /// v2: when every piece first became ready (for "waiting to collect").
+  DateTimeColumn get readyAt => dateTime().nullable()();
 }
 
 @DataClassName('OrderItemRow')
 @TableIndex(name: 'order_items_order', columns: {#orderId})
 @TableIndex(name: 'order_items_stage', columns: {#stage})
+@TableIndex(name: 'order_items_worker', columns: {#workerId})
 class OrderItems extends Table with SyncColumns {
   TextColumn get orderId => text()();
   IntColumn get position => integer().withDefault(const Constant(0))();
@@ -97,6 +107,14 @@ class OrderItems extends Table with SyncColumns {
   TextColumn get fabricNotes => text().withDefault(const Constant(''))();
   TextColumn get notes => text().withDefault(const Constant(''))();
   TextColumn get stage => text().withDefault(const Constant('received'))();
+
+  /// v2: the karigar stitching this piece, and their rate per piece
+  /// (minor units) fixed when assigned.
+  TextColumn get workerId => text().nullable()();
+  IntColumn get workerRate => integer().withDefault(const Constant(0))();
+
+  /// v2: when the piece first left stitching — the karigar earns it then.
+  DateTimeColumn get stitchedAt => dateTime().nullable()();
 }
 
 @DataClassName('PaymentRow')
@@ -145,4 +163,29 @@ class GarmentPreferences extends Table with SyncColumns {
   BoolColumn get hidden => boolean().withDefault(const Constant(false))();
   TextColumn get extraFieldKeysJson =>
       text().withDefault(const Constant('[]'))();
+}
+
+/// v2: karigars (workers) paid per piece.
+@DataClassName('WorkerRow')
+class Workers extends Table with SyncColumns {
+  TextColumn get name => text().withLength(max: 120)();
+  TextColumn get phone => text().withDefault(const Constant(''))();
+  TextColumn get skill => text().withDefault(const Constant(''))();
+
+  /// Garment key → default rate per piece (minor units).
+  TextColumn get ratesJson => text().withDefault(const Constant('{}'))();
+  BoolColumn get isActive => boolean().withDefault(const Constant(true))();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+}
+
+/// v2: money moving between the shop and a karigar (advance, payout,
+/// bonus, deduction). Earnings come from stitched pieces, not from here.
+@DataClassName('WorkerEntryRow')
+@TableIndex(name: 'worker_entries_worker', columns: {#workerId, #at})
+class WorkerEntries extends Table with SyncColumns {
+  TextColumn get workerId => text()();
+  TextColumn get kind => text()();
+  IntColumn get amount => integer()();
+  DateTimeColumn get at => dateTime()();
+  TextColumn get note => text().withDefault(const Constant(''))();
 }

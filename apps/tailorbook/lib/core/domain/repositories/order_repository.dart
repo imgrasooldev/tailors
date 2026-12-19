@@ -25,6 +25,9 @@ abstract interface class OrderRepository {
   /// Marks every piece delivered.
   Future<Result<void>> markDelivered(String orderId);
 
+  /// Where the finished order is kept (rack / shelf); empty clears it.
+  Future<Result<void>> setRack(String orderId, String rack);
+
   Future<Result<void>> cancelOrder(String orderId);
 
   Future<Result<void>> deleteOrder(String orderId);

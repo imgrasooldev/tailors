@@ -745,6 +745,157 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsPdfFooter => 'Made with TailorBook — works offline';
 
   @override
+  String get businessExpressPercent => 'Express surcharge';
+
+  @override
+  String get businessExpressPercentHint =>
+      'Added automatically to express orders, as % of the stitching price. 0 = off.';
+
+  @override
+  String get importTitle => 'Import from Excel / CSV';
+
+  @override
+  String get importHint => 'Bring your old customer register in';
+
+  @override
+  String get importIntroTitle => 'Bring your register with you';
+
+  @override
+  String get importIntroBody =>
+      'Names, phone numbers and measurements come straight in from a spreadsheet. The file stays on your phone.';
+
+  @override
+  String get importStep1 =>
+      'In Excel or Google Sheets, save the sheet as CSV (UTF-8).';
+
+  @override
+  String get importStep2 => 'Pick the file here.';
+
+  @override
+  String get importStep3 => 'Check what each column is, then import.';
+
+  @override
+  String get importPick => 'Choose CSV file';
+
+  @override
+  String get importTemplate => 'Share a sample file';
+
+  @override
+  String get importUnreadable =>
+      'This file could not be read. Save it as CSV and try again.';
+
+  @override
+  String get importEmpty =>
+      'The file needs a header row and at least one customer.';
+
+  @override
+  String importRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows',
+      one: '1 row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importChangeFile => 'Change file';
+
+  @override
+  String get importGarment => 'Measurements are for';
+
+  @override
+  String get importGarmentNone => 'No measurements';
+
+  @override
+  String get importGarmentHint =>
+      'Columns named like a measurement (Chest, Waist…) are saved for this garment.';
+
+  @override
+  String get importColumns => 'Columns';
+
+  @override
+  String importColumnSample(String sample) {
+    return 'e.g. $sample';
+  }
+
+  @override
+  String get importIgnore => 'Skip this column';
+
+  @override
+  String get importNeedsName => 'Choose which column has the customer names.';
+
+  @override
+  String get importPreview => 'Preview';
+
+  @override
+  String importMeasurementsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count measurements',
+      one: '1 measurement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count customers',
+      one: 'Import 1 customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importProgress(int done, int total) {
+    return 'Importing $done of $total…';
+  }
+
+  @override
+  String get importDoneTitle => 'Import finished';
+
+  @override
+  String get importDoneImported => 'New customers';
+
+  @override
+  String get importDoneDuplicates => 'Already in your book (same phone)';
+
+  @override
+  String get importDoneEmpty => 'Skipped, no name';
+
+  @override
+  String get importDoneFailed => 'Could not be saved';
+
+  @override
+  String get importDoneMeasurements => 'Measurement records';
+
+  @override
+  String get importViewCustomers => 'View customers';
+
+  @override
+  String get importAnother => 'Import another file';
+
+  @override
+  String get importColName => 'Name';
+
+  @override
+  String get importColPhone => 'Phone';
+
+  @override
+  String get importColWhatsApp => 'WhatsApp';
+
+  @override
+  String get importColAddress => 'Address';
+
+  @override
+  String get importColNotes => 'Notes';
+
+  @override
   String get navHome => 'Home';
 
   @override
@@ -1432,6 +1583,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardBackupAction => 'Back up now';
+
+  @override
+  String dashboardOldestWaiting(int days) {
+    return 'oldest ${days}d';
+  }
 
   @override
   String get measureTitle => 'Measurements';
@@ -2290,6 +2446,392 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String orderWaitingDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Waiting $days days',
+      one: 'Waiting 1 day',
+      zero: 'Ready today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orderRackLabel(String rack) {
+    return 'Rack $rack';
+  }
+
+  @override
+  String ordersWaitingBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orders waiting to be collected',
+      one: '1 order waiting to be collected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ordersWaitingBannerHint(int days) {
+    return 'Ready for $days+ days. Uncollected clothes keep your money stuck.';
+  }
+
+  @override
+  String get ordersWaitingBannerAction => 'Send reminders';
+
+  @override
+  String get ordersWaitingSheetTitle => 'Waiting to be collected';
+
+  @override
+  String get ordersWaitingSheetHint =>
+      'Each button opens WhatsApp with a polite pickup reminder. You tap send.';
+
+  @override
+  String get orderRemind => 'Remind';
+
+  @override
+  String get orderReminded => 'Sent';
+
+  @override
+  String orderMsgPickup(String name, String number, String shop, int days) {
+    return 'Assalam o Alaikum $name,\nA gentle reminder: your order $number has been ready at $shop for $days days. Please collect it at your convenience.';
+  }
+
+  @override
+  String get orderSetRack => 'Set rack';
+
+  @override
+  String get orderRackTitle => 'Rack / shelf';
+
+  @override
+  String get orderRackHint => 'e.g. B-12';
+
+  @override
+  String get orderRackHelp =>
+      'Where the finished clothes are kept, so anyone can find them at pickup.';
+
+  @override
+  String get orderRackRecent => 'Recently used';
+
+  @override
+  String get orderRackClear => 'Clear rack';
+
+  @override
+  String get orderRackSaved => 'Rack saved';
+
+  @override
+  String orderKarigar(String name) {
+    return 'Karigar: $name';
+  }
+
+  @override
+  String orderExpressAuto(int percent) {
+    return 'Express +$percent%';
+  }
+
+  @override
+  String get orderExpressAutoHint =>
+      'Express charge added automatically. Edit it if needed.';
+
+  @override
+  String get workersTitle => 'Karigars';
+
+  @override
+  String get workersSectionTitle => 'Team';
+
+  @override
+  String get workersMoreTitle => 'Karigars & wages';
+
+  @override
+  String get workersMoreHint => 'Piece rates, advances and pay slips';
+
+  @override
+  String get workersAdd => 'Add karigar';
+
+  @override
+  String get workersTotalPayable => 'Total to pay';
+
+  @override
+  String workersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count karigars',
+      one: '1 karigar',
+      zero: 'No karigars',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String workersAdvanceOut(String amount) {
+    return '$amount out as advance';
+  }
+
+  @override
+  String get workersEmptyTitle => 'Pay karigars by the piece';
+
+  @override
+  String get workersEmptyMessage =>
+      'Add your karigars with a rate for each garment. Assign pieces on the workshop board — every stitched piece adds to their wages and advances are subtracted for you.';
+
+  @override
+  String workerToPay(String amount) {
+    return '$amount to pay';
+  }
+
+  @override
+  String workerAdvanceBalance(String amount) {
+    return 'Advance $amount';
+  }
+
+  @override
+  String get workerSettled => 'Settled';
+
+  @override
+  String workerInHandCount(int count) {
+    return '$count in hand';
+  }
+
+  @override
+  String workerDoneCount(int count) {
+    return '$count done';
+  }
+
+  @override
+  String get workerInactive => 'Inactive';
+
+  @override
+  String get workerNew => 'New karigar';
+
+  @override
+  String get workerEdit => 'Edit karigar';
+
+  @override
+  String get workerName => 'Name';
+
+  @override
+  String get workerNameRequired => 'Enter the karigar\'s name';
+
+  @override
+  String get workerPhone => 'Phone';
+
+  @override
+  String get workerSkill => 'Skill';
+
+  @override
+  String get workerSkillHint => 'e.g. Shalwar kameez, waistcoat';
+
+  @override
+  String get workerActive => 'Active';
+
+  @override
+  String get workerActiveHint =>
+      'Inactive karigars are not offered when assigning work';
+
+  @override
+  String get workerNotes => 'Notes';
+
+  @override
+  String get workerDetailsTitle => 'Details';
+
+  @override
+  String get workerRatesTitle => 'Rates per piece';
+
+  @override
+  String get workerRatesHint =>
+      'Filled in when you assign a piece. Leave blank for garments they don\'t make.';
+
+  @override
+  String get workerRateInvalid => 'Rates can\'t be negative';
+
+  @override
+  String get workerSaved => 'Karigar saved';
+
+  @override
+  String get workerDeleted => 'Karigar removed';
+
+  @override
+  String get workerDeleteTitle => 'Remove this karigar?';
+
+  @override
+  String get workerDeleteMessage =>
+      'Pieces they haven\'t stitched yet become unassigned.';
+
+  @override
+  String get workerBalanceOwed => 'You owe';
+
+  @override
+  String get workerBalanceAdvance => 'Paid in advance';
+
+  @override
+  String get workerBalanceSettled => 'All settled';
+
+  @override
+  String get workerPeriodThisWeek => 'This week';
+
+  @override
+  String get workerPeriodLastWeek => 'Last week';
+
+  @override
+  String get workerPeriodThisMonth => 'This month';
+
+  @override
+  String get workerPeriodAll => 'All time';
+
+  @override
+  String get workerSummaryPieces => 'Pieces stitched';
+
+  @override
+  String get workerSummaryEarned => 'Earned';
+
+  @override
+  String get workerSummaryAdvances => 'Advances';
+
+  @override
+  String get workerSummaryPayouts => 'Paid';
+
+  @override
+  String get workerSummaryBonus => 'Bonus';
+
+  @override
+  String get workerSummaryDeductions => 'Deductions';
+
+  @override
+  String get workerSummaryNet => 'Net for period';
+
+  @override
+  String get workerInHandTitle => 'In hand';
+
+  @override
+  String get workerInHandEmpty =>
+      'No pieces in hand. Assign pieces from the workshop board.';
+
+  @override
+  String get workerDoneTitle => 'Stitched';
+
+  @override
+  String get workerDoneEmpty => 'Nothing stitched in this period';
+
+  @override
+  String get workerPaymentsTitle => 'Payments';
+
+  @override
+  String get workerPaymentsEmpty => 'No advances or payments in this period';
+
+  @override
+  String workerDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get workerPay => 'Pay / Advance';
+
+  @override
+  String get workerShareSlip => 'Share slip';
+
+  @override
+  String get workerSlipWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get workerSlipWhatsAppHint => 'Text summary for the karigar';
+
+  @override
+  String get workerSlipPdf => 'Share PDF slip';
+
+  @override
+  String get workerSlipPdfHint => 'Print or share a wage slip';
+
+  @override
+  String get workerEntryAdvance => 'Advance';
+
+  @override
+  String get workerEntryPayout => 'Payment';
+
+  @override
+  String get workerEntryBonus => 'Bonus';
+
+  @override
+  String get workerEntryDeduction => 'Deduction';
+
+  @override
+  String get workerEntryAmount => 'Amount';
+
+  @override
+  String get workerEntryDate => 'Date';
+
+  @override
+  String get workerEntryNote => 'Note (optional)';
+
+  @override
+  String get workerEntryAmountRequired => 'Enter an amount';
+
+  @override
+  String workerEntryBalanceHint(String amount) {
+    return 'Balance now: $amount';
+  }
+
+  @override
+  String workerEntrySaved(String kind, String amount) {
+    return '$kind of $amount saved';
+  }
+
+  @override
+  String get workerEntryDeleted => 'Entry deleted';
+
+  @override
+  String get workerEntryDeleteTitle => 'Delete this entry?';
+
+  @override
+  String get workerEntryDeleteMessage =>
+      'The karigar\'s balance will be recalculated.';
+
+  @override
+  String get workerSlipTitle => 'Wage slip';
+
+  @override
+  String workerSlipHeading(String name) {
+    return '$name — work summary';
+  }
+
+  @override
+  String get workerSlipPeriod => 'Period';
+
+  @override
+  String get workerSlipGarment => 'Garment';
+
+  @override
+  String get workerSlipQty => 'Qty';
+
+  @override
+  String get workerSlipRate => 'Rate';
+
+  @override
+  String get workerSlipAmount => 'Amount';
+
+  @override
+  String get workerSlipBalance => 'Balance now';
+
+  @override
+  String get workerSlipFooter => 'Thank you for your hard work.';
+
+  @override
+  String get workerSlipFailed => 'Couldn\'t create the slip';
+
+  @override
+  String workerPieces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pieces',
+      one: '1 piece',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get workshopTitle => 'Workshop';
 
   @override
@@ -2341,4 +2883,47 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get workshopKarigars => 'Karigars';
+
+  @override
+  String get workshopAssign => 'Assign karigar';
+
+  @override
+  String get workshopAssignTitle => 'Who will stitch this?';
+
+  @override
+  String get workshopUnassign => 'Unassign';
+
+  @override
+  String get workshopAssignRate => 'Rate per piece';
+
+  @override
+  String workshopAssignTotal(int qty, String rate, String total) {
+    return '$qty × $rate = $total';
+  }
+
+  @override
+  String get workshopAssignConfirm => 'Assign';
+
+  @override
+  String workshopAssigned(String piece, String name) {
+    return '$piece → $name';
+  }
+
+  @override
+  String workshopUnassigned(String piece) {
+    return 'Karigar removed from $piece';
+  }
+
+  @override
+  String get workshopAssignEmpty =>
+      'No karigars yet. Add one to track piece-rate wages.';
+
+  @override
+  String get workshopFilterAll => 'All';
+
+  @override
+  String get workshopFilterUnassigned => 'Unassigned';
 }

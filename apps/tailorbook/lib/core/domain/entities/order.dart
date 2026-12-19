@@ -77,6 +77,9 @@ class OrderItem extends Equatable {
     this.fabricNotes = '',
     this.notes = '',
     this.stage = ProductionStage.received,
+    this.workerId,
+    this.workerRate = 0,
+    this.stitchedAt,
   });
 
   final String id;
@@ -100,7 +103,18 @@ class OrderItem extends Equatable {
   final String notes;
   final ProductionStage stage;
 
+  /// The karigar stitching this piece, if assigned.
+  final String? workerId;
+
+  /// What the karigar earns per piece (minor units).
+  final int workerRate;
+
+  /// When the piece left stitching; the karigar has earned it from then.
+  final DateTime? stitchedAt;
+
   int get total => unitPrice * quantity;
+
+  bool get isStitched => stage.index > ProductionStage.stitching.index;
 
   OrderItem copyWith({ProductionStage? stage}) => OrderItem(
     id: id,
@@ -115,6 +129,9 @@ class OrderItem extends Equatable {
     fabricNotes: fabricNotes,
     notes: notes,
     stage: stage ?? this.stage,
+    workerId: workerId,
+    workerRate: workerRate,
+    stitchedAt: stitchedAt,
   );
 
   @override
@@ -131,6 +148,9 @@ class OrderItem extends Equatable {
     fabricNotes,
     notes,
     stage,
+    workerId,
+    workerRate,
+    stitchedAt,
   ];
 }
 
@@ -191,6 +211,8 @@ class Order extends Equatable {
     this.taxPercent = 0,
     this.paid = 0,
     this.notes = '',
+    this.rack = '',
+    this.readyAt,
   });
 
   final String id;
@@ -213,6 +235,12 @@ class Order extends Equatable {
   /// Sum of payments minus refunds, minor units.
   final int paid;
   final String notes;
+
+  /// Where the finished order hangs, e.g. "B-12".
+  final String rack;
+
+  /// When the order became ready to collect (null while in work).
+  final DateTime? readyAt;
   final List<OrderItem> items;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -227,6 +255,12 @@ class Order extends Equatable {
   int get balance => totals.total - paid;
   bool get isPaid => balance <= 0;
   int get pieces => items.fold(0, (sum, item) => sum + item.quantity);
+
+  /// Whole days a ready order has waited for pickup at [now].
+  int daysWaiting(DateTime now) =>
+      status == OrderStatus.ready && readyAt != null
+      ? now.difference(readyAt!).inDays
+      : 0;
 
   /// Open and past its due date at [now].
   bool isOverdue(DateTime now) => status.isOpen && dueAt.isBefore(now);
@@ -260,6 +294,8 @@ class Order extends Equatable {
     taxPercent,
     paid,
     notes,
+    rack,
+    readyAt,
     items,
     createdAt,
     updatedAt,

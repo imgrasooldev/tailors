@@ -374,5 +374,83 @@
         "type": "int"
       }
     }
-  }
+  },
+  "orderWaitingDays": "{days, plural, =0{Ready today} =1{Waiting 1 day} other{Waiting {days} days}}",
+  "@orderWaitingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "orderRackLabel": "Rack {rack}",
+  "@orderRackLabel": {
+    "placeholders": {
+      "rack": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersWaitingBanner": "{count, plural, =1{1 order waiting to be collected} other{{count} orders waiting to be collected}}",
+  "@ordersWaitingBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersWaitingBannerHint": "Ready for {days}+ days. Uncollected clothes keep your money stuck.",
+  "@ordersWaitingBannerHint": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersWaitingBannerAction": "Send reminders",
+  "ordersWaitingSheetTitle": "Waiting to be collected",
+  "ordersWaitingSheetHint": "Each button opens WhatsApp with a polite pickup reminder. You tap send.",
+  "orderRemind": "Remind",
+  "orderReminded": "Sent",
+  "orderMsgPickup": "Assalam o Alaikum {name},\nA gentle reminder: your order {number} has been ready at {shop} for {days} days. Please collect it at your convenience.",
+  "@orderMsgPickup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "orderSetRack": "Set rack",
+  "orderRackTitle": "Rack / shelf",
+  "orderRackHint": "e.g. B-12",
+  "orderRackHelp": "Where the finished clothes are kept, so anyone can find them at pickup.",
+  "orderRackRecent": "Recently used",
+  "orderRackClear": "Clear rack",
+  "orderRackSaved": "Rack saved",
+  "orderKarigar": "Karigar: {name}",
+  "@orderKarigar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderExpressAuto": "Express +{percent}%",
+  "@orderExpressAuto": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "orderExpressAutoHint": "Express charge added automatically. Edit it if needed."
 }

@@ -10,6 +10,7 @@ import '../../../../shared/presentation/failure_message.dart';
 import '../list/orders_cubit.dart';
 import '../list/orders_state.dart';
 import '../widgets/order_actions.dart';
+import '../widgets/pickup_reminders_sheet.dart';
 
 /// The orders tab.
 class OrdersPage extends StatelessWidget {
@@ -185,29 +186,48 @@ class _OrdersBody extends StatelessWidget {
         actionLabel: l10n.orderNew,
         onAction: () => context.push(AppRoutes.orderNew()),
       ),
-      OrdersState(:final orders, :final now) => ListView.separated(
-        key: ValueKey(state.filter),
-        padding: const EdgeInsets.fromLTRB(
-          Space.md,
-          Space.xs,
-          Space.md,
-          Space.xxl * 2,
+      OrdersState(:final orders, :final now, :final waiting, :final filter) =>
+        ListView.separated(
+          key: ValueKey(filter),
+          padding: const EdgeInsets.fromLTRB(
+            Space.md,
+            Space.xs,
+            Space.md,
+            Space.xxl * 2,
+          ),
+          itemCount: orders.length + (_showBanner(state) ? 1 : 0),
+          separatorBuilder: (_, _) => Space.gapSm,
+          itemBuilder: (context, position) {
+            var index = position;
+            if (_showBanner(state)) {
+              if (index == 0) {
+                return WaitingBanner(
+                  waiting: waiting,
+                  now: now ?? waiting.first.bookedAt,
+                  minDays: waitingReminderDays,
+                );
+              }
+              index--;
+            }
+            final order = orders[index];
+            return SwipeableOrderCard(
+              key: ValueKey(order.id),
+              order: order,
+              now: now ?? order.bookedAt,
+              onTap: () => context.push(AppRoutes.order(order.id)),
+              onAdvance: context.read<OrdersCubit>().advance,
+              onUndo: context.read<OrdersCubit>().undo,
+            );
+          },
         ),
-        itemCount: orders.length,
-        separatorBuilder: (_, _) => Space.gapSm,
-        itemBuilder: (context, index) => SwipeableOrderCard(
-          key: ValueKey(orders[index].id),
-          order: orders[index],
-          now: now ?? orders[index].bookedAt,
-          onTap: () => context.push(AppRoutes.order(orders[index].id)),
-          onAdvance: context.read<OrdersCubit>().advance,
-          onUndo: context.read<OrdersCubit>().undo,
-        ),
-      ),
     };
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 200),
       child: child,
     );
   }
+
+  /// The reminder card sits above the "Ready" list when anything waits.
+  static bool _showBanner(OrdersState s) =>
+      s.filter == OrdersFilter.ready && s.waiting.isNotEmpty;
 }

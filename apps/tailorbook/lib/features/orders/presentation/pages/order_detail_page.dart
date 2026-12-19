@@ -19,6 +19,7 @@ import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
 import '../detail/order_detail_cubit.dart';
 import '../invoice/invoice_pdf.dart';
+import '../widgets/order_card.dart';
 import '../widgets/order_messages.dart';
 import '../widgets/payment_sheet.dart';
 import '../widgets/totals_card.dart';
@@ -43,6 +44,7 @@ class OrderDetailPage extends StatelessWidget {
           OrderDetailEffect.deleted => l10n.orderDeleted,
           OrderDetailEffect.paymentAdded => l10n.paymentSaved,
           OrderDetailEffect.paymentDeleted => l10n.paymentDeleted,
+          OrderDetailEffect.rackSaved => l10n.orderRackSaved,
           OrderDetailEffect.stageMoved || OrderDetailEffect.none => null,
         };
         if (message != null) context.showMessage(message);
@@ -148,6 +150,10 @@ class _Detail extends StatelessWidget {
               for (final item in order.items) ...[
                 _PieceProgress(
                   item: item,
+                  workerName: switch (item.workerId) {
+                    final id? => state.workerNames[id],
+                    null => null,
+                  },
                   enabled: order.status != OrderStatus.cancelled,
                   onStage: (stage) => cubit.moveStage(item, stage),
                 ),
@@ -350,6 +356,10 @@ class _HeaderCard extends StatelessWidget {
                 foreground: context.palette.warning,
               ),
             ],
+            if (order.status == OrderStatus.ready || order.rack.isNotEmpty) ...[
+              Space.gapMd,
+              _RackRow(order: order, now: now),
+            ],
             Space.gapMd,
             Row(
               children: [
@@ -374,6 +384,159 @@ class _HeaderCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// How long a ready order has waited, and the rack it sits on. The rack
+/// is one tap to set: "Set rack" stands out until it is filled.
+class _RackRow extends StatelessWidget {
+  const new({required this.order, required this.now});
+
+  final Order order;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final waiting = order.status == OrderStatus.ready && order.readyAt != null;
+    final days = order.daysWaiting(now);
+    final (bg, fg) = waitingColors(context, days);
+    final editable = order.status != OrderStatus.cancelled;
+    return Wrap(
+      spacing: Space.sm,
+      runSpacing: Space.sm,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (waiting)
+          Pill(
+            label: l10n.orderWaitingDays(days),
+            icon: Icons.hourglass_bottom,
+            background: bg,
+            foreground: fg,
+          ),
+        if (order.rack.isNotEmpty)
+          ActionChip(
+            key: const Key('order-rack'),
+            avatar: const Icon(Icons.shelves, size: 18),
+            label: Text(l10n.orderRackLabel(order.rack)),
+            tooltip: l10n.orderRackTitle,
+            onPressed: editable ? () => _editRack(context, order) : null,
+          )
+        else if (editable)
+          FilledButton.tonalIcon(
+            key: const Key('order-set-rack'),
+            onPressed: () => _editRack(context, order),
+            icon: const Icon(Icons.shelves, size: 18),
+            label: Text(l10n.orderSetRack),
+          ),
+      ],
+    );
+  }
+}
+
+Future<void> _editRack(BuildContext context, Order order) async {
+  final cubit = context.read<OrderDetailCubit>();
+  final recent = await cubit.recentRacks();
+  if (!context.mounted) return;
+  final rack = await showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => _RackSheet(initial: order.rack, recent: recent),
+  );
+  if (rack != null && rack != order.rack) await cubit.setRack(rack);
+}
+
+class _RackSheet extends StatefulWidget {
+  const new({required this.initial, required this.recent});
+
+  final String initial;
+  final List<String> recent;
+
+  @override
+  State<_RackSheet> createState() => _RackSheetState();
+}
+
+class _RackSheetState extends State<_RackSheet> {
+  late final _controller = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _save([String? value]) =>
+      Navigator.of(context).pop((value ?? _controller.text).trim());
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        Space.md,
+        0,
+        Space.md,
+        Space.md + MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.orderRackTitle, style: context.text.titleLarge),
+          Space.gapXs,
+          Text(
+            l10n.orderRackHelp,
+            style: context.text.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
+          ),
+          Space.gapMd,
+          TextField(
+            key: const Key('rack-field'),
+            controller: _controller,
+            autofocus: true,
+            textCapitalization: TextCapitalization.characters,
+            textInputAction: TextInputAction.done,
+            decoration: InputDecoration(
+              labelText: l10n.orderRackTitle,
+              hintText: l10n.orderRackHint,
+              prefixIcon: const Icon(Icons.shelves),
+            ),
+            onSubmitted: (_) => _save(),
+          ),
+          if (widget.recent.isNotEmpty) ...[
+            Space.gapMd,
+            Text(l10n.orderRackRecent, style: context.text.labelLarge),
+            Space.gapSm,
+            Wrap(
+              spacing: Space.sm,
+              runSpacing: Space.sm,
+              children: [
+                for (final rack in widget.recent)
+                  ActionChip(label: Text(rack), onPressed: () => _save(rack)),
+              ],
+            ),
+          ],
+          Space.gapLg,
+          Row(
+            children: [
+              if (widget.initial.isNotEmpty)
+                TextButton(
+                  onPressed: () => _save(''),
+                  child: Text(l10n.orderRackClear),
+                ),
+              const Spacer(),
+              FilledButton(
+                key: const Key('rack-save'),
+                onPressed: _save,
+                child: Text(l10n.actionSave),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -405,9 +568,17 @@ class _Fact extends StatelessWidget {
 
 /// A piece with its stage track: tap a stage to move it there.
 class _PieceProgress extends StatelessWidget {
-  const new({required this.item, required this.enabled, required this.onStage});
+  const new({
+    required this.item,
+    required this.enabled,
+    required this.onStage,
+    this.workerName,
+  });
 
   final OrderItem item;
+
+  /// The karigar stitching this piece, when one is assigned.
+  final String? workerName;
   final bool enabled;
   final ValueChanged<ProductionStage> onStage;
 
@@ -494,6 +665,27 @@ class _PieceProgress extends StatelessWidget {
                       ),
                   ],
                 ),
+                if (workerName case final name? when name.isNotEmpty)
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.person_outline,
+                        size: 16,
+                        color: colors.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: Space.xs),
+                      Expanded(
+                        child: Text(
+                          l10n.orderKarigar(name),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.text.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),

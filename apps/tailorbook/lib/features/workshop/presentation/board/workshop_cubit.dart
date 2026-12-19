@@ -5,7 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kit_core/kit_core.dart';
 
 import '../../../../core/domain/entities/order.dart';
+import '../../../../core/domain/entities/worker.dart';
 import '../../../../core/domain/repositories/order_repository.dart';
+import '../../../../core/domain/repositories/worker_repository.dart';
 
 enum WorkshopStatus { loading, ready, failure }
 
@@ -29,7 +31,12 @@ class WorkshopState extends Equatable {
     this.lastMove,
     this.moveId = 0,
     this.failure,
+    this.workers = const [],
+    this.filter,
   });
+
+  /// Shows only pieces with no karigar.
+  static const unassigned = '';
 
   final WorkshopStatus status;
   final List<ProductionCard> cards;
@@ -40,8 +47,32 @@ class WorkshopState extends Equatable {
   final int moveId;
   final Failure? failure;
 
+  /// Every karigar (active first), for chips on cards and the filter row.
+  final List<Worker> workers;
+
+  /// Karigar id to show only their pieces, [unassigned], or null for all.
+  final String? filter;
+
+  Worker? workerOf(ProductionCard card) {
+    final id = card.item.workerId;
+    if (id == null) return null;
+    for (final w in workers) {
+      if (w.id == id) return w;
+    }
+    return null;
+  }
+
+  List<Worker> get activeWorkers => workers.where((w) => w.isActive).toList();
+
+  bool _matches(ProductionCard c) => switch (filter) {
+    null => true,
+    unassigned => c.item.workerId == null,
+    final id => c.item.workerId == id,
+  };
+
+  /// Cards in [stage] that pass the karigar filter.
   List<ProductionCard> inStage(ProductionStage stage) =>
-      cards.where((c) => c.item.stage == stage).toList();
+      cards.where((c) => c.item.stage == stage && _matches(c)).toList();
 
   /// Pieces (by quantity) still in the workshop.
   int get pieces => cards.fold(0, (sum, c) => sum + c.item.quantity);
@@ -80,6 +111,8 @@ class WorkshopState extends Equatable {
     StageMove? lastMove,
     int? moveId,
     Failure? failure,
+    List<Worker>? workers,
+    String? Function()? filter,
   }) => WorkshopState(
     status: status ?? this.status,
     cards: cards ?? this.cards,
@@ -87,21 +120,44 @@ class WorkshopState extends Equatable {
     lastMove: lastMove ?? this.lastMove,
     moveId: moveId ?? this.moveId,
     failure: failure,
+    workers: workers ?? this.workers,
+    filter: filter == null ? this.filter : filter(),
   );
 
   @override
-  List<Object?> get props => [status, cards, now, lastMove, moveId, failure];
+  List<Object?> get props => [
+    status,
+    cards,
+    now,
+    lastMove,
+    moveId,
+    failure,
+    workers,
+    filter,
+  ];
 }
 
 /// The workshop board: every piece not yet delivered, by stage.
 class WorkshopCubit extends Cubit<WorkshopState> {
-  new(this._orders, this._clock) : super(const WorkshopState());
+  new(this._orders, this._clock, this._workers) : super(const WorkshopState());
 
   final OrderRepository _orders;
   final Clock _clock;
+  final WorkerRepository _workers;
   StreamSubscription<List<ProductionCard>>? _subscription;
+  StreamSubscription<List<WorkerAccount>>? _workerSubscription;
 
   void start() {
+    unawaited(_workerSubscription?.cancel());
+    _workerSubscription = _workers.watchAccounts().listen((accounts) {
+      final workers = [for (final a in accounts) a.worker];
+      final filter = state.filter;
+      final keep =
+          filter == null ||
+          filter == WorkshopState.unassigned ||
+          workers.any((w) => w.id == filter);
+      emit(state.copyWith(workers: workers, filter: keep ? null : () => null));
+    }, onError: (Object _, StackTrace _) {});
     unawaited(_subscription?.cancel());
     _subscription = _orders.watchProduction().listen(
       (cards) => emit(
@@ -148,8 +204,32 @@ class WorkshopCubit extends Cubit<WorkshopState> {
     if (result case Err(:final failure)) emit(state.copyWith(failure: failure));
   }
 
+  /// Karigar id, [WorkshopState.unassigned], or null for every piece.
+  void selectFilter(String? filter) =>
+      emit(state.copyWith(filter: () => filter));
+
+  /// Gives [card] to a karigar at [rate] per piece, or takes it back
+  /// ([workerId] null). Returns true when saved.
+  Future<bool> assign(
+    ProductionCard card,
+    String? workerId, {
+    int rate = 0,
+  }) async {
+    final result = await _workers.assign(
+      card.item.id,
+      workerId,
+      rate: workerId == null ? 0 : rate,
+    );
+    if (result case Err(:final failure)) {
+      emit(state.copyWith(failure: failure));
+      return false;
+    }
+    return true;
+  }
+
   @override
   Future<void> close() async {
+    await _workerSubscription?.cancel();
     await _subscription?.cancel();
     await super.close();
   }

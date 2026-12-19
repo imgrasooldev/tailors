@@ -12,6 +12,7 @@ import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
 import '../board/workshop_cubit.dart';
+import '../widgets/assign_worker_sheet.dart';
 import '../widgets/production_tile.dart';
 
 /// The workshop floor as a board: one column per stage. Tap a piece to move
@@ -66,6 +67,13 @@ class WorkshopPage extends StatelessWidget {
                   subtitle: state.status == WorkshopStatus.ready
                       ? l10n.workshopSubtitle(state.pieces)
                       : null,
+                  actions: [
+                    IconButton(
+                      tooltip: l10n.workshopKarigars,
+                      icon: const Icon(Icons.engineering_outlined),
+                      onPressed: () => context.push(AppRoutes.workers),
+                    ),
+                  ],
                 ),
                 Expanded(child: _content(context, state)),
               ],
@@ -95,11 +103,87 @@ class WorkshopPage extends StatelessWidget {
       WorkshopStatus.ready => Column(
         children: [
           _Summary(state: state),
+          if (state.workers.isNotEmpty) _WorkerFilter(state: state),
           Expanded(child: _Board(state: state)),
         ],
       ),
     };
   }
+}
+
+/// "All · Unassigned · Rashid · Bilal…" — one karigar's pieces at a time.
+class _WorkerFilter extends StatelessWidget {
+  const new({required this.state});
+
+  final WorkshopState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final cubit = context.read<WorkshopCubit>();
+    Widget chip(String label, String? value, {Widget? avatar}) => Padding(
+      padding: const EdgeInsetsDirectional.only(end: Space.sm),
+      child: ChoiceChip(
+        label: Text(label),
+        avatar: avatar,
+        visualDensity: VisualDensity.compact,
+        selected: state.filter == value,
+        onSelected: (_) => cubit.selectFilter(value),
+      ),
+    );
+    return SizedBox(
+      height: 48,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: Space.md),
+        children: [
+          chip(l10n.workshopFilterAll, null),
+          chip(l10n.workshopFilterUnassigned, WorkshopState.unassigned),
+          for (final worker in state.activeWorkers)
+            chip(
+              worker.name.trim().split(RegExp(r'\s+')).first,
+              worker.id,
+              avatar: CircleAvatar(
+                child: Text(
+                  worker.initials,
+                  style: const TextStyle(fontSize: 9),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Opens the karigar picker for [card] and saves the choice.
+Future<void> _assign(BuildContext context, ProductionCard card) async {
+  final l10n = context.l10n;
+  final cubit = context.read<WorkshopCubit>();
+  final state = cubit.state;
+  final workers = [
+    for (final w in state.workers)
+      if (w.isActive || w.id == card.item.workerId) w,
+  ];
+  final choice = await showAssignWorkerSheet(
+    context,
+    card: card,
+    workers: workers,
+    onAddWorker: () => context.push(AppRoutes.workerNew),
+  );
+  if (choice == null || !context.mounted) return;
+  final ok = await cubit.assign(card, choice.workerId, rate: choice.rate);
+  if (!ok || !context.mounted) return;
+  final piece = card.item.garmentName;
+  final name = [
+    for (final w in workers)
+      if (w.id == choice.workerId) w.name,
+  ].firstOrNull;
+  context.showMessage(
+    name == null
+        ? l10n.workshopUnassigned(piece)
+        : l10n.workshopAssigned(piece, name),
+  );
 }
 
 class _Summary extends StatelessWidget {
@@ -354,6 +438,8 @@ class _StageColumn extends StatelessWidget {
                             onMoveTo: (s) => cubit.moveTo(card, s),
                             onOpenOrder: () =>
                                 context.push(AppRoutes.order(card.orderId)),
+                            worker: state.workerOf(card),
+                            onAssign: () => _assign(context, card).ignore(),
                           );
                         },
                       ),

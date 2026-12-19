@@ -34,6 +34,7 @@ class BusinessProfile extends Equatable {
     this.defaultDeliveryDays = 7,
     this.invoiceTerms = '',
     this.reminderHour = 10,
+    this.expressPercent = 0,
   });
 
   final String name;
@@ -67,6 +68,9 @@ class BusinessProfile extends Equatable {
   /// Local hour delivery reminders fire on the day before delivery.
   final int reminderHour;
 
+  /// Express orders add this percentage of the subtotal as a surcharge.
+  final int expressPercent;
+
   BusinessProfile copyWith({
     String? name,
     String? ownerName,
@@ -85,6 +89,7 @@ class BusinessProfile extends Equatable {
     int? defaultDeliveryDays,
     String? invoiceTerms,
     int? reminderHour,
+    int? expressPercent,
   }) => BusinessProfile(
     name: name ?? this.name,
     ownerName: ownerName ?? this.ownerName,
@@ -103,6 +108,7 @@ class BusinessProfile extends Equatable {
     defaultDeliveryDays: defaultDeliveryDays ?? this.defaultDeliveryDays,
     invoiceTerms: invoiceTerms ?? this.invoiceTerms,
     reminderHour: reminderHour ?? this.reminderHour,
+    expressPercent: expressPercent ?? this.expressPercent,
   );
 
   @override
@@ -124,6 +130,7 @@ class BusinessProfile extends Equatable {
     defaultDeliveryDays,
     invoiceTerms,
     reminderHour,
+    expressPercent,
   ];
 }
 

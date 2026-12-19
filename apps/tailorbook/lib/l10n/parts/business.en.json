@@ -118,5 +118,82 @@
   "reportsNoPayments": "No payments in this period",
   "reportsExport": "Share as PDF",
   "reportsExportFailed": "Couldn't create the PDF",
-  "reportsPdfFooter": "Made with TailorBook — works offline"
+  "reportsPdfFooter": "Made with TailorBook — works offline",
+  "businessExpressPercent": "Express surcharge",
+  "businessExpressPercentHint": "Added automatically to express orders, as % of the stitching price. 0 = off.",
+  "importTitle": "Import from Excel / CSV",
+  "importHint": "Bring your old customer register in",
+  "importIntroTitle": "Bring your register with you",
+  "importIntroBody": "Names, phone numbers and measurements come straight in from a spreadsheet. The file stays on your phone.",
+  "importStep1": "In Excel or Google Sheets, save the sheet as CSV (UTF-8).",
+  "importStep2": "Pick the file here.",
+  "importStep3": "Check what each column is, then import.",
+  "importPick": "Choose CSV file",
+  "importTemplate": "Share a sample file",
+  "importUnreadable": "This file could not be read. Save it as CSV and try again.",
+  "importEmpty": "The file needs a header row and at least one customer.",
+  "importRows": "{count, plural, =1{1 row} other{{count} rows}}",
+  "@importRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importChangeFile": "Change file",
+  "importGarment": "Measurements are for",
+  "importGarmentNone": "No measurements",
+  "importGarmentHint": "Columns named like a measurement (Chest, Waist…) are saved for this garment.",
+  "importColumns": "Columns",
+  "importColumnSample": "e.g. {sample}",
+  "@importColumnSample": {
+    "placeholders": {
+      "sample": {
+        "type": "String"
+      }
+    }
+  },
+  "importIgnore": "Skip this column",
+  "importNeedsName": "Choose which column has the customer names.",
+  "importPreview": "Preview",
+  "importMeasurementsCount": "{count, plural, =1{1 measurement} other{{count} measurements}}",
+  "@importMeasurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importAction": "{count, plural, =1{Import 1 customer} other{Import {count} customers}}",
+  "@importAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importProgress": "Importing {done} of {total}…",
+  "@importProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "importDoneTitle": "Import finished",
+  "importDoneImported": "New customers",
+  "importDoneDuplicates": "Already in your book (same phone)",
+  "importDoneEmpty": "Skipped, no name",
+  "importDoneFailed": "Could not be saved",
+  "importDoneMeasurements": "Measurement records",
+  "importViewCustomers": "View customers",
+  "importAnother": "Import another file",
+  "importColName": "Name",
+  "importColPhone": "Phone",
+  "importColWhatsApp": "WhatsApp",
+  "importColAddress": "Address",
+  "importColNotes": "Notes"
 }

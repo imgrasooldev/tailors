@@ -129,12 +129,20 @@ class OrderEditorBloc extends Bloc<OrderEditorEvent, OrderEditorState> {
       if (customer != null) draft = draft.copyWith(customerId: customer.id);
     }
 
+    final expressPercent = profile?.expressPercent ?? 0;
+    final auto =
+        draft.isExpress &&
+        expressPercent > 0 &&
+        draft.surcharge > 0 &&
+        draft.surcharge == (draft.subtotal * expressPercent / 100).round();
     emit(
       OrderEditorState(
         status: OrderEditorStatus.editing,
         draft: draft,
         customer: customer,
         defaultDeliveryDays: days,
+        expressPercent: expressPercent,
+        surchargeIsAuto: auto,
         dueDayOrders: await _ordersDueOn(draft.dueAt, exceptId: draft.id),
         failure: failure,
       ),
@@ -178,10 +186,18 @@ class OrderEditorBloc extends Bloc<OrderEditorEvent, OrderEditorState> {
     Emitter<OrderEditorState> emit,
   ) => emit(
     state.copyWith(
-      draft: state.draft.copyWith(items: [...state.draft.items, event.item]),
+      draft: _withAutoSurcharge(
+        state.draft.copyWith(items: [...state.draft.items, event.item]),
+      ),
       fieldErrors: _without('items'),
     ),
   );
+
+  /// Keeps an express surcharge the app added in step with the pieces.
+  OrderDraft _withAutoSurcharge(OrderDraft draft) =>
+      state.surchargeIsAuto && draft.isExpress
+      ? draft.copyWith(surcharge: state.expressSurchargeFor(draft.subtotal))
+      : draft;
 
   void _onItemChanged(
     OrderEditorItemChanged event,
@@ -192,7 +208,7 @@ class OrderEditorBloc extends Bloc<OrderEditorEvent, OrderEditorState> {
     items[event.index] = event.item;
     emit(
       state.copyWith(
-        draft: state.draft.copyWith(items: items),
+        draft: _withAutoSurcharge(state.draft.copyWith(items: items)),
         fieldErrors: _without('items'),
       ),
     );
@@ -205,7 +221,11 @@ class OrderEditorBloc extends Bloc<OrderEditorEvent, OrderEditorState> {
     final items = [...state.draft.items];
     if (event.index < 0 || event.index >= items.length) return;
     items.removeAt(event.index);
-    emit(state.copyWith(draft: state.draft.copyWith(items: items)));
+    emit(
+      state.copyWith(
+        draft: _withAutoSurcharge(state.draft.copyWith(items: items)),
+      ),
+    );
   }
 
   Future<void> _onDatesChanged(
@@ -230,20 +250,41 @@ class OrderEditorBloc extends Bloc<OrderEditorEvent, OrderEditorState> {
   void _onTermsChanged(
     OrderEditorTermsChanged event,
     Emitter<OrderEditorState> emit,
-  ) => emit(
-    state.copyWith(
-      draft: state.draft.copyWith(
-        isExpress: event.isExpress,
-        discount: event.discount,
-        surcharge: event.surcharge,
-        taxPercent: event.taxPercent,
-        advance: event.advance,
-        advanceMethod: event.advanceMethod,
-        notes: event.notes,
+  ) {
+    var draft = state.draft.copyWith(
+      isExpress: event.isExpress,
+      discount: event.discount,
+      surcharge: event.surcharge,
+      taxPercent: event.taxPercent,
+      advance: event.advance,
+      advanceMethod: event.advanceMethod,
+      notes: event.notes,
+    );
+    // Typing a surcharge makes it the tailor's own: express stops touching it.
+    var auto = event.surcharge == null && state.surchargeIsAuto;
+    final expressChanged =
+        event.isExpress != null && event.isExpress != state.draft.isExpress;
+    if (expressChanged && event.surcharge == null) {
+      if (draft.isExpress &&
+          state.expressPercent > 0 &&
+          (draft.surcharge == 0 || auto)) {
+        draft = draft.copyWith(
+          surcharge: state.expressSurchargeFor(draft.subtotal),
+        );
+        auto = true;
+      } else if (!draft.isExpress && auto) {
+        draft = draft.copyWith(surcharge: 0);
+        auto = false;
+      }
+    }
+    emit(
+      state.copyWith(
+        draft: draft,
+        surchargeIsAuto: auto,
+        fieldErrors: _without('amounts'),
       ),
-      fieldErrors: _without('amounts'),
-    ),
-  );
+    );
+  }
 
   Future<void> _onSaved(
     OrderEditorSaved event,

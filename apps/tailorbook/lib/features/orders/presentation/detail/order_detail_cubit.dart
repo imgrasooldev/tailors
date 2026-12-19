@@ -8,6 +8,7 @@ import 'package:rxdart/rxdart.dart';
 import '../../../../core/domain/entities/order.dart';
 import '../../../../core/domain/entities/payment.dart';
 import '../../../../core/domain/repositories/order_repository.dart';
+import '../../../../core/domain/repositories/worker_repository.dart';
 import '../../data/order_reminders.dart';
 
 enum OrderDetailStatus { loading, ready, notFound, failure }
@@ -21,6 +22,7 @@ enum OrderDetailEffect {
   paymentAdded,
   paymentDeleted,
   stageMoved,
+  rackSaved,
 }
 
 class OrderDetailState extends Equatable {
@@ -29,6 +31,7 @@ class OrderDetailState extends Equatable {
     this.order,
     this.payments = const [],
     this.now,
+    this.workerNames = const {},
     this.effect = OrderDetailEffect.none,
     this.effectId = 0,
     this.isWorking = false,
@@ -39,6 +42,9 @@ class OrderDetailState extends Equatable {
   final Order? order;
   final List<Payment> payments;
   final DateTime? now;
+
+  /// Karigar names by id, for pieces handed to someone.
+  final Map<String, String> workerNames;
   final OrderDetailEffect effect;
 
   /// Grows with every effect, so the same effect twice still notifies.
@@ -51,6 +57,7 @@ class OrderDetailState extends Equatable {
     Order? order,
     List<Payment>? payments,
     DateTime? now,
+    Map<String, String>? workerNames,
     OrderDetailEffect? effect,
     int? effectId,
     bool? isWorking,
@@ -60,6 +67,7 @@ class OrderDetailState extends Equatable {
     order: order ?? this.order,
     payments: payments ?? this.payments,
     now: now ?? this.now,
+    workerNames: workerNames ?? this.workerNames,
     effect: effect ?? this.effect,
     effectId: effectId ?? this.effectId,
     isWorking: isWorking ?? this.isWorking,
@@ -72,6 +80,7 @@ class OrderDetailState extends Equatable {
     order,
     payments,
     now,
+    workerNames,
     effect,
     effectId,
     isWorking,
@@ -82,17 +91,29 @@ class OrderDetailState extends Equatable {
 /// One order, live: pieces move on the workshop board and payments arrive
 /// while this screen is open.
 class OrderDetailCubit extends Cubit<OrderDetailState> {
-  new(this._orders, this._clock, this._reminders)
+  new(this._orders, this._clock, this._reminders, {this._workers})
     : super(const OrderDetailState());
 
   final OrderRepository _orders;
   final Clock _clock;
   final OrderReminders _reminders;
+  final WorkerRepository? _workers;
   StreamSubscription<void>? _subscription;
+  StreamSubscription<void>? _workerSubscription;
   String? _orderId;
 
   void start(String orderId) {
     _orderId = orderId;
+    unawaited(_workerSubscription?.cancel());
+    _workerSubscription = _workers?.watchAccounts().listen(
+      (accounts) => emit(
+        state.copyWith(
+          workerNames: {for (final a in accounts) a.worker.id: a.worker.name},
+        ),
+      ),
+      // Names are a nicety: the order still shows without them.
+      onError: (Object _) {},
+    );
     unawaited(_subscription?.cancel());
     _subscription =
         Rx.combineLatest2(
@@ -130,6 +151,28 @@ class OrderDetailCubit extends Cubit<OrderDetailState> {
     () => _orders.setItemStage(item.id, stage),
     OrderDetailEffect.stageMoved,
   );
+
+  /// Where the finished clothes are kept; empty clears it.
+  Future<void> setRack(String rack) async {
+    final id = _orderId;
+    if (id == null) return;
+    await _run(() => _orders.setRack(id, rack), OrderDetailEffect.rackSaved);
+  }
+
+  /// Racks used lately on other orders, most recent first, so the tailor
+  /// picks instead of typing.
+  Future<List<String>> recentRacks({int limit = 8}) async {
+    final orders = await _orders.watchOrders().first;
+    final sorted = [...orders]
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final racks = <String>{};
+    for (final o in sorted) {
+      if (o.id == _orderId || o.rack.isEmpty) continue;
+      racks.add(o.rack);
+      if (racks.length == limit) break;
+    }
+    return racks.toList();
+  }
 
   Future<void> markDelivered() async {
     final id = _orderId;
@@ -203,6 +246,7 @@ class OrderDetailCubit extends Cubit<OrderDetailState> {
   @override
   Future<void> close() async {
     await _subscription?.cancel();
+    await _workerSubscription?.cancel();
     await super.close();
   }
 }

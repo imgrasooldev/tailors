@@ -88,6 +88,13 @@ class OrdersCubit extends Cubit<OrdersState> {
     if (filter == OrdersFilter.overdue || filter == OrdersFilter.dueToday) {
       shown.sort((a, b) => a.dueAt.compareTo(b.dueAt));
     }
+    if (filter == OrdersFilter.ready) shown.sort(byLongestWaiting);
+    final waiting = [
+      for (final o in _all)
+        if (o.status == OrderStatus.ready &&
+            o.daysWaiting(now) >= waitingReminderDays)
+          o,
+    ]..sort(byLongestWaiting);
     final open = _all.where((o) => o.status.isOpen);
     emit(
       state.copyWith(
@@ -99,6 +106,7 @@ class OrdersCubit extends Cubit<OrdersState> {
             f: _all.where((o) => f.matches(o, now)).length,
         },
         openCount: open.length,
+        waiting: waiting,
         toCollect: open.fold<int>(
           0,
           (sum, o) => sum + (o.balance > 0 ? o.balance : 0),

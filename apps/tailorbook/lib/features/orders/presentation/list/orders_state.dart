@@ -38,6 +38,17 @@ bool isSameLocalDay(DateTime a, DateTime b) {
   return x.year == y.year && x.month == y.month && x.day == y.day;
 }
 
+/// A ready order uncollected this many days gets a pickup reminder.
+const waitingReminderDays = 3;
+
+/// Ready orders, longest waiting first (orders without a ready time last).
+int byLongestWaiting(Order a, Order b) => switch ((a.readyAt, b.readyAt)) {
+  (final x?, final y?) => x.compareTo(y),
+  (null, null) => a.dueAt.compareTo(b.dueAt),
+  (null, _) => 1,
+  (_, null) => -1,
+};
+
 class OrdersState extends Equatable {
   const new({
     this.status = OrdersStatus.loading,
@@ -46,6 +57,7 @@ class OrdersState extends Equatable {
     this.counts = const {},
     this.openCount = 0,
     this.toCollect = 0,
+    this.waiting = const [],
     this.query = '',
     this.now,
     this.failure,
@@ -61,6 +73,10 @@ class OrdersState extends Equatable {
   /// Open orders and the money still owed on them, for the header.
   final int openCount;
   final int toCollect;
+
+  /// Ready orders not collected for [waitingReminderDays] or more, oldest
+  /// first — candidates for a pickup reminder.
+  final List<Order> waiting;
   final String query;
 
   /// When the list was last loaded, for due-date labels.
@@ -77,6 +93,7 @@ class OrdersState extends Equatable {
     Map<OrdersFilter, int>? counts,
     int? openCount,
     int? toCollect,
+    List<Order>? waiting,
     String? query,
     DateTime? now,
     Failure? failure,
@@ -87,6 +104,7 @@ class OrdersState extends Equatable {
     counts: counts ?? this.counts,
     openCount: openCount ?? this.openCount,
     toCollect: toCollect ?? this.toCollect,
+    waiting: waiting ?? this.waiting,
     query: query ?? this.query,
     now: now ?? this.now,
     failure: failure,
@@ -100,6 +118,7 @@ class OrdersState extends Equatable {
     counts,
     openCount,
     toCollect,
+    waiting,
     query,
     now,
     failure,

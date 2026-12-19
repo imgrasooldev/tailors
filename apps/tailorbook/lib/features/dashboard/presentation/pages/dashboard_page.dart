@@ -357,6 +357,7 @@ class _StatusStrip extends StatelessWidget {
         summary.dueToday,
         l10n.dashboardDueToday,
         palette.warning,
+        null,
       ),
       (
         'overdue',
@@ -364,6 +365,7 @@ class _StatusStrip extends StatelessWidget {
         summary.overdue,
         l10n.dashboardOverdue,
         colors.error,
+        null,
       ),
       (
         'ready',
@@ -371,6 +373,9 @@ class _StatusStrip extends StatelessWidget {
         summary.readyForPickup,
         l10n.dashboardReady,
         palette.success,
+        summary.oldestWaitingDays > 0
+            ? l10n.dashboardOldestWaiting(summary.oldestWaitingDays)
+            : null,
       ),
       (
         'active',
@@ -378,13 +383,14 @@ class _StatusStrip extends StatelessWidget {
         summary.activeOrders,
         l10n.dashboardActiveOrders,
         colors.primary,
+        null,
       ),
     ];
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final (index, (filter, icon, count, label, tone))
+          for (final (index, (filter, icon, count, label, tone, note))
               in tiles.indexed) ...[
             if (index > 0) Space.gapSm,
             Expanded(
@@ -394,6 +400,7 @@ class _StatusStrip extends StatelessWidget {
                 count: count,
                 label: label,
                 tone: tone,
+                note: note,
                 onTap: () => context.go(AppRoutes.ordersFiltered(filter)),
               ),
             ),
@@ -413,6 +420,7 @@ class StatusCounter extends StatelessWidget {
     required this.label,
     required this.tone,
     required this.onTap,
+    this.note,
     super.key,
   });
 
@@ -422,13 +430,16 @@ class StatusCounter extends StatelessWidget {
   final Color tone;
   final VoidCallback onTap;
 
+  /// A small extra line under the label, e.g. "oldest 9d".
+  final String? note;
+
   @override
   Widget build(BuildContext context) {
     final active = count > 0;
     final accent = active ? tone : context.colors.onSurfaceVariant;
     return Semantics(
       button: true,
-      label: '$label: $count',
+      label: [label, '$count', ?note].join(': '),
       excludeSemantics: true,
       child: Card(
         color: active
@@ -471,6 +482,16 @@ class StatusCounter extends StatelessWidget {
                     height: 1.2,
                   ),
                 ),
+                if (note case final note?)
+                  Text(
+                    note,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.labelSmall?.copyWith(
+                      color: accent,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
               ],
             ),
           ),
