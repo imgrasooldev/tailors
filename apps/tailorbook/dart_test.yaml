@@ -3,4 +3,8 @@ tags:
   #   flutter test test/screens --run-skipped --update-goldens
   screens:
     skip: "Screenshot harness; run with --run-skipped"
+  # Google Play listing graphics: writes PNGs to store/. Run with
+  #   flutter test test/store --run-skipped   (STORE_LANG=ur for Urdu)
+  store:
+    skip: "Store graphics harness; run with --run-skipped"
   golden:

@@ -109,53 +109,116 @@ If you later add Firebase Analytics, Crashlytics, ads or a cloud sync,
 
 ## 6. Store listing (copy-paste)
 
-**App name (30):** `TailorBook: Tailor Measurement`
+Add **English (en-US)** as the default language and **Urdu (ur)** as a
+translation. Graphics are ready in `apps/tailorbook/store/` (8 phone
+screenshots per language at 1080×1920, `feature_graphic*.png`
+1024×500, `icon_512.png`).
 
-**Short description (80):**
-`Offline tailor diary: customers, measurements, orders, invoices & reminders.`
+### English
+
+**App name (max 30):** `TailorBook - Tailor Diary`
+
+**Short description (max 80):**
+`Offline tailor diary: measurements, orders, karigar wages & stitching guide.`
 
 **Full description:**
 
 ```text
-TailorBook is the digital diary for tailors, boutiques and fashion designers.
-Everything works 100% offline — no signup, no internet, no monthly server.
+TailorBook is the complete digital diary for tailors, boutiques and
+fashion designers. It works 100% offline: no signup, no internet, no
+monthly fee for a server. Your customers' data never leaves your phone.
 
 ✂ MEASUREMENTS FOR EVERY GARMENT
-Shalwar kameez, kurta, sherwani, waistcoat, ladies suit, saree blouse,
-lehenga, abaya, thobe, two/three-piece suit, blazer, formal shirt, dress
-pant, gown, kids wear, school & office uniforms, alterations — 50 ready
-templates, plus your own garments and fields. Inches or centimetres, with
-¼ ½ ¾ fractions. Every change is kept, so you can compare old and new sizes.
+Shalwar kameez, kurta, sherwani, waistcoat, ladies suit, frock, anarkali,
+lehenga, saree blouse, abaya, two/three-piece suit, blazer, office shirt,
+dress pant, kids wear and uniforms: 50+ ready templates, plus your own
+garments and fields. Inches or cm with ¼ ½ ¾. Old sizes are kept, so you
+can compare.
 
-👨‍👩‍👧 CUSTOMERS & FAMILIES
-Customer profiles with WhatsApp, VIP tags, family members, full order and
-payment history and outstanding balance.
+🧾 ORDERS, ADVANCE & BALANCE
+Multi-piece orders with design choices (collar, cuff, pocket, daaman,
+shalwar style…), advance, balance, discount and express surcharge. A
+delivery calendar warns you before you overbook a day. Professional PDF
+invoices and WhatsApp messages: order confirmed, ready for pickup, balance
+reminder.
 
-🧾 ORDERS, INVOICES & PAYMENTS
-Multi-piece orders with design choices (collar, cuff, pocket, daman,
-shalwar style, lapel…), advance and balance, express orders, discounts and
-tax. Professional PDF invoices on A4, A5 or 80 mm thermal printers. Send
-order confirmations and "ready for pickup" messages on WhatsApp.
+🧵 WORKSHOP & KARIGAR WAGES
+Move every piece from cutting to stitching, trial and ready. Assign pieces
+to your karigars with their per-piece rate: their wages are calculated
+automatically. Record advances and payments and share a payslip on
+WhatsApp or PDF.
 
-🧵 WORKSHOP BOARD
-See every piece from cutting to stitching, finishing, trial and ready. One
-tap moves a piece forward.
+📦 NEVER FORGET A PICKUP
+See how many days each ready order has been waiting, which rack it is on,
+and send pickup reminders in one tap.
 
-📊 DASHBOARD & REPORTS
-Today's deliveries, overdue orders, monthly income, expenses and profit.
+📚 LEARN STITCHING & NEW TRENDS
+Step-by-step lessons (office shirt, dress pant, shalwar, kameez, kurta,
+waistcoat, frocks, fitting and alterations), a design library of classic
+styles, and a season guide of new trends with the measurements and
+stitching method for each.
 
-🔒 PRIVATE BY DESIGN
-Your customers' data never leaves your phone. Optional fingerprint lock and
-backup to a file you control.
+👥 CUSTOMERS & KHATA
+Customer profiles with WhatsApp, VIP, full order and payment history and
+an account (khata) with the outstanding balance. Import your old register
+from Excel / CSV.
+
+📊 REPORTS & BACKUP
+Today's deliveries, late orders, monthly income, expenses and profit.
+Backup to a file you keep, and an optional fingerprint lock.
 
 Available in English and اردو.
 ```
 
-**Graphics:** 512×512 icon → `apps/tailorbook/assets/brand/icon_preview.png`
-is a preview; export `icon.png` at 512×512 for the console. Feature graphic
-1024×500 and at least 2 phone screenshots are needed (take them from the
-running app: Dashboard, Measurement editor, Order detail, Invoice PDF,
-Workshop board).
+### اردو (ur)
+
+**App name:** `ٹیلر بُک: درزی کی ڈائری`
+
+**Short description:**
+`بغیر انٹرنیٹ درزی ڈائری: ناپ، آرڈر، کاریگر کی اجرت اور سلائی گائیڈ`
+
+**Full description:**
+
+```text
+ٹیلر بُک درزیوں، بوتیک اور فیشن ڈیزائنرز کی مکمل ڈیجیٹل ڈائری ہے۔ یہ
+مکمل طور پر بغیر انٹرنیٹ کے چلتی ہے: نہ سائن اپ، نہ انٹرنیٹ، نہ ماہانہ
+فیس۔ آپ کے گاہکوں کا ڈیٹا آپ کے فون سے باہر نہیں جاتا۔
+
+✂ ہر کپڑے کا ناپ
+شلوار قمیض، کرتا، شیروانی، واسکٹ، لیڈیز سوٹ، فراک، انارکلی، لہنگا،
+ساڑھی بلاؤز، عبایا، ٹو/تھری پیس سوٹ، بلیزر، آفس شرٹ، ڈریس پینٹ، بچوں
+کے کپڑے اور یونیفارم: 50 سے زیادہ تیار نمونے، اور اپنے کپڑے اور خانے
+بھی۔ انچ یا سینٹی میٹر، ¼ ½ ¾ کے ساتھ۔ پرانے ناپ محفوظ رہتے ہیں۔
+
+🧾 آرڈر، ایڈوانس اور بقایا
+کئی پیس والے آرڈر، ڈیزائن کی تفصیل (کالر، کف، جیب، دامن، شلوار کا
+انداز…)، ایڈوانس، بقایا، رعایت اور ایکسپریس چارج۔ ڈیلیوری کیلنڈر بتاتا
+ہے کہ کس دن کتنا کام ہے۔ پی ڈی ایف رسید اور واٹس ایپ پیغامات۔
+
+🧵 ورکشاپ اور کاریگر کی اجرت
+ہر پیس کو کٹائی سے سلائی، ٹرائل اور تیار تک چلائیں۔ پیس کاریگر کو دیں،
+فی پیس ریٹ سے اجرت خود بنتی ہے۔ ایڈوانس اور ادائیگی لکھیں اور پے سلپ
+واٹس ایپ پر بھیجیں۔
+
+📦 تیار آرڈر یاد رہیں
+ہر تیار آرڈر کتنے دن سے پڑا ہے، کس ریک پر ہے، اور ایک ٹیپ میں گاہک کو
+یاد دہانی۔
+
+📚 سلائی سیکھیں اور نئے ٹرینڈ
+آفس شرٹ، ڈریس پینٹ، شلوار، قمیض، کرتا، واسکٹ، فراک، فٹنگ اور
+آلٹریشن کے مرحلہ وار سبق، پرانے مقبول ڈیزائن، اور نئے سیزن کے ٹرینڈ
+— ہر ایک کے ناپ اور سلائی کے طریقے کے ساتھ۔
+
+👥 گاہک اور کھاتہ
+گاہک کی پروفائل، واٹس ایپ، وی آئی پی، تمام آرڈر اور ادائیگیاں اور
+کھاتہ۔ پرانا رجسٹر Excel / CSV سے منگوائیں۔
+
+📊 رپورٹ اور بیک اپ
+آج کی ڈیلیوری، لیٹ آرڈر، مہینے کی آمدن، خرچ اور منافع۔ اپنی فائل میں
+بیک اپ اور فنگر پرنٹ لاک۔
+
+انگریزی اور اردو دونوں میں۔
+```
 
 ## 7. Release checklist
 
@@ -163,7 +226,9 @@ Workshop board).
 - [ ] Tested on a low-end Android phone in airplane mode
 - [ ] Urdu (RTL) screens checked
 - [ ] `key.properties` + keystore backed up outside git
-- [ ] Privacy policy hosted and linked
+- [ ] Privacy policy hosted and linked: GitHub → repo Settings → Pages →
+      Deploy from a branch → `feat/tailorbook-mvp` (or `main` after merge),
+      folder `/docs` → https://imgrasooldev.github.io/tailors/privacy/
 - [ ] Data safety answered as above
 - [ ] Internal testing track first, then closed testing (new personal
       developer accounts must run a closed test with 12 testers for 14 days

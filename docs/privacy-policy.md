@@ -1,6 +1,7 @@
 # TailorBook — Privacy Policy
 
-_Last updated: <date of publishing>_
+_Last updated: 19 December 2026_  
+Hosted version (English + اردو): https://imgrasooldev.github.io/tailors/privacy/ — source `docs/privacy/index.html`.
 
 TailorBook ("the app") is a tool for tailors and boutiques to keep customer
 measurements, orders and payments on their own phone.
@@ -43,4 +44,4 @@ The app is a business tool and is not directed at children.
 
 ## Contact
 
-<your name> — <your email>
+Contact the developer at the email address shown on the app's Google Play listing.

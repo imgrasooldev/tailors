@@ -5,7 +5,7 @@
   "API_BASE_URL": "",
   "MOCK_SERVER": false,
   "APP_ID_SUFFIX": "",
-  "PRIVACY_POLICY_URL": "",
+  "PRIVACY_POLICY_URL": "https://imgrasooldev.github.io/tailors/privacy/",
   "TERMS_URL": "",
   "ENCRYPT_DATABASE": false,
   "DEEP_LINK_HOST": "",

@@ -8,6 +8,7 @@ import '../../../../core/presentation/shop/shop_context.dart';
 import '../../../../core/presentation/shop/shop_cubit.dart';
 import '../../../../core/presentation/theme/tailor_theme.dart';
 import '../../../../core/presentation/util/contact_launcher.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import 'order_card.dart';
@@ -42,31 +43,38 @@ class WaitingBanner extends StatelessWidget {
         onTap: () => showPickupReminders(context, waiting, now),
         child: Padding(
           padding: const EdgeInsets.all(Space.md),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Icon(Icons.hourglass_bottom, color: palette.warning),
-              Space.gapMd,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.ordersWaitingBanner(waiting.length),
-                      style: context.text.titleSmall,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  FormIconBadge(Icons.hourglass_bottom, color: palette.warning),
+                  Space.gapMd,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.ordersWaitingBanner(waiting.length),
+                          style: context.text.titleSmall,
+                        ),
+                        Text(
+                          l10n.ordersWaitingBannerHint(minDays),
+                          style: context.text.bodySmall?.copyWith(
+                            color: context.colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
-                    Text(
-                      l10n.ordersWaitingBannerHint(minDays),
-                      style: context.text.bodySmall?.copyWith(
-                        color: context.colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              Space.gapSm,
-              FilledButton.tonal(
+              Space.gapMd,
+              FilledButton.tonalIcon(
                 onPressed: () => showPickupReminders(context, waiting, now),
-                child: Text(l10n.ordersWaitingBannerAction),
+                icon: const Icon(Icons.send_outlined, size: 18),
+                label: Text(l10n.ordersWaitingBannerAction),
               ),
             ],
           ),
