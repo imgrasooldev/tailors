@@ -5,8 +5,10 @@ import 'package:kit_core/kit_core.dart';
 import 'package:kit_data/kit_data.dart';
 
 import '../../app/database/app_database.dart';
+import '../../core/domain/repositories/backup_history.dart';
 import '../../l10n/l10n.dart';
 import 'data/backup_files.dart';
+import 'data/preferences_backup_history.dart';
 import 'presentation/backup_cubit.dart';
 import 'presentation/backup_section.dart';
 
@@ -27,11 +29,16 @@ class BackupModule extends FeatureModule {
   @override
   void register(GetIt di, AppConfig config) => di
     ..registerLazySingleton<BackupFiles>(PlatformBackupFiles.new)
+    ..registerLazySingleton<BackupHistory>(
+      () => PreferencesBackupHistory(di()),
+      dispose: (h) => (h as PreferencesBackupHistory).dispose(),
+    )
     ..registerFactory(
       () => BackupCubit(
         backup: DatabaseBackup(di<AppDatabase>()),
         files: di(),
         clock: di(),
+        history: di(),
       ),
     );
 

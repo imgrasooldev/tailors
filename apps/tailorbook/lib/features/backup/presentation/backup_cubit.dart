@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kit_core/kit_core.dart';
 import 'package:kit_data/kit_data.dart';
 
+import '../../../core/domain/repositories/backup_history.dart';
 import '../data/backup_files.dart';
 
 enum BackupStatus { idle, working, exported, restored, failed }
@@ -22,12 +23,17 @@ class BackupState extends Equatable {
 
 /// Export the whole database to a file, or replace it from one.
 class BackupCubit extends Cubit<BackupState> {
-  new({required this._backup, required this._files, required this._clock})
-    : super(const BackupState());
+  new({
+    required this._backup,
+    required this._files,
+    required this._clock,
+    this._history,
+  }) : super(const BackupState());
 
   final DatabaseBackup _backup;
   final BackupFiles _files;
   final Clock _clock;
+  final BackupHistory? _history;
 
   Future<void> export() => _run(() async {
     final now = _clock.nowUtc();
@@ -37,6 +43,7 @@ class BackupCubit extends Cubit<BackupState> {
         .substring(0, 16)
         .replaceAll(':', '');
     await _files.save('backup-$stamp.json', await _backup.exportJson(now: now));
+    await _history?.recordBackup(now);
     return const BackupState(status: BackupStatus.exported);
   });
 

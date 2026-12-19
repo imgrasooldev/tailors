@@ -135,9 +135,31 @@ class OrderEditorBloc extends Bloc<OrderEditorEvent, OrderEditorState> {
         draft: draft,
         customer: customer,
         defaultDeliveryDays: days,
+        dueDayOrders: await _ordersDueOn(draft.dueAt, exceptId: draft.id),
         failure: failure,
       ),
     );
+  }
+
+  /// Other open orders due on the same local day as [due]: shown under the
+  /// delivery date so the tailor does not overbook a day.
+  Future<int> _ordersDueOn(DateTime due, {String? exceptId}) async {
+    final local = due.toLocal();
+    bool sameDay(DateTime t) {
+      final l = t.toLocal();
+      return l.year == local.year &&
+          l.month == local.month &&
+          l.day == local.day;
+    }
+
+    try {
+      final orders = await _orders.watchOrders().first;
+      return orders
+          .where((o) => o.status.isOpen && o.id != exceptId && sameDay(o.dueAt))
+          .length;
+    } on Object {
+      return 0; // A hint only; never blocks booking.
+    }
   }
 
   void _onCustomerSelected(
@@ -186,20 +208,24 @@ class OrderEditorBloc extends Bloc<OrderEditorEvent, OrderEditorState> {
     emit(state.copyWith(draft: state.draft.copyWith(items: items)));
   }
 
-  void _onDatesChanged(
+  Future<void> _onDatesChanged(
     OrderEditorDatesChanged event,
     Emitter<OrderEditorState> emit,
-  ) => emit(
-    state.copyWith(
-      draft: state.draft.copyWith(
-        bookedAt: event.bookedAt,
-        dueAt: event.dueAt,
-        trialAt: event.trialAt,
-        clearTrial: event.clearTrial,
-      ),
-      fieldErrors: _without('dueAt'),
-    ),
-  );
+  ) async {
+    final draft = state.draft.copyWith(
+      bookedAt: event.bookedAt,
+      dueAt: event.dueAt,
+      trialAt: event.trialAt,
+      clearTrial: event.clearTrial,
+    );
+    emit(state.copyWith(draft: draft, fieldErrors: _without('dueAt')));
+    if (event.dueAt == null) return;
+    final load = await _ordersDueOn(draft.dueAt, exceptId: draft.id);
+    // A later date change may have finished first.
+    if (state.draft.dueAt == draft.dueAt) {
+      emit(state.copyWith(dueDayOrders: load));
+    }
+  }
 
   void _onTermsChanged(
     OrderEditorTermsChanged event,

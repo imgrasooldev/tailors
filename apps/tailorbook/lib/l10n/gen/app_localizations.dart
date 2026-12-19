@@ -2390,6 +2390,52 @@ abstract class AppLocalizations {
   /// **'Details'**
   String get customerAbout;
 
+  /// No description provided for @customerBalanceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance due'**
+  String get customerBalanceDue;
+
+  /// No description provided for @customerSendReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Send balance reminder on WhatsApp'**
+  String get customerSendReminder;
+
+  /// No description provided for @customerPaymentReminderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam-o-Alaikum {name}, a gentle reminder from {shop}: your remaining balance is {amount}. Thank you!'**
+  String customerPaymentReminderMessage(
+    String name,
+    String amount,
+    String shop,
+  );
+
+  /// No description provided for @customerLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Account (khata)'**
+  String get customerLedger;
+
+  /// No description provided for @customerLedgerLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get customerLedgerLess;
+
+  /// No description provided for @customerLedgerOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String customerLedgerOrder(String number);
+
+  /// No description provided for @customerLedgerBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Bal {amount}'**
+  String customerLedgerBalance(String amount);
+
   /// No description provided for @dashboardNewOrder.
   ///
   /// In en, this message translates to:
@@ -2545,6 +2591,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add first customer'**
   String get dashboardFirstRunAction;
+
+  /// No description provided for @dashboardCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get dashboardCalendar;
+
+  /// No description provided for @dashboardBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your diary safe'**
+  String get dashboardBackupTitle;
+
+  /// No description provided for @dashboardBackupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything lives only on this phone. Save a backup file in case the phone is lost or changed.'**
+  String get dashboardBackupNever;
+
+  /// No description provided for @dashboardBackupDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Last backup was 1 day ago. Save a fresh copy.} other{Last backup was {days} days ago. Save a fresh copy.}}'**
+  String dashboardBackupDays(int days);
+
+  /// No description provided for @dashboardBackupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get dashboardBackupAction;
 
   /// No description provided for @measureTitle.
   ///
@@ -3832,6 +3908,132 @@ abstract class AppLocalizations {
   /// **'Pickup token'**
   String get invoiceToken;
 
+  /// No description provided for @ordersFilterDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get ordersFilterDueToday;
+
+  /// No description provided for @ordersSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{open, plural, =0{No open orders} =1{1 open} other{{open} open}}'**
+  String ordersSummary(int open);
+
+  /// No description provided for @ordersSummaryCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'{open, plural, =1{1 open} other{{open} open}} · {amount} to collect'**
+  String ordersSummaryCollect(int open, String amount);
+
+  /// No description provided for @ordersCalendarTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery calendar'**
+  String get ordersCalendarTooltip;
+
+  /// No description provided for @orderMsgStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam o Alaikum {name},\nYour order {number} at {shop} is now: {status}.\nDelivery: {due}'**
+  String orderMsgStatus(
+    String name,
+    String number,
+    String shop,
+    String status,
+    String due,
+  );
+
+  /// No description provided for @orderQuickWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Message on WhatsApp'**
+  String get orderQuickWhatsApp;
+
+  /// No description provided for @orderSwipeAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stage'**
+  String get orderSwipeAdvance;
+
+  /// No description provided for @orderSwipeDeliver.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over'**
+  String get orderSwipeDeliver;
+
+  /// No description provided for @orderSwipeWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get orderSwipeWhatsApp;
+
+  /// No description provided for @orderAdvancedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} moved to the next stage'**
+  String orderAdvancedMessage(String number);
+
+  /// No description provided for @orderDeliveredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} handed over'**
+  String orderDeliveredMessage(String number);
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarPrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calendarPrevMonth;
+
+  /// No description provided for @calendarNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calendarNextMonth;
+
+  /// No description provided for @calendarNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due this day'**
+  String get calendarNothingDue;
+
+  /// No description provided for @calendarDayOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 order due} other{{count} orders due}}'**
+  String calendarDayOrders(int count);
+
+  /// No description provided for @calendarBusyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy day · {pieces} pieces due'**
+  String calendarBusyDay(int pieces);
+
+  /// No description provided for @calendarLegendLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get calendarLegendLate;
+
+  /// No description provided for @calendarLegendBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy day'**
+  String get calendarLegendBusy;
+
+  /// No description provided for @orderEditorDayLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No other orders due that day} =1{1 order already due that day} other{{count} orders already due that day}}'**
+  String orderEditorDayLoad(int count);
+
   /// No description provided for @workshopTitle.
   ///
   /// In en, this message translates to:
@@ -3903,6 +4105,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open order'**
   String get workshopOpenOrder;
+
+  /// No description provided for @workshopSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing in progress} =1{1 piece in progress} other{{count} pieces in progress}}'**
+  String workshopSubtitle(int count);
 }
 
 class _AppLocalizationsDelegate

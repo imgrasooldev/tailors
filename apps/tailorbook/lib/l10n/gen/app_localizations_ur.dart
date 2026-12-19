@@ -1294,6 +1294,37 @@ class AppLocalizationsUr extends AppLocalizations {
   String get customerAbout => 'تفصیلات';
 
   @override
+  String get customerBalanceDue => 'باقی رقم';
+
+  @override
+  String get customerSendReminder => 'واٹس ایپ پر باقی رقم کی یاد دہانی بھیجیں';
+
+  @override
+  String customerPaymentReminderMessage(
+    String name,
+    String amount,
+    String shop,
+  ) {
+    return 'السلام علیکم $name، $shop کی طرف سے یاد دہانی: آپ کی باقی رقم $amount ہے۔ شکریہ!';
+  }
+
+  @override
+  String get customerLedger => 'کھاتہ';
+
+  @override
+  String get customerLedgerLess => 'کم دکھائیں';
+
+  @override
+  String customerLedgerOrder(String number) {
+    return 'آرڈر $number';
+  }
+
+  @override
+  String customerLedgerBalance(String amount) {
+    return 'باقی $amount';
+  }
+
+  @override
   String get dashboardNewOrder => 'نیا آرڈر';
 
   @override
@@ -1379,6 +1410,30 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get dashboardFirstRunAction => 'پہلا گاہک شامل کریں';
+
+  @override
+  String get dashboardCalendar => 'کیلنڈر';
+
+  @override
+  String get dashboardBackupTitle => 'اپنی ڈائری محفوظ رکھیں';
+
+  @override
+  String get dashboardBackupNever =>
+      'سارا ریکارڈ صرف اسی فون میں ہے۔ فون گم ہونے یا بدلنے کی صورت کے لیے بیک اپ فائل محفوظ کر لیں۔';
+
+  @override
+  String dashboardBackupDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'آخری بیک اپ $days دن پہلے بنا تھا۔ نیا بیک اپ بنا لیں۔',
+      one: 'آخری بیک اپ 1 دن پہلے بنا تھا۔ نیا بیک اپ بنا لیں۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboardBackupAction => 'ابھی بیک اپ بنائیں';
 
   @override
   String get measureTitle => 'ناپ';
@@ -2128,6 +2183,114 @@ class AppLocalizationsUr extends AppLocalizations {
   String get invoiceToken => 'وصولی ٹوکن';
 
   @override
+  String get ordersFilterDueToday => 'آج دینے ہیں';
+
+  @override
+  String ordersSummary(int open) {
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$open کھلے آرڈر',
+      one: '1 کھلا آرڈر',
+      zero: 'کوئی کھلا آرڈر نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ordersSummaryCollect(int open, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$open کھلے آرڈر',
+      one: '1 کھلا آرڈر',
+    );
+    return '$_temp0 · $amount وصول کرنے ہیں';
+  }
+
+  @override
+  String get ordersCalendarTooltip => 'ڈیلیوری کیلنڈر';
+
+  @override
+  String orderMsgStatus(
+    String name,
+    String number,
+    String shop,
+    String status,
+    String due,
+  ) {
+    return 'السلام علیکم $name،\n$shop پر آپ کا آرڈر $number اب اس مرحلے میں ہے: $status۔\nڈیلیوری: $due';
+  }
+
+  @override
+  String get orderQuickWhatsApp => 'واٹس ایپ پر پیغام';
+
+  @override
+  String get orderSwipeAdvance => 'اگلا مرحلہ';
+
+  @override
+  String get orderSwipeDeliver => 'حوالے کریں';
+
+  @override
+  String get orderSwipeWhatsApp => 'واٹس ایپ';
+
+  @override
+  String orderAdvancedMessage(String number) {
+    return '$number اگلے مرحلے میں چلا گیا';
+  }
+
+  @override
+  String orderDeliveredMessage(String number) {
+    return '$number حوالے کر دیا گیا';
+  }
+
+  @override
+  String get calendarTitle => 'ڈیلیوری کیلنڈر';
+
+  @override
+  String get calendarPrevMonth => 'پچھلا مہینہ';
+
+  @override
+  String get calendarNextMonth => 'اگلا مہینہ';
+
+  @override
+  String get calendarNothingDue => 'اس دن کچھ نہیں دینا';
+
+  @override
+  String calendarDayOrders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آرڈر دینے ہیں',
+      one: '1 آرڈر دینا ہے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarBusyDay(int pieces) {
+    return 'مصروف دن · $pieces پیس دینے ہیں';
+  }
+
+  @override
+  String get calendarLegendLate => 'لیٹ';
+
+  @override
+  String get calendarLegendBusy => 'مصروف دن';
+
+  @override
+  String orderEditorDayLoad(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اس دن پہلے سے $count آرڈر دینے ہیں',
+      one: 'اس دن پہلے سے 1 آرڈر دینا ہے',
+      zero: 'اس دن کوئی اور آرڈر نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get workshopTitle => 'ورکشاپ';
 
   @override
@@ -2167,4 +2330,16 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get workshopOpenOrder => 'آرڈر کھولیں';
+
+  @override
+  String workshopSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count پیسز پر کام جاری ہے',
+      one: '1 پیس پر کام جاری ہے',
+      zero: 'کوئی کام جاری نہیں',
+    );
+    return '$_temp0';
+  }
 }

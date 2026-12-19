@@ -69,5 +69,32 @@ class OrdersHarness {
     return result.valueOrNull!;
   }
 
+  /// An order due [after] from [now] (negative = already late).
+  Future<Order> orderDue(
+    Duration after, {
+    int quantity = 1,
+    bool express = false,
+    String name = 'Ali Raza',
+  }) async {
+    final c = await customer(name);
+    final result = await orders.saveOrder(
+      OrderDraft(
+        customerId: c.id,
+        bookedAt: now.subtract(const Duration(days: 10)),
+        dueAt: now.add(after),
+        isExpress: express,
+        items: [
+          OrderItemDraft(
+            garmentKey: 'shalwar_kameez',
+            garmentName: 'Shalwar Kameez',
+            unitPrice: 250000,
+            quantity: quantity,
+          ),
+        ],
+      ),
+    );
+    return result.valueOrNull!;
+  }
+
   Future<void> close() => db.close();
 }

@@ -8,25 +8,34 @@ enum OrdersStatus { loading, ready, failure }
 /// The chips above the orders list.
 enum OrdersFilter {
   active,
+  dueToday,
   ready,
   overdue,
   delivered,
   cancelled,
   all;
 
-  /// Statuses asked from the database; overdue is narrowed further by date.
-  Set<OrderStatus>? get statuses => switch (this) {
-    active || overdue => {
-      OrderStatus.booked,
-      OrderStatus.inProgress,
-      OrderStatus.trial,
-      OrderStatus.ready,
-    },
-    ready => {OrderStatus.ready},
-    delivered => {OrderStatus.delivered},
-    cancelled => {OrderStatus.cancelled},
-    all => null,
+  /// Reads a filter from a route query value; unknown values mean [active].
+  static OrdersFilter parse(String? name) =>
+      values.asNameMap()[name] ?? OrdersFilter.active;
+
+  /// Whether [order] belongs under this chip at [now] (UTC).
+  bool matches(Order order, DateTime now) => switch (this) {
+    active => order.status.isOpen,
+    dueToday => order.status.isOpen && isSameLocalDay(order.dueAt, now),
+    ready => order.status == OrderStatus.ready,
+    overdue => order.isOverdue(now),
+    delivered => order.status == OrderStatus.delivered,
+    cancelled => order.status == OrderStatus.cancelled,
+    all => true,
   };
+}
+
+/// Same calendar day on the phone's clock.
+bool isSameLocalDay(DateTime a, DateTime b) {
+  final x = a.toLocal();
+  final y = b.toLocal();
+  return x.year == y.year && x.month == y.month && x.day == y.day;
 }
 
 class OrdersState extends Equatable {
@@ -34,6 +43,9 @@ class OrdersState extends Equatable {
     this.status = OrdersStatus.loading,
     this.orders = const [],
     this.filter = OrdersFilter.active,
+    this.counts = const {},
+    this.openCount = 0,
+    this.toCollect = 0,
     this.query = '',
     this.now,
     this.failure,
@@ -42,6 +54,13 @@ class OrdersState extends Equatable {
   final OrdersStatus status;
   final List<Order> orders;
   final OrdersFilter filter;
+
+  /// Orders under each chip, for the chip labels (search applied).
+  final Map<OrdersFilter, int> counts;
+
+  /// Open orders and the money still owed on them, for the header.
+  final int openCount;
+  final int toCollect;
   final String query;
 
   /// When the list was last loaded, for due-date labels.
@@ -55,6 +74,9 @@ class OrdersState extends Equatable {
     OrdersStatus? status,
     List<Order>? orders,
     OrdersFilter? filter,
+    Map<OrdersFilter, int>? counts,
+    int? openCount,
+    int? toCollect,
     String? query,
     DateTime? now,
     Failure? failure,
@@ -62,11 +84,24 @@ class OrdersState extends Equatable {
     status: status ?? this.status,
     orders: orders ?? this.orders,
     filter: filter ?? this.filter,
+    counts: counts ?? this.counts,
+    openCount: openCount ?? this.openCount,
+    toCollect: toCollect ?? this.toCollect,
     query: query ?? this.query,
     now: now ?? this.now,
     failure: failure,
   );
 
   @override
-  List<Object?> get props => [status, orders, filter, query, now, failure];
+  List<Object?> get props => [
+    status,
+    orders,
+    filter,
+    counts,
+    openCount,
+    toCollect,
+    query,
+    now,
+    failure,
+  ];
 }

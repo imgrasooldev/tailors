@@ -15,6 +15,7 @@ class OrderEditorState extends Equatable {
     this.status = OrderEditorStatus.loading,
     this.customer,
     this.defaultDeliveryDays = 7,
+    this.dueDayOrders = 0,
     this.fieldErrors = const {},
     this.failure,
     this.saved,
@@ -24,6 +25,9 @@ class OrderEditorState extends Equatable {
   final OrderDraft draft;
   final Customer? customer;
   final int defaultDeliveryDays;
+
+  /// Other open orders already due on the chosen delivery day.
+  final int dueDayOrders;
 
   /// Field → `OrderDraft` error code.
   final Map<String, String> fieldErrors;
@@ -48,6 +52,7 @@ class OrderEditorState extends Equatable {
     OrderDraft? draft,
     Customer? customer,
     int? defaultDeliveryDays,
+    int? dueDayOrders,
     Map<String, String>? fieldErrors,
     Failure? failure,
     Order? saved,
@@ -56,6 +61,7 @@ class OrderEditorState extends Equatable {
     draft: draft ?? this.draft,
     customer: customer ?? this.customer,
     defaultDeliveryDays: defaultDeliveryDays ?? this.defaultDeliveryDays,
+    dueDayOrders: dueDayOrders ?? this.dueDayOrders,
     fieldErrors: fieldErrors ?? this.fieldErrors,
     failure: failure,
     saved: saved ?? this.saved,
@@ -67,6 +73,7 @@ class OrderEditorState extends Equatable {
     draft,
     customer,
     defaultDeliveryDays,
+    dueDayOrders,
     fieldErrors,
     failure,
     saved,

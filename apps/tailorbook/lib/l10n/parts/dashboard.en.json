@@ -31,5 +31,17 @@
   "dashboardStepOrder": "Book the order",
   "dashboardFirstRunTitle": "Your shop is ready",
   "dashboardFirstRunBody": "Three steps to your first order. Everything is saved on this phone.",
-  "dashboardFirstRunAction": "Add first customer"
+  "dashboardFirstRunAction": "Add first customer",
+  "dashboardCalendar": "Calendar",
+  "dashboardBackupTitle": "Keep your diary safe",
+  "dashboardBackupNever": "Everything lives only on this phone. Save a backup file in case the phone is lost or changed.",
+  "dashboardBackupDays": "{days, plural, =1{Last backup was 1 day ago. Save a fresh copy.} other{Last backup was {days} days ago. Save a fresh copy.}}",
+  "@dashboardBackupDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardBackupAction": "Back up now"
 }

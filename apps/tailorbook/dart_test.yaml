@@ -1,0 +1,6 @@
+tags:
+  # Design-review / store screenshots: slow, writes PNGs. Run with
+  #   flutter test test/screens --run-skipped --update-goldens
+  screens:
+    skip: "Screenshot harness; run with --run-skipped"
+  golden:

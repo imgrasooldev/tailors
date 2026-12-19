@@ -24,5 +24,10 @@
   "dashboardStepOrder": "آرڈر بک کریں",
   "dashboardFirstRunTitle": "آپ کی دکان تیار ہے",
   "dashboardFirstRunBody": "پہلے آرڈر تک صرف تین قدم۔ سب کچھ اسی فون پر محفوظ ہوتا ہے۔",
-  "dashboardFirstRunAction": "پہلا گاہک شامل کریں"
+  "dashboardFirstRunAction": "پہلا گاہک شامل کریں",
+  "dashboardCalendar": "کیلنڈر",
+  "dashboardBackupTitle": "اپنی ڈائری محفوظ رکھیں",
+  "dashboardBackupNever": "سارا ریکارڈ صرف اسی فون میں ہے۔ فون گم ہونے یا بدلنے کی صورت کے لیے بیک اپ فائل محفوظ کر لیں۔",
+  "dashboardBackupDays": "{days, plural, =1{آخری بیک اپ 1 دن پہلے بنا تھا۔ نیا بیک اپ بنا لیں۔} other{آخری بیک اپ {days} دن پہلے بنا تھا۔ نیا بیک اپ بنا لیں۔}}",
+  "dashboardBackupAction": "ابھی بیک اپ بنائیں"
 }

@@ -1,7 +1,13 @@
 {
   "customersTitle": "گاہک",
   "customersCount": "{count, plural, =0{ابھی کوئی گاہک نہیں} =1{1 گاہک} other{{count} گاہک}}",
-  "@customersCount": { "placeholders": { "count": { "type": "int" } } },
+  "@customersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "customersSearchHint": "نام، فون یا C-کوڈ تلاش کریں",
   "customersFilterAll": "سب",
   "customersFilterVip": "VIP",
@@ -10,8 +16,13 @@
   "customersEmptyTitle": "آپ کی گاہک ڈائری خالی ہے",
   "customersEmptyMessage": "پہلا گاہک شامل کریں تاکہ اس کا ناپ اور آرڈر محفوظ ہوں۔ سب کچھ اسی فون میں رہتا ہے۔",
   "customerOpenOrders": "{count, plural, =1{1 جاری آرڈر} other{{count} جاری آرڈر}}",
-  "@customerOpenOrders": { "placeholders": { "count": { "type": "int" } } },
-
+  "@customerOpenOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "customerNew": "نیا گاہک",
   "customerEdit": "گاہک میں ترمیم",
   "customerNewFamily": "خاندان کا نیا فرد",
@@ -24,7 +35,13 @@
   "customerPhoneInvalid": "درست فون نمبر لکھیں",
   "customerEmailInvalid": "درست ای میل لکھیں",
   "customerFamilyOf": "{name} کا خاندان",
-  "@customerFamilyOf": { "placeholders": { "name": { "type": "String" } } },
+  "@customerFamilyOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "customerSectionContact": "رابطہ",
   "customerSectionPersonal": "ذاتی معلومات",
   "customerName": "پورا نام",
@@ -42,24 +59,54 @@
   "customerNotesHint": "پسند، جسم کی ساخت، پسندیدہ ڈیزائن…",
   "customerDuplicateTitle": "یہ نمبر پہلے سے محفوظ ہے",
   "customerDuplicateMessage": "{name} ({code}) کا یہی نمبر ہے۔",
-  "@customerDuplicateMessage": { "placeholders": { "name": { "type": "String" }, "code": { "type": "String" } } },
+  "@customerDuplicateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "customerDuplicateOpen": "کھولیں",
-
   "customerNewOrder": "نیا آرڈر",
   "customerWhatsAppGreeting": "السلام علیکم {name}، میں {shop} سے بات کر رہا ہوں۔",
-  "@customerWhatsAppGreeting": { "placeholders": { "name": { "type": "String" }, "shop": { "type": "String" } } },
+  "@customerWhatsAppGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
   "customerMeasure": "ناپ",
   "customerTotalOrdered": "کل آرڈر",
   "customerMeasurements": "ناپ",
   "customerNoMeasurements": "ابھی کوئی ناپ نہیں۔",
   "customerTakeMeasurements": "ابھی لیں",
   "customerVersions": "{count, plural, =1{1 ورژن} other{{count} ورژن}}",
-  "@customerVersions": { "placeholders": { "count": { "type": "int" } } },
+  "@customerVersions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "customerUpdateMeasurements": "ناپ اپ ڈیٹ کریں",
   "customerOrders": "آرڈرز",
   "customerNoOrders": "ابھی کوئی آرڈر نہیں۔",
   "customerFamily": "خاندان",
   "customerAddFamily": "فرد شامل کریں",
   "customerNoFamily": "خاندان کے افراد شامل کریں تاکہ سب کے ناپ ایک جگہ رہیں۔",
-  "customerAbout": "تفصیلات"
+  "customerAbout": "تفصیلات",
+  "customerBalanceDue": "باقی رقم",
+  "customerSendReminder": "واٹس ایپ پر باقی رقم کی یاد دہانی بھیجیں",
+  "customerPaymentReminderMessage": "السلام علیکم {name}، {shop} کی طرف سے یاد دہانی: آپ کی باقی رقم {amount} ہے۔ شکریہ!",
+  "customerLedger": "کھاتہ",
+  "customerLedgerLess": "کم دکھائیں",
+  "customerLedgerOrder": "آرڈر {number}",
+  "customerLedgerBalance": "باقی {amount}"
 }

@@ -16,6 +16,7 @@ import '../../../../core/presentation/util/contact_launcher.dart';
 import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../detail/customer_detail_cubit.dart';
+import '../detail/customer_ledger.dart';
 
 /// One customer's whole page in the diary: contact, money, measurements,
 /// orders and family — every section live.
@@ -74,7 +75,7 @@ class _Loaded extends StatelessWidget {
         slivers: [
           SliverAppBar(
             pinned: true,
-            title: Text(customer.name),
+            title: Text(customer.code),
             actions: [
               IconButton(
                 tooltip: l10n.actionEdit,
@@ -100,13 +101,15 @@ class _Loaded extends StatelessWidget {
                     children: [
                       _Hero(customer: customer, head: state.familyHead),
                       Space.gapMd,
-                      _MoneyRow(state: state),
+                      AccountCard(customer: customer, state: state),
                       _MeasurementsSection(state: state, customer: customer),
                       _OrdersSection(
                         state: state,
                         customer: customer,
                         now: now,
                       ),
+                      if (state.ledger.isNotEmpty)
+                        LedgerSection(entries: state.ledger),
                       if (customer.familyHeadId == null)
                         _FamilySection(state: state, customer: customer),
                       if (customer.notes.isNotEmpty ||
@@ -319,44 +322,227 @@ class _HeroAction extends StatelessWidget {
   );
 }
 
-class _MoneyRow extends StatelessWidget {
-  const new({required this.state});
+/// The customer's account at a glance — ordered, paid, balance — with a
+/// one-tap WhatsApp reminder when money is due. The tailor reviews and
+/// sends the message from their own phone.
+@visibleForTesting
+class AccountCard extends StatelessWidget {
+  const new({required this.customer, required this.state, super.key});
 
+  final Customer customer;
   final CustomerDetailState state;
+
+  /// The WhatsApp reminder text, in the app's language.
+  static String reminder(
+    AppLocalizations l10n, {
+    required String name,
+    required String amount,
+    required String shop,
+  }) => l10n.customerPaymentReminderMessage(name, amount, shop);
+
+  Future<void> _remind(BuildContext context) async {
+    final l10n = context.l10n;
+    final shop = context.shopNow;
+    final ok = await ContactLauncher.whatsApp(
+      customer.contactNumber,
+      reminder(
+        l10n,
+        name: customer.name,
+        amount: shop.money(state.outstanding),
+        shop: shop.profile.name,
+      ),
+      dialCode: CountryPreset.byCode(shop.profile.countryCode)?.dialCode ?? '',
+    );
+    if (!ok && context.mounted) {
+      context.showMessage(l10n.openFailed, isError: true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final shop = context.shop;
     final palette = context.palette;
-    return Row(
+    final colors = context.colors;
+    final due = state.outstanding > 0;
+    Widget stat(String label, int amount, {Color? tone, bool strong = false}) =>
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: context.text.labelMedium?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+              Space.gapXs,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  shop.money(amount),
+                  style:
+                      (strong
+                              ? context.text.titleLarge
+                              : context.text.titleMedium)
+                          ?.copyWith(color: tone, fontWeight: FontWeight.w800),
+                ),
+              ),
+            ],
+          ),
+        );
+    return Card(
+      color: due ? palette.warning.withValues(alpha: 0.08) : null,
+      child: Padding(
+        padding: const EdgeInsets.all(Space.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                stat(l10n.customerTotalOrdered, state.totalOrdered),
+                Space.gapSm,
+                stat(l10n.commonPaid, state.totalPaid, tone: palette.success),
+                Space.gapSm,
+                stat(
+                  due ? l10n.customerBalanceDue : l10n.commonBalance,
+                  state.outstanding,
+                  tone: due ? palette.warning : palette.success,
+                  strong: true,
+                ),
+              ],
+            ),
+            if (due && customer.contactNumber.isNotEmpty) ...[
+              Space.gapMd,
+              FilledButton.icon(
+                key: const Key('payment-reminder'),
+                onPressed: () => _remind(context),
+                icon: const Icon(Icons.chat_outlined, size: 18),
+                label: Text(l10n.customerSendReminder),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The khata: every order and payment with the running balance.
+@visibleForTesting
+class LedgerSection extends StatefulWidget {
+  const new({required this.entries, super.key});
+
+  /// Newest first.
+  final List<LedgerEntry> entries;
+
+  @override
+  State<LedgerSection> createState() => _LedgerSectionState();
+}
+
+class _LedgerSectionState extends State<LedgerSection> {
+  static const _collapsed = 6;
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final entries = widget.entries;
+    final shown = _expanded ? entries : entries.take(_collapsed).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: KpiTile(
-            icon: Icons.receipt_long_outlined,
-            label: l10n.customerTotalOrdered,
-            value: shop.money(state.totalOrdered),
-          ),
+        SectionHeader(
+          l10n.customerLedger,
+          action: entries.length > _collapsed
+              ? (_expanded ? l10n.customerLedgerLess : l10n.actionSeeAll)
+              : null,
+          onAction: () => setState(() => _expanded = !_expanded),
         ),
-        Space.gapSm,
-        Expanded(
-          child: KpiTile(
-            icon: Icons.check_circle_outline,
-            label: l10n.commonPaid,
-            value: shop.money(state.totalPaid),
-            tone: palette.success,
-          ),
-        ),
-        Space.gapSm,
-        Expanded(
-          child: KpiTile(
-            icon: Icons.account_balance_wallet_outlined,
-            label: l10n.commonBalance,
-            value: shop.money(state.outstanding),
-            tone: state.outstanding > 0 ? palette.warning : palette.success,
+        Card(
+          child: Column(
+            children: [
+              for (final (i, e) in shown.indexed) ...[
+                if (i > 0) const Divider(height: 1, indent: Space.md),
+                _LedgerTile(entry: e),
+              ],
+            ],
           ),
         ),
       ],
+    );
+  }
+}
+
+class _LedgerTile extends StatelessWidget {
+  const new({required this.entry});
+
+  final LedgerEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final shop = context.shop;
+    final palette = context.palette;
+    final colors = context.colors;
+    final payment = entry.payment;
+    final (icon, tone, title) = switch (entry.kind) {
+      LedgerKind.order => (
+        Icons.receipt_long_outlined,
+        colors.primary,
+        l10n.customerLedgerOrder(entry.orderNumber),
+      ),
+      LedgerKind.payment => (
+        Icons.south_west,
+        palette.success,
+        '${l10n.paymentKind(payment!.kind)} · ${l10n.method(payment.method)}',
+      ),
+      LedgerKind.refund => (
+        Icons.north_east,
+        colors.error,
+        '${l10n.paymentKind(payment!.kind)} · ${l10n.method(payment.method)}',
+      ),
+    };
+    final sign = entry.kind == LedgerKind.payment ? '−' : '+';
+    final details = [
+      shop.date(entry.at),
+      if (entry.kind != LedgerKind.order && entry.orderNumber.isNotEmpty)
+        entry.orderNumber,
+    ].join(' · ');
+    return ListTile(
+      onTap: entry.orderId == null
+          ? null
+          : () => context.push(AppRoutes.order(entry.orderId!)),
+      leading: CircleAvatar(
+        backgroundColor: tone.withValues(alpha: 0.12),
+        foregroundColor: tone,
+        child: Icon(icon, size: 20),
+      ),
+      title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text(details),
+      trailing: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(
+            '$sign ${shop.money(entry.amount)}',
+            style: context.text.titleSmall?.copyWith(
+              color: entry.kind == LedgerKind.order ? null : tone,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          Text(
+            l10n.customerLedgerBalance(shop.money(entry.balanceAfter)),
+            style: context.text.labelSmall?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

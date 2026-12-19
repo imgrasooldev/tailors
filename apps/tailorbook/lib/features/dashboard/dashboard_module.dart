@@ -5,6 +5,7 @@ import 'package:kit_app/kit_app.dart';
 import 'package:kit_core/kit_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/domain/repositories/backup_history.dart';
 import '../../core/presentation/routes.dart';
 import '../../l10n/l10n.dart';
 import 'presentation/cubit/dashboard_cubit.dart';
@@ -19,7 +20,13 @@ class DashboardModule extends FeatureModule {
 
   @override
   void register(GetIt di, AppConfig config) => di.registerFactory(
-    () => DashboardCubit(orders: di(), customers: di(), clock: di()),
+    () => DashboardCubit(
+      orders: di(),
+      customers: di(),
+      clock: di(),
+      // Registered by the backup module, which is off outside offline mode.
+      backups: di.isRegistered<BackupHistory>() ? di<BackupHistory>() : null,
+    ),
   );
 
   @override

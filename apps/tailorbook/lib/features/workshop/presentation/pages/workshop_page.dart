@@ -7,6 +7,7 @@ import '../../../../core/domain/entities/order.dart';
 import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/routes.dart';
 import '../../../../core/presentation/theme/tailor_theme.dart';
+import '../../../../core/presentation/widgets/tab_header.dart';
 import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
@@ -55,32 +56,49 @@ class WorkshopPage extends StatelessWidget {
         ),
       ],
       child: Scaffold(
-        appBar: AppBar(title: Text(l10n.workshopTitle)),
-        body: BlocBuilder<WorkshopCubit, WorkshopState>(
-          builder: (context, state) => switch (state.status) {
-            WorkshopStatus.loading => const LoadingView(),
-            WorkshopStatus.failure => ErrorView(
-              title: l10n.errorStorage,
-              retryLabel: l10n.actionRetry,
-              onRetry: context.read<WorkshopCubit>().start,
-            ),
-            WorkshopStatus.ready when state.cards.isEmpty => EmptyView(
-              icon: Icons.view_kanban_outlined,
-              title: l10n.workshopEmptyTitle,
-              message: l10n.workshopEmptyMessage,
-              actionLabel: l10n.workshopNewOrder,
-              onAction: () => context.push(AppRoutes.orderNew()),
-            ),
-            WorkshopStatus.ready => Column(
+        body: SafeArea(
+          bottom: false,
+          child: BlocBuilder<WorkshopCubit, WorkshopState>(
+            builder: (context, state) => Column(
               children: [
-                _Summary(state: state),
-                Expanded(child: _Board(state: state)),
+                TabHeader(
+                  title: l10n.workshopTitle,
+                  subtitle: state.status == WorkshopStatus.ready
+                      ? l10n.workshopSubtitle(state.pieces)
+                      : null,
+                ),
+                Expanded(child: _content(context, state)),
               ],
             ),
-          },
+          ),
         ),
       ),
     );
+  }
+
+  Widget _content(BuildContext context, WorkshopState state) {
+    final l10n = context.l10n;
+    return switch (state.status) {
+      WorkshopStatus.loading => const LoadingView(),
+      WorkshopStatus.failure => ErrorView(
+        title: l10n.errorStorage,
+        retryLabel: l10n.actionRetry,
+        onRetry: context.read<WorkshopCubit>().start,
+      ),
+      WorkshopStatus.ready when state.cards.isEmpty => EmptyView(
+        icon: Icons.view_kanban_outlined,
+        title: l10n.workshopEmptyTitle,
+        message: l10n.workshopEmptyMessage,
+        actionLabel: l10n.workshopNewOrder,
+        onAction: () => context.push(AppRoutes.orderNew()),
+      ),
+      WorkshopStatus.ready => Column(
+        children: [
+          _Summary(state: state),
+          Expanded(child: _Board(state: state)),
+        ],
+      ),
+    };
   }
 }
 

@@ -544,6 +544,7 @@ class _DatesSection extends StatelessWidget {
               ],
             ),
           ),
+          _DayLoadHint(dueAt: draft.dueAt),
           if (error != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(
@@ -746,6 +747,48 @@ class _MoneySectionState extends State<_MoneySection> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// "3 orders already due that day" under the delivery date, so a busy day
+/// is noticed before booking more work on it.
+class _DayLoadHint extends StatelessWidget {
+  const new({required this.dueAt});
+
+  final DateTime dueAt;
+
+  /// From this many other orders the hint turns into a warning.
+  static const _busy = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final count = context.select<OrderEditorBloc, int>(
+      (b) => b.state.dueDayOrders,
+    );
+    final busy = count >= _busy;
+    final color = busy
+        ? context.palette.warning
+        : context.colors.onSurfaceVariant;
+    return Padding(
+      key: const Key('order-day-load'),
+      padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.md, Space.sm),
+      child: Row(
+        children: [
+          Icon(
+            busy ? Icons.warning_amber_rounded : Icons.event_note_outlined,
+            size: 16,
+            color: color,
+          ),
+          const SizedBox(width: Space.xs),
+          Expanded(
+            child: Text(
+              context.l10n.orderEditorDayLoad(count),
+              style: context.text.bodySmall?.copyWith(color: color),
+            ),
+          ),
+        ],
       ),
     );
   }

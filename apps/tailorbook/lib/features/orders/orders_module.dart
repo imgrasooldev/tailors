@@ -8,9 +8,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/presentation/routes.dart';
 import '../../l10n/l10n.dart';
 import 'data/order_reminders.dart';
+import 'presentation/calendar/delivery_calendar_cubit.dart';
 import 'presentation/detail/order_detail_cubit.dart';
 import 'presentation/editor/order_editor_bloc.dart';
 import 'presentation/list/orders_cubit.dart';
+import 'presentation/list/orders_state.dart';
+import 'presentation/pages/delivery_calendar_page.dart';
 import 'presentation/pages/order_detail_page.dart';
 import 'presentation/pages/order_editor_page.dart';
 import 'presentation/pages/orders_page.dart';
@@ -29,7 +32,10 @@ class OrdersModule extends FeatureModule {
       ..registerLazySingleton(
         () => OrderReminders(notifier: di(), clock: di(), prefs: di()),
       )
-      ..registerFactory(() => OrdersCubit(di(), di()))
+      ..registerFactoryParam<OrdersCubit, OrdersFilter, void>(
+        (filter, _) => OrdersCubit(di(), di(), filter: filter),
+      )
+      ..registerFactory(() => DeliveryCalendarCubit(di(), di()))
       ..registerFactory(() => OrderDetailCubit(di(), di(), di()))
       ..registerFactory(
         () => OrderEditorBloc(
@@ -58,15 +64,28 @@ class OrdersModule extends FeatureModule {
   List<RouteBase> shellRoutes(GetIt di) => [
     GoRoute(
       path: AppRoutes.orders,
-      builder: (context, state) => BlocProvider(
-        create: (_) => di<OrdersCubit>()..start(),
-        child: const OrdersPage(),
-      ),
+      builder: (context, state) {
+        // `?filter=dueToday` (from the dashboard) opens on that chip; a new
+        // filter in the address makes a fresh list.
+        final filter = OrdersFilter.parse(state.uri.queryParameters['filter']);
+        return BlocProvider(
+          key: ValueKey(filter),
+          create: (_) => di<OrdersCubit>(param1: filter)..start(),
+          child: const OrdersPage(),
+        );
+      },
     ),
   ];
 
   @override
   List<RouteBase> routes(GetIt di) => [
+    GoRoute(
+      path: AppRoutes.deliveryCalendar,
+      builder: (context, state) => BlocProvider(
+        create: (_) => di<DeliveryCalendarCubit>()..start(),
+        child: const DeliveryCalendarPage(),
+      ),
+    ),
     // Before `/order/:id`, so "new" is not read as an id.
     GoRoute(
       path: AppRoutes.orderNewPath,

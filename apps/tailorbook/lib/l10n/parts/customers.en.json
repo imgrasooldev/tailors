@@ -1,7 +1,13 @@
 {
   "customersTitle": "Customers",
   "customersCount": "{count, plural, =0{No customers yet} =1{1 customer} other{{count} customers}}",
-  "@customersCount": { "placeholders": { "count": { "type": "int" } } },
+  "@customersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "customersSearchHint": "Search name, phone or C-code",
   "customersFilterAll": "All",
   "customersFilterVip": "VIP",
@@ -10,8 +16,13 @@
   "customersEmptyTitle": "Your customer diary is empty",
   "customersEmptyMessage": "Add your first customer to save their measurements and orders. Everything stays on this phone.",
   "customerOpenOrders": "{count, plural, =1{1 open order} other{{count} open orders}}",
-  "@customerOpenOrders": { "placeholders": { "count": { "type": "int" } } },
-
+  "@customerOpenOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "customerNew": "New customer",
   "customerEdit": "Edit customer",
   "customerNewFamily": "New family member",
@@ -24,7 +35,13 @@
   "customerPhoneInvalid": "Enter a valid phone number",
   "customerEmailInvalid": "Enter a valid email address",
   "customerFamilyOf": "Family of {name}",
-  "@customerFamilyOf": { "placeholders": { "name": { "type": "String" } } },
+  "@customerFamilyOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "customerSectionContact": "Contact",
   "customerSectionPersonal": "Personal",
   "customerName": "Full name",
@@ -42,24 +59,81 @@
   "customerNotesHint": "Preferences, body posture, favourite styles…",
   "customerDuplicateTitle": "Number already saved",
   "customerDuplicateMessage": "{name} ({code}) has this number.",
-  "@customerDuplicateMessage": { "placeholders": { "name": { "type": "String" }, "code": { "type": "String" } } },
+  "@customerDuplicateMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "customerDuplicateOpen": "Open",
-
   "customerNewOrder": "New order",
   "customerWhatsAppGreeting": "Assalam-o-Alaikum {name}, this is {shop}.",
-  "@customerWhatsAppGreeting": { "placeholders": { "name": { "type": "String" }, "shop": { "type": "String" } } },
+  "@customerWhatsAppGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
   "customerMeasure": "Measure",
   "customerTotalOrdered": "Total orders",
   "customerMeasurements": "Measurements",
   "customerNoMeasurements": "No measurements yet.",
   "customerTakeMeasurements": "Take now",
   "customerVersions": "{count, plural, =1{1 version} other{{count} versions}}",
-  "@customerVersions": { "placeholders": { "count": { "type": "int" } } },
+  "@customerVersions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "customerUpdateMeasurements": "Update measurements",
   "customerOrders": "Orders",
   "customerNoOrders": "No orders yet.",
   "customerFamily": "Family",
   "customerAddFamily": "Add member",
   "customerNoFamily": "Add family members to keep everyone's sizes in one place.",
-  "customerAbout": "Details"
+  "customerAbout": "Details",
+  "customerBalanceDue": "Balance due",
+  "customerSendReminder": "Send balance reminder on WhatsApp",
+  "customerPaymentReminderMessage": "Assalam-o-Alaikum {name}, a gentle reminder from {shop}: your remaining balance is {amount}. Thank you!",
+  "@customerPaymentReminderMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "customerLedger": "Account (khata)",
+  "customerLedgerLess": "Show less",
+  "customerLedgerOrder": "Order {number}",
+  "@customerLedgerOrder": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "customerLedgerBalance": "Bal {amount}",
+  "@customerLedgerBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -10,5 +10,6 @@
   "workshopMoved": "{piece} ← {stage}",
   "workshopMoveNext": "{stage} پر لے جانے کے لیے ٹیپ کریں",
   "workshopMoveTo": "منتقل کریں…",
-  "workshopOpenOrder": "آرڈر کھولیں"
+  "workshopOpenOrder": "آرڈر کھولیں",
+  "workshopSubtitle": "{count, plural, =0{کوئی کام جاری نہیں} =1{1 پیس پر کام جاری ہے} other{{count} پیسز پر کام جاری ہے}}"
 }

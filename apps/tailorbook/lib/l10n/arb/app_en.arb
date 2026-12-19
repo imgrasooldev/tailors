@@ -519,6 +519,40 @@
   "customerAddFamily": "Add member",
   "customerNoFamily": "Add family members to keep everyone's sizes in one place.",
   "customerAbout": "Details",
+  "customerBalanceDue": "Balance due",
+  "customerSendReminder": "Send balance reminder on WhatsApp",
+  "customerPaymentReminderMessage": "Assalam-o-Alaikum {name}, a gentle reminder from {shop}: your remaining balance is {amount}. Thank you!",
+  "@customerPaymentReminderMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "customerLedger": "Account (khata)",
+  "customerLedgerLess": "Show less",
+  "customerLedgerOrder": "Order {number}",
+  "@customerLedgerOrder": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "customerLedgerBalance": "Bal {amount}",
+  "@customerLedgerBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "dashboardNewOrder": "New order",
   "dashboardAtAGlance": "At a glance",
   "dashboardDueSoon": "Due soon",
@@ -552,6 +586,18 @@
   "dashboardFirstRunTitle": "Your shop is ready",
   "dashboardFirstRunBody": "Three steps to your first order. Everything is saved on this phone.",
   "dashboardFirstRunAction": "Add first customer",
+  "dashboardCalendar": "Calendar",
+  "dashboardBackupTitle": "Keep your diary safe",
+  "dashboardBackupNever": "Everything lives only on this phone. Save a backup file in case the phone is lost or changed.",
+  "dashboardBackupDays": "{days, plural, =1{Last backup was 1 day ago. Save a fresh copy.} other{Last backup was {days} days ago. Save a fresh copy.}}",
+  "@dashboardBackupDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardBackupAction": "Back up now",
   "measureTitle": "Measurements",
   "measureSaved": "Measurements saved",
   "measureSave": "Save measurements",
@@ -980,6 +1026,97 @@
   "invoiceTerms": "Terms",
   "invoiceThanks": "Thank you for your order!",
   "invoiceToken": "Pickup token",
+  "ordersFilterDueToday": "Due today",
+  "ordersSummary": "{open, plural, =0{No open orders} =1{1 open} other{{open} open}}",
+  "@ordersSummary": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersSummaryCollect": "{open, plural, =1{1 open} other{{open} open}} · {amount} to collect",
+  "@ordersSummaryCollect": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersCalendarTooltip": "Delivery calendar",
+  "orderMsgStatus": "Assalam o Alaikum {name},\nYour order {number} at {shop} is now: {status}.\nDelivery: {due}",
+  "@orderMsgStatus": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "orderQuickWhatsApp": "Message on WhatsApp",
+  "orderSwipeAdvance": "Next stage",
+  "orderSwipeDeliver": "Hand over",
+  "orderSwipeWhatsApp": "WhatsApp",
+  "orderAdvancedMessage": "{number} moved to the next stage",
+  "@orderAdvancedMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliveredMessage": "{number} handed over",
+  "@orderDeliveredMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarTitle": "Delivery calendar",
+  "calendarPrevMonth": "Previous month",
+  "calendarNextMonth": "Next month",
+  "calendarNothingDue": "Nothing due this day",
+  "calendarDayOrders": "{count, plural, =1{1 order due} other{{count} orders due}}",
+  "@calendarDayOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarBusyDay": "Busy day · {pieces} pieces due",
+  "@calendarBusyDay": {
+    "placeholders": {
+      "pieces": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarLegendLate": "Late",
+  "calendarLegendBusy": "Busy day",
+  "orderEditorDayLoad": "{count, plural, =0{No other orders due that day} =1{1 order already due that day} other{{count} orders already due that day}}",
+  "@orderEditorDayLoad": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workshopTitle": "Workshop",
   "workshopInWorkshop": "In workshop",
   "workshopDueToday": "Due today",
@@ -1008,5 +1145,13 @@
     }
   },
   "workshopMoveTo": "Move to…",
-  "workshopOpenOrder": "Open order"
+  "workshopOpenOrder": "Open order",
+  "workshopSubtitle": "{count, plural, =0{Nothing in progress} =1{1 piece in progress} other{{count} pieces in progress}}",
+  "@workshopSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

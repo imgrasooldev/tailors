@@ -46,6 +46,14 @@ abstract final class AppRoutes {
     queryParameters: {'customer': ?customerId},
   ).toString();
   static String order(String id) => '/order/$id';
+
+  /// Orders tab opened on one chip: `active`, `dueToday`, `ready`,
+  /// `overdue`, `delivered`, `cancelled` or `all` (an `OrdersFilter` name).
+  static String ordersFiltered(String filter) =>
+      Uri(path: orders, queryParameters: {'filter': filter}).toString();
+
+  /// Month view of delivery dates, with a count per day.
+  static const deliveryCalendar = '/calendar';
   static String orderEdit(String id) => '/order/$id/edit';
 
   // Settings / business

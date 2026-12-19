@@ -10,6 +10,7 @@ import '../../../core/presentation/labels.dart';
 import '../../../core/presentation/routes.dart';
 import '../../../core/presentation/shop/shop_context.dart';
 import '../../../core/presentation/theme/tailor_theme.dart';
+import '../../../core/presentation/widgets/tab_header.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/presentation/failure_message.dart';
 import 'appearance_cubit.dart';
@@ -37,112 +38,123 @@ class SettingsPage extends StatelessWidget {
     final late = sections.where((s) => s.order >= _earlyOrder);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navMore)),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: maxContentWidth),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(
-              Space.md,
-              Space.sm,
-              Space.md,
-              Space.xxl,
-            ),
-            children: [
-              const _ShopCard(),
-              for (final section in early) ...[
-                Space.gapLg,
-                _SectionTitle(section.title(context)),
-                section.builder(context),
-              ],
-              Space.gapLg,
-              _SectionTitle(l10n.settingsAppearance),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.md),
-                  child: Column(
-                    children: [
-                      _Labelled(
-                        icon: Icons.contrast,
-                        label: l10n.settingsTheme,
-                        child: SegmentedButton<ThemeMode>(
-                          showSelectedIcon: false,
-                          segments: [
-                            ButtonSegment(
-                              value: ThemeMode.system,
-                              label: Text(l10n.themeSystem),
-                            ),
-                            ButtonSegment(
-                              value: ThemeMode.light,
-                              icon: const Icon(Icons.light_mode_outlined),
-                              label: Text(l10n.themeLight),
-                            ),
-                            ButtonSegment(
-                              value: ThemeMode.dark,
-                              icon: const Icon(Icons.dark_mode_outlined),
-                              label: Text(l10n.themeDark),
-                            ),
-                          ],
-                          selected: {appearance.state.themeMode},
-                          onSelectionChanged: (modes) =>
-                              appearance.setThemeMode(modes.single),
-                        ),
-                      ),
-                      Space.gapMd,
-                      _Labelled(
-                        icon: Icons.translate,
-                        label: l10n.settingsLanguage,
-                        child: SegmentedButton<String>(
-                          showSelectedIcon: false,
-                          segments: [
-                            ButtonSegment(
-                              value: '',
-                              label: Text(l10n.languageSystem),
-                            ),
-                            const ButtonSegment(
-                              value: 'en',
-                              label: Text('English'),
-                            ),
-                            const ButtonSegment(
-                              value: 'ur',
-                              label: Text('اردو'),
-                            ),
-                          ],
-                          selected: {
-                            appearance.state.locale?.languageCode ?? '',
-                          },
-                          onSelectionChanged: (codes) => appearance.setLocale(
-                            codes.single.isEmpty ? null : Locale(codes.single),
-                          ),
-                        ),
-                      ),
-                    ],
+      body: SafeArea(
+        bottom: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: maxContentWidth),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(
+                Space.md,
+                0,
+                Space.md,
+                Space.xxl,
+              ),
+              children: [
+                TabHeader(
+                  title: l10n.navMore,
+                  padding: const EdgeInsetsDirectional.only(
+                    top: Space.md,
+                    bottom: Space.md,
                   ),
                 ),
-              ),
-              Space.gapLg,
-              _SectionTitle(l10n.settingsData),
-              Card(
-                child: ListTile(
-                  leading: Icon(switch (dataMode) {
-                    DataMode.offline => Icons.phone_android,
-                    DataMode.online => Icons.cloud_outlined,
-                    DataMode.hybrid => Icons.cloud_sync_outlined,
-                  }, color: context.palette.success),
-                  title: Text(switch (dataMode) {
-                    DataMode.offline => l10n.dataModeOffline,
-                    DataMode.online => l10n.dataModeOnline,
-                    DataMode.hybrid => l10n.dataModeHybrid,
-                  }),
-                ),
-              ),
-              if (dataMode.usesOutbox) ...[Space.gapSm, const _SyncCard()],
-              for (final section in late) ...[
+                const _ShopCard(),
+                for (final section in early) ...[
+                  Space.gapLg,
+                  _SectionTitle(section.title(context)),
+                  section.builder(context),
+                ],
                 Space.gapLg,
-                _SectionTitle(section.title(context)),
-                section.builder(context),
+                _SectionTitle(l10n.settingsAppearance),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.md),
+                    child: Column(
+                      children: [
+                        _Labelled(
+                          icon: Icons.contrast,
+                          label: l10n.settingsTheme,
+                          child: SegmentedButton<ThemeMode>(
+                            showSelectedIcon: false,
+                            segments: [
+                              ButtonSegment(
+                                value: ThemeMode.system,
+                                label: Text(l10n.themeSystem),
+                              ),
+                              ButtonSegment(
+                                value: ThemeMode.light,
+                                icon: const Icon(Icons.light_mode_outlined),
+                                label: Text(l10n.themeLight),
+                              ),
+                              ButtonSegment(
+                                value: ThemeMode.dark,
+                                icon: const Icon(Icons.dark_mode_outlined),
+                                label: Text(l10n.themeDark),
+                              ),
+                            ],
+                            selected: {appearance.state.themeMode},
+                            onSelectionChanged: (modes) =>
+                                appearance.setThemeMode(modes.single),
+                          ),
+                        ),
+                        Space.gapMd,
+                        _Labelled(
+                          icon: Icons.translate,
+                          label: l10n.settingsLanguage,
+                          child: SegmentedButton<String>(
+                            showSelectedIcon: false,
+                            segments: [
+                              ButtonSegment(
+                                value: '',
+                                label: Text(l10n.languageSystem),
+                              ),
+                              const ButtonSegment(
+                                value: 'en',
+                                label: Text('English'),
+                              ),
+                              const ButtonSegment(
+                                value: 'ur',
+                                label: Text('اردو'),
+                              ),
+                            ],
+                            selected: {
+                              appearance.state.locale?.languageCode ?? '',
+                            },
+                            onSelectionChanged: (codes) => appearance.setLocale(
+                              codes.single.isEmpty
+                                  ? null
+                                  : Locale(codes.single),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Space.gapLg,
+                _SectionTitle(l10n.settingsData),
+                Card(
+                  child: ListTile(
+                    leading: Icon(switch (dataMode) {
+                      DataMode.offline => Icons.phone_android,
+                      DataMode.online => Icons.cloud_outlined,
+                      DataMode.hybrid => Icons.cloud_sync_outlined,
+                    }, color: context.palette.success),
+                    title: Text(switch (dataMode) {
+                      DataMode.offline => l10n.dataModeOffline,
+                      DataMode.online => l10n.dataModeOnline,
+                      DataMode.hybrid => l10n.dataModeHybrid,
+                    }),
+                  ),
+                ),
+                if (dataMode.usesOutbox) ...[Space.gapSm, const _SyncCard()],
+                for (final section in late) ...[
+                  Space.gapLg,
+                  _SectionTitle(section.title(context)),
+                  section.builder(context),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

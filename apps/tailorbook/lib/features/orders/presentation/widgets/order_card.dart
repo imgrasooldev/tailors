@@ -13,12 +13,16 @@ class OrderCard extends StatelessWidget {
     required this.order,
     required this.now,
     required this.onTap,
+    this.onWhatsApp,
     super.key,
   });
 
   final Order order;
   final DateTime now;
   final VoidCallback onTap;
+
+  /// Shows a WhatsApp shortcut at the end of the bottom row.
+  final VoidCallback? onWhatsApp;
 
   @override
   Widget build(BuildContext context) {
@@ -107,32 +111,52 @@ class OrderCard extends StatelessWidget {
                     now: now,
                     done: !order.status.isOpen,
                   ),
-                  const Spacer(),
-                  if (order.balance > 0)
-                    Text(
-                      '${l10n.commonBalance} ${shop.money(order.balance)}',
-                      style: context.text.labelLarge?.copyWith(
-                        color: colors.error,
-                      ),
-                    )
-                  else
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.check_circle,
-                          size: 16,
-                          color: context.palette.success,
-                        ),
-                        const SizedBox(width: Space.xs),
-                        Text(
-                          l10n.orderPaidInFull,
-                          style: context.text.labelLarge?.copyWith(
-                            color: context.palette.success,
-                          ),
-                        ),
-                      ],
+                  const SizedBox(width: Space.sm),
+                  Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: order.balance > 0
+                          ? Text(
+                              '${l10n.commonBalance} ${shop.money(order.balance)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.text.labelLarge?.copyWith(
+                                color: colors.error,
+                              ),
+                            )
+                          : Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.check_circle,
+                                  size: 16,
+                                  color: context.palette.success,
+                                ),
+                                const SizedBox(width: Space.xs),
+                                Flexible(
+                                  child: Text(
+                                    l10n.orderPaidInFull,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: context.text.labelLarge?.copyWith(
+                                      color: context.palette.success,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                     ),
+                  ),
+                  if (onWhatsApp case final send?) ...[
+                    Space.gapXs,
+                    IconButton.filledTonal(
+                      tooltip: l10n.orderQuickWhatsApp,
+                      visualDensity: VisualDensity.compact,
+                      iconSize: 18,
+                      onPressed: send,
+                      icon: const Icon(Icons.chat_outlined),
+                    ),
+                  ],
                 ],
               ),
             ],

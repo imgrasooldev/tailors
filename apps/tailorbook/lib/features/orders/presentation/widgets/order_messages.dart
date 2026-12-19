@@ -1,10 +1,20 @@
 import '../../../../core/domain/entities/order.dart';
+import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
 import '../../../../l10n/l10n.dart';
 
 /// Ready-to-send WhatsApp texts for an order. The tailor sees the message
 /// in WhatsApp and taps send — nothing goes out on its own.
-enum OrderMessage { confirmation, ready, paymentReminder, thanks }
+enum OrderMessage { confirmation, ready, paymentReminder, thanks, status }
+
+/// The one message that fits the order right now: ready → pickup note,
+/// money owed → reminder, otherwise a progress update.
+OrderMessage quickMessageFor(Order order) => switch (order) {
+  Order(status: OrderStatus.ready) => OrderMessage.ready,
+  Order(status: OrderStatus.delivered) => OrderMessage.thanks,
+  Order(balance: > 0) => OrderMessage.paymentReminder,
+  _ => OrderMessage.status,
+};
 
 String orderMessageText(
   OrderMessage kind,
@@ -36,5 +46,12 @@ String orderMessageText(
       shopName,
     ),
     OrderMessage.thanks => l10n.orderMsgThanks(name, shopName, order.number),
+    OrderMessage.status => l10n.orderMsgStatus(
+      name,
+      order.number,
+      shopName,
+      l10n.status(order.status),
+      shop.date(order.dueAt),
+    ),
   };
 }

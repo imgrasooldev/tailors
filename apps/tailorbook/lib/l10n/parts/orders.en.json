@@ -283,5 +283,96 @@
   "invoicePayments": "Payments",
   "invoiceTerms": "Terms",
   "invoiceThanks": "Thank you for your order!",
-  "invoiceToken": "Pickup token"
+  "invoiceToken": "Pickup token",
+  "ordersFilterDueToday": "Due today",
+  "ordersSummary": "{open, plural, =0{No open orders} =1{1 open} other{{open} open}}",
+  "@ordersSummary": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersSummaryCollect": "{open, plural, =1{1 open} other{{open} open}} · {amount} to collect",
+  "@ordersSummaryCollect": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersCalendarTooltip": "Delivery calendar",
+  "orderMsgStatus": "Assalam o Alaikum {name},\nYour order {number} at {shop} is now: {status}.\nDelivery: {due}",
+  "@orderMsgStatus": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "orderQuickWhatsApp": "Message on WhatsApp",
+  "orderSwipeAdvance": "Next stage",
+  "orderSwipeDeliver": "Hand over",
+  "orderSwipeWhatsApp": "WhatsApp",
+  "orderAdvancedMessage": "{number} moved to the next stage",
+  "@orderAdvancedMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliveredMessage": "{number} handed over",
+  "@orderDeliveredMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarTitle": "Delivery calendar",
+  "calendarPrevMonth": "Previous month",
+  "calendarNextMonth": "Next month",
+  "calendarNothingDue": "Nothing due this day",
+  "calendarDayOrders": "{count, plural, =1{1 order due} other{{count} orders due}}",
+  "@calendarDayOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarBusyDay": "Busy day · {pieces} pieces due",
+  "@calendarBusyDay": {
+    "placeholders": {
+      "pieces": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarLegendLate": "Late",
+  "calendarLegendBusy": "Busy day",
+  "orderEditorDayLoad": "{count, plural, =0{No other orders due that day} =1{1 order already due that day} other{{count} orders already due that day}}",
+  "@orderEditorDayLoad": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

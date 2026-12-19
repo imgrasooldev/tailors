@@ -4,6 +4,7 @@ import 'package:kit_ui/kit_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/presentation/routes.dart';
+import '../../../../core/presentation/widgets/tab_header.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
 import '../list/customers_cubit.dart';
@@ -65,14 +66,11 @@ class _Header extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.customersTitle, style: context.text.headlineMedium),
-            if (count != null)
-              Text(
-                l10n.customersCount(count),
-                style: context.text.bodyMedium?.copyWith(
-                  color: context.colors.onSurfaceVariant,
-                ),
-              ),
+            TabHeader(
+              title: l10n.customersTitle,
+              subtitle: count == null ? null : l10n.customersCount(count),
+              padding: EdgeInsets.zero,
+            ),
             Space.gapMd,
             SearchBar(
               hintText: l10n.customersSearchHint,

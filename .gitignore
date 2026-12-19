@@ -32,3 +32,4 @@ google-services.json
 # Flutter crash logs and golden diff output
 flutter_*.log
 **/test/goldens/failures/
+apps/tailorbook/test/screens/out/

@@ -8,9 +8,11 @@ import 'package:rxdart/rxdart.dart';
 import '../../../../core/domain/entities/customer.dart';
 import '../../../../core/domain/entities/measurement.dart';
 import '../../../../core/domain/entities/order.dart';
+import '../../../../core/domain/entities/payment.dart';
 import '../../../../core/domain/repositories/customer_repository.dart';
 import '../../../../core/domain/repositories/measurement_repository.dart';
 import '../../../../core/domain/repositories/order_repository.dart';
+import 'customer_ledger.dart';
 
 enum CustomerDetailStatus { loading, ready, notFound, failure }
 
@@ -23,6 +25,7 @@ class CustomerDetailState extends Equatable {
     this.latestMeasurements = const [],
     this.measurementCounts = const {},
     this.orders = const [],
+    this.payments = const [],
     this.failure,
   });
 
@@ -37,6 +40,9 @@ class CustomerDetailState extends Equatable {
   /// Garment key → number of saved versions.
   final Map<String, int> measurementCounts;
   final List<Order> orders;
+
+  /// Every payment and refund from this customer, any order.
+  final List<Payment> payments;
   final Failure? failure;
 
   List<Order> get _billable =>
@@ -45,6 +51,9 @@ class CustomerDetailState extends Equatable {
   int get totalPaid => _billable.fold(0, (s, o) => s + o.paid);
   int get outstanding => (totalOrdered - totalPaid).clamp(0, 1 << 52);
   int get openOrders => orders.where((o) => o.status.isOpen).length;
+
+  /// The khata: orders and payments with a running balance, newest first.
+  List<LedgerEntry> get ledger => buildLedger(orders, payments);
 
   @override
   List<Object?> get props => [
@@ -55,6 +64,7 @@ class CustomerDetailState extends Equatable {
     latestMeasurements,
     measurementCounts,
     orders,
+    payments,
     failure,
   ];
 }
@@ -82,13 +92,14 @@ class CustomerDetailCubit extends Cubit<CustomerDetailState> {
           : _customers.watchCustomer(c!.familyHeadId!),
     );
     _subscription =
-        Rx.combineLatest5(
+        Rx.combineLatest6(
           customer,
           head,
           _customers.watchFamily(id),
           _measurements.watchForCustomer(id),
           _orders.watchOrders(customerId: id),
-          (customer, head, family, records, orders) {
+          _orders.watchPayments(customerId: id),
+          (customer, head, family, records, orders, payments) {
             if (customer == null) {
               return const CustomerDetailState(
                 status: CustomerDetailStatus.notFound,
@@ -108,6 +119,7 @@ class CustomerDetailCubit extends Cubit<CustomerDetailState> {
               latestMeasurements: latest.values.toList(),
               measurementCounts: counts,
               orders: orders,
+              payments: payments,
             );
           },
         ).listen(

@@ -1292,6 +1292,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customerAbout => 'Details';
 
   @override
+  String get customerBalanceDue => 'Balance due';
+
+  @override
+  String get customerSendReminder => 'Send balance reminder on WhatsApp';
+
+  @override
+  String customerPaymentReminderMessage(
+    String name,
+    String amount,
+    String shop,
+  ) {
+    return 'Assalam-o-Alaikum $name, a gentle reminder from $shop: your remaining balance is $amount. Thank you!';
+  }
+
+  @override
+  String get customerLedger => 'Account (khata)';
+
+  @override
+  String get customerLedgerLess => 'Show less';
+
+  @override
+  String customerLedgerOrder(String number) {
+    return 'Order $number';
+  }
+
+  @override
+  String customerLedgerBalance(String amount) {
+    return 'Bal $amount';
+  }
+
+  @override
   String get dashboardNewOrder => 'New order';
 
   @override
@@ -1377,6 +1408,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardFirstRunAction => 'Add first customer';
+
+  @override
+  String get dashboardCalendar => 'Calendar';
+
+  @override
+  String get dashboardBackupTitle => 'Keep your diary safe';
+
+  @override
+  String get dashboardBackupNever =>
+      'Everything lives only on this phone. Save a backup file in case the phone is lost or changed.';
+
+  @override
+  String dashboardBackupDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Last backup was $days days ago. Save a fresh copy.',
+      one: 'Last backup was 1 day ago. Save a fresh copy.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboardBackupAction => 'Back up now';
 
   @override
   String get measureTitle => 'Measurements';
@@ -2127,6 +2182,114 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceToken => 'Pickup token';
 
   @override
+  String get ordersFilterDueToday => 'Due today';
+
+  @override
+  String ordersSummary(int open) {
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$open open',
+      one: '1 open',
+      zero: 'No open orders',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ordersSummaryCollect(int open, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      open,
+      locale: localeName,
+      other: '$open open',
+      one: '1 open',
+    );
+    return '$_temp0 · $amount to collect';
+  }
+
+  @override
+  String get ordersCalendarTooltip => 'Delivery calendar';
+
+  @override
+  String orderMsgStatus(
+    String name,
+    String number,
+    String shop,
+    String status,
+    String due,
+  ) {
+    return 'Assalam o Alaikum $name,\nYour order $number at $shop is now: $status.\nDelivery: $due';
+  }
+
+  @override
+  String get orderQuickWhatsApp => 'Message on WhatsApp';
+
+  @override
+  String get orderSwipeAdvance => 'Next stage';
+
+  @override
+  String get orderSwipeDeliver => 'Hand over';
+
+  @override
+  String get orderSwipeWhatsApp => 'WhatsApp';
+
+  @override
+  String orderAdvancedMessage(String number) {
+    return '$number moved to the next stage';
+  }
+
+  @override
+  String orderDeliveredMessage(String number) {
+    return '$number handed over';
+  }
+
+  @override
+  String get calendarTitle => 'Delivery calendar';
+
+  @override
+  String get calendarPrevMonth => 'Previous month';
+
+  @override
+  String get calendarNextMonth => 'Next month';
+
+  @override
+  String get calendarNothingDue => 'Nothing due this day';
+
+  @override
+  String calendarDayOrders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orders due',
+      one: '1 order due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarBusyDay(int pieces) {
+    return 'Busy day · $pieces pieces due';
+  }
+
+  @override
+  String get calendarLegendLate => 'Late';
+
+  @override
+  String get calendarLegendBusy => 'Busy day';
+
+  @override
+  String orderEditorDayLoad(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orders already due that day',
+      one: '1 order already due that day',
+      zero: 'No other orders due that day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get workshopTitle => 'Workshop';
 
   @override
@@ -2166,4 +2329,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workshopOpenOrder => 'Open order';
+
+  @override
+  String workshopSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pieces in progress',
+      one: '1 piece in progress',
+      zero: 'Nothing in progress',
+    );
+    return '$_temp0';
+  }
 }

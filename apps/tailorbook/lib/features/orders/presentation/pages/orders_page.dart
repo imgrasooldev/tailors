@@ -4,11 +4,12 @@ import 'package:kit_ui/kit_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/presentation/routes.dart';
+import '../../../../core/presentation/shop/shop_context.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
 import '../list/orders_cubit.dart';
 import '../list/orders_state.dart';
-import '../widgets/order_card.dart';
+import '../widgets/order_actions.dart';
 
 /// The orders tab.
 class OrdersPage extends StatelessWidget {
@@ -22,38 +23,89 @@ class OrdersPage extends StatelessWidget {
       listener: (context, state) =>
           context.showMessage(state.failure!.localized(l10n), isError: true),
       child: Scaffold(
-        appBar: AppBar(title: Text(l10n.ordersTitle)),
         floatingActionButton: FloatingActionButton.extended(
           heroTag: 'orders-fab',
           onPressed: () => context.push(AppRoutes.orderNew()),
           icon: const Icon(Icons.add),
           label: Text(l10n.orderNew),
         ),
-        body: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: maxContentWidth),
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    Space.md,
-                    Space.xs,
-                    Space.md,
-                    0,
+        body: SafeArea(
+          bottom: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: maxContentWidth),
+              child: Column(
+                children: [
+                  const _Header(),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.md),
+                    child: SearchBar(
+                      hintText: l10n.ordersSearchHint,
+                      leading: const Icon(Icons.search),
+                      elevation: const WidgetStatePropertyAll(0),
+                      onChanged: context.read<OrdersCubit>().search,
+                    ),
                   ),
-                  child: SearchBar(
-                    hintText: l10n.ordersSearchHint,
-                    leading: const Icon(Icons.search),
-                    elevation: const WidgetStatePropertyAll(0),
-                    onChanged: context.read<OrdersCubit>().search,
-                  ),
-                ),
-                const _FilterChips(),
-                const Expanded(child: _OrdersBody()),
-              ],
+                  const _FilterChips(),
+                  const Expanded(child: _OrdersBody()),
+                ],
+              ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Big title like the Customers tab, with what is open and owed.
+class _Header extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final shop = context.shop;
+    final (ready, open, owed) = context.select<OrdersCubit, (bool, int, int)>(
+      (c) => (
+        c.state.status == OrdersStatus.ready,
+        c.state.openCount,
+        c.state.toCollect,
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        Space.md,
+        Space.md,
+        Space.xs,
+        Space.md,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.ordersTitle, style: context.text.headlineMedium),
+                if (ready)
+                  Text(
+                    owed > 0
+                        ? l10n.ordersSummaryCollect(open, shop.money(owed))
+                        : l10n.ordersSummary(open),
+                    style: context.text.bodyMedium?.copyWith(
+                      color: context.colors.onSurfaceVariant,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          IconButton.filledTonal(
+            key: const Key('orders-calendar'),
+            tooltip: l10n.ordersCalendarTooltip,
+            onPressed: () => context.push(AppRoutes.deliveryCalendar),
+            icon: const Icon(Icons.calendar_month_outlined),
+          ),
+        ],
       ),
     );
   }
@@ -68,8 +120,12 @@ class _FilterChips extends StatelessWidget {
     final selected = context.select<OrdersCubit, OrdersFilter>(
       (c) => c.state.filter,
     );
+    final counts = context.select<OrdersCubit, Map<OrdersFilter, int>>(
+      (c) => c.state.counts,
+    );
     String label(OrdersFilter f) => switch (f) {
       OrdersFilter.active => l10n.ordersFilterActive,
+      OrdersFilter.dueToday => l10n.ordersFilterDueToday,
       OrdersFilter.ready => l10n.ordersFilterReady,
       OrdersFilter.overdue => l10n.ordersFilterOverdue,
       OrdersFilter.delivered => l10n.ordersFilterDelivered,
@@ -87,7 +143,12 @@ class _FilterChips extends StatelessWidget {
         children: [
           for (final f in OrdersFilter.values) ...[
             ChoiceChip(
-              label: Text(label(f)),
+              key: Key('orders-chip-${f.name}'),
+              label: Text(switch (counts[f]) {
+                // "All" and closed lists grow forever: no count.
+                final n? when f != OrdersFilter.all => '${label(f)}  $n',
+                _ => label(f),
+              }),
               selected: f == selected,
               onSelected: (_) => context.read<OrdersCubit>().filter(f),
             ),
@@ -134,11 +195,13 @@ class _OrdersBody extends StatelessWidget {
         ),
         itemCount: orders.length,
         separatorBuilder: (_, _) => Space.gapSm,
-        itemBuilder: (context, index) => OrderCard(
+        itemBuilder: (context, index) => SwipeableOrderCard(
           key: ValueKey(orders[index].id),
           order: orders[index],
           now: now ?? orders[index].bookedAt,
           onTap: () => context.push(AppRoutes.order(orders[index].id)),
+          onAdvance: context.read<OrdersCubit>().advance,
+          onUndo: context.read<OrdersCubit>().undo,
         ),
       ),
     };
