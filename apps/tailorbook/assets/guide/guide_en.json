@@ -1,0 +1,3945 @@
+{
+  "version": 1,
+  "updated": "2026-12",
+  "season": {
+    "title": "Wedding & Eid 2027 season guide",
+    "subtitle": "What customers will ask for this winter, in summer lawn and for Eid — and how to cut and stitch it."
+  },
+  "categories": [
+    {
+      "id": "basics",
+      "title": "Basics",
+      "summary": "Tools, measuring and preparing fabric"
+    },
+    {
+      "id": "cutting",
+      "title": "Cutting & drafting",
+      "summary": "Grain, layout and basic blocks"
+    },
+    {
+      "id": "techniques",
+      "title": "Stitching techniques",
+      "summary": "Seams, collars, plackets, pockets, zips, hems"
+    },
+    {
+      "id": "garments",
+      "title": "Garments step by step",
+      "summary": "Kurta, shirts, pants, waistcoat, frocks, kids wear"
+    },
+    {
+      "id": "fitting",
+      "title": "Fitting & alterations",
+      "summary": "Trials, fixes, alterations and finishing"
+    },
+    {
+      "id": "business",
+      "title": "Running the shop",
+      "summary": "Pricing, delivery promises and customers"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "tools-starter-kit",
+      "category": "basics",
+      "title": "Your tailoring tool kit",
+      "summary": "The few tools that decide how clean and fast your work is, and how to keep them right.",
+      "level": "beginner",
+      "minutes": 8,
+      "garments": [],
+      "tools": [
+        "Measuring tape (inches)",
+        "Tailor's chalk",
+        "Fabric shears",
+        "L-square / scale",
+        "Pins and hand needles",
+        "Steam iron"
+      ],
+      "steps": [
+        {
+          "title": "Measuring tape",
+          "body": "Keep a soft fibreglass tape. Check it against a steel ruler every few months; a stretched tape gives every customer the wrong size.",
+          "tip": "Replace a tape that has stretched by more than 1/8 inch."
+        },
+        {
+          "title": "Chalk and markers",
+          "body": "Use thin, sharp chalk (sharpen the edge) so lines are 1/16 inch wide, not 1/4 inch. Use white chalk on dark cloth and blue or red on light cloth."
+        },
+        {
+          "title": "Scissors",
+          "body": "Keep one pair of shears only for cloth. Paper and thread blunt them fast. Use small snips for threads and notches."
+        },
+        {
+          "title": "Rulers",
+          "body": "An L-square and a long straight scale give square corners and straight grain lines. A curve ruler helps with armholes, necklines and the daaman curve."
+        },
+        {
+          "title": "Machine basics",
+          "body": "Clean lint from the bobbin area daily, oil as per your machine, and change the needle every 2–3 suits. Use needle 80/12 for lawn and cotton, 90/14 for suiting and denim."
+        },
+        {
+          "title": "Iron",
+          "body": "A steam iron and a pressing cloth are as important as the machine. Press every seam as you sew it, not only at the end."
+        }
+      ],
+      "mistakes": [
+        "Cutting paper or thread with fabric shears",
+        "Using a stretched or torn tape",
+        "Sewing with a blunt or wrong-size needle (causes skipped stitches and pulled threads)"
+      ],
+      "proTips": [
+        "Keep a small notebook rule: one place for every tool, back after use. It saves minutes on every order.",
+        "Write the needle size on a strip of tape on the machine so the karigar changes it for each fabric."
+      ]
+    },
+    {
+      "id": "measure-shalwar-kameez",
+      "category": "basics",
+      "title": "Measuring for shalwar kameez",
+      "summary": "Take every kameez and shalwar measurement in the same order, every time, so nothing is missed.",
+      "level": "beginner",
+      "minutes": 15,
+      "garments": [
+        "shalwar_kameez",
+        "kameez",
+        "shalwar",
+        "kurta_pajama",
+        "kids_shalwar_kameez"
+      ],
+      "tools": [
+        "Measuring tape",
+        "Order book / TailorBook",
+        "Chalk"
+      ],
+      "steps": [
+        {
+          "title": "Prepare the customer",
+          "body": "Ask them to stand straight in light clothes, arms relaxed, without a heavy sweater. Ask how they like the fit: loose, regular or fitted. Note it.",
+          "tip": "Measuring over a thick sweater can add 2–3 inches to the chest."
+        },
+        {
+          "title": "Length",
+          "body": "Kameez length: from the highest point of the shoulder (near the neck) down to where they want the hem. Show them on their own leg so there is no argument later."
+        },
+        {
+          "title": "Shoulder and chest",
+          "body": "Shoulder: from one shoulder bone to the other across the back. Chest: around the fullest part, under the arms, tape level at the back. Keep one finger under the tape."
+        },
+        {
+          "title": "Waist and hip (daaman)",
+          "body": "Waist: around the natural waist. Hip/daaman: around the fullest part of the hips. For a straight shirt the daaman must be at least hip + 3 inches or the slits will open."
+        },
+        {
+          "title": "Sleeve, cuff and armhole",
+          "body": "Sleeve: from the shoulder point down to the wrist (or the length they want). Armhole (moori/teera): around the arm where it joins the body. Cuff/bicep only if a fitted sleeve is wanted."
+        },
+        {
+          "title": "Neck (gala)",
+          "body": "Measure around the base of the neck. For collars add 1/2 inch so the top button closes comfortably."
+        },
+        {
+          "title": "Shalwar",
+          "body": "Shalwar length from the waist to the ankle. Paincha (bottom opening) as they like, usually 7–9 inches for men, 6–8 for women. Ask about the aasan (seat room): standard or extra for sitting on the floor."
+        },
+        {
+          "title": "Read back and save",
+          "body": "Read the numbers back to the customer and save them with a note on fit and style. Next time you only check, not re-measure everything."
+        }
+      ],
+      "mistakes": [
+        "Pulling the tape tight around the chest",
+        "Forgetting to note loose/fitted preference",
+        "Measuring sleeve with the arm bent on one side and straight on the other"
+      ],
+      "proTips": [
+        "Measure twice the measurements that matter most: chest, length, shoulder.",
+        "Take a phone photo of the customer's favourite old kameez laid flat; copying a loved fit avoids most complaints."
+      ]
+    },
+    {
+      "id": "measure-pant-shirt",
+      "category": "basics",
+      "title": "Measuring for pant and dress shirt",
+      "summary": "Office shirt and trouser measurements, with the ease to add for a comfortable fit.",
+      "level": "beginner",
+      "minutes": 15,
+      "garments": [
+        "dress_shirt",
+        "casual_shirt",
+        "dress_pant",
+        "trousers",
+        "jeans"
+      ],
+      "tools": [
+        "Measuring tape",
+        "Belt (to find the waist line)"
+      ],
+      "steps": [
+        {
+          "title": "Shirt neck",
+          "body": "Measure around the neck where the collar sits, with one finger inside. Shirt collars are made to neck + 1/2 inch."
+        },
+        {
+          "title": "Shirt chest, waist, length",
+          "body": "Chest at the fullest part; waist at the navel. Length from the shoulder near the neck to the hem: tucked-in shirts 30–32 inches for an average man, untucked shirts 2–3 inches shorter."
+        },
+        {
+          "title": "Shoulder and sleeve",
+          "body": "Shoulder bone to shoulder bone across the back. Sleeve from shoulder point to the wrist bone plus 1/2 inch so the cuff shows under a coat."
+        },
+        {
+          "title": "Cuff",
+          "body": "Measure around the wrist and add 2 inches for a button cuff (watch side can take 1/4 inch more)."
+        },
+        {
+          "title": "Trouser waist and hip",
+          "body": "Waist where they wear the belt (not always the natural waist). Hip around the fullest part of the seat."
+        },
+        {
+          "title": "Rise and length",
+          "body": "Front rise: from the waist down between the legs to the back waist, or seat the customer and measure waist to chair for depth. Outseam: waist to the floor in shoes, minus 1 inch."
+        },
+        {
+          "title": "Thigh, knee, bottom",
+          "body": "Thigh at the fullest top part, knee around the knee, bottom opening as they like: 7–8 inches slim, 8.5–9.5 regular, 10+ wide."
+        }
+      ],
+      "mistakes": [
+        "Taking trouser length without shoes",
+        "Measuring the shirt neck tight (collar will choke)",
+        "Ignoring where the customer actually wears the belt"
+      ],
+      "proTips": [
+        "Ask: 'Which brand's shirt fits you best?' and measure that shirt flat — chest across ×2, length, sleeve.",
+        "For a pot belly, measure the waist over the belly and the waist below it; pleats or a lower rise will be needed."
+      ]
+    },
+    {
+      "id": "measure-suit",
+      "category": "basics",
+      "title": "Measuring for a 2-piece suit or blazer",
+      "summary": "Coat measurements and the order of checks that make a suit sit right on the shoulders.",
+      "level": "intermediate",
+      "minutes": 20,
+      "garments": [
+        "two_piece_suit",
+        "three_piece_suit",
+        "blazer",
+        "sherwani",
+        "groom_sherwani",
+        "nehru_jacket"
+      ],
+      "tools": [
+        "Measuring tape",
+        "The customer's own dress shirt"
+      ],
+      "steps": [
+        {
+          "title": "Measure over a shirt",
+          "body": "Always measure a coat over a normal dress shirt, never over a sweater or bare body."
+        },
+        {
+          "title": "Chest and over-arm",
+          "body": "Chest under the arms, tape level. Add 4 inches for a regular coat, 3 for a slim coat, 5 for a relaxed coat. Note the over-arm (around chest and both arms) for broad men."
+        },
+        {
+          "title": "Shoulder and back",
+          "body": "Shoulder point to shoulder point across the back. Note sloping or square shoulders and if one is lower; padding must be adjusted."
+        },
+        {
+          "title": "Coat length",
+          "body": "From the base of the collar at the back down to where the coat covers the seat. A quick check: half the height from neck to floor."
+        },
+        {
+          "title": "Sleeve",
+          "body": "From shoulder point to the wrist bone. The coat sleeve should show 1/4–1/2 inch of shirt cuff."
+        },
+        {
+          "title": "Waist and stance",
+          "body": "Waist at the button point. Note stance: erect, normal or stooping. A stooping man needs 1/2 inch more back length."
+        },
+        {
+          "title": "Trouser",
+          "body": "Same as dress pant: waist, hip, rise, thigh, knee, bottom, length in shoes."
+        }
+      ],
+      "mistakes": [
+        "Measuring over a sweater",
+        "Ignoring posture (back and front lengths come out wrong)",
+        "Copying chest ease from a kameez"
+      ],
+      "proTips": [
+        "Always book a basted (kacha) trial for suits and sherwanis; shoulders are fixed there, not after finishing.",
+        "Write posture notes (one shoulder low, stooping) in the order; the karigar cannot see the customer."
+      ]
+    },
+    {
+      "id": "fabric-prep-shrinkage",
+      "category": "basics",
+      "title": "Fabric preparation and shrinkage",
+      "summary": "Pre-wash or steam cloth before cutting so the finished dress does not shrink after the first wash.",
+      "level": "beginner",
+      "minutes": 10,
+      "garments": [
+        "shalwar_kameez",
+        "kameez",
+        "dress_shirt",
+        "trousers",
+        "ladies_suit"
+      ],
+      "tools": [
+        "Bucket of water",
+        "Steam iron",
+        "Tape"
+      ],
+      "steps": [
+        {
+          "title": "Test first",
+          "body": "Cut a 10 × 10 inch piece, wash and dry it like the customer will, then measure. If it is 9.5 inches, the cloth shrinks 5%."
+        },
+        {
+          "title": "Cotton, lawn and khaddar",
+          "body": "Soak in plain water 30 minutes, dry in shade, iron while slightly damp. Khaddar and karandi can shrink 3–5% in length."
+        },
+        {
+          "title": "Wash-and-wear and blends",
+          "body": "Usually shrink less than 2%. A good steam press across the whole length is enough."
+        },
+        {
+          "title": "Silk, chiffon, velvet",
+          "body": "Do not wash. Steam only from a distance with a pressing cloth; test colour bleeding on an edge first."
+        },
+        {
+          "title": "Straighten the grain",
+          "body": "After shrinking, fold selvedge to selvedge. If the ends do not lie flat, pull on the bias diagonally until they do, then press."
+        }
+      ],
+      "mistakes": [
+        "Cutting new cotton without washing",
+        "Ironing silk directly and leaving shine marks",
+        "Ignoring colour bleeding in dark prints"
+      ],
+      "proTips": [
+        "Tell the customer you pre-shrink: it explains why you need the cloth a day earlier and shows care.",
+        "Add 1 inch extra length on kameez in cloth that shrinks a lot if the customer did not allow pre-washing."
+      ]
+    },
+    {
+      "id": "cutting-layout-grain",
+      "category": "cutting",
+      "title": "Grain, layout and cutting",
+      "summary": "Lay out and cut so garments hang straight, prints match and no cloth is wasted.",
+      "level": "beginner",
+      "minutes": 12,
+      "garments": [
+        "shalwar_kameez",
+        "kameez",
+        "dress_shirt",
+        "trousers"
+      ],
+      "tools": [
+        "Large table",
+        "Chalk",
+        "Long scale",
+        "Pins / weights",
+        "Shears"
+      ],
+      "steps": [
+        {
+          "title": "Find the grain",
+          "body": "The lengthwise grain runs parallel to the selvedge. Every main piece (front, back, sleeve, trouser leg) must have its centre line on this grain."
+        },
+        {
+          "title": "Fold correctly",
+          "body": "Fold the cloth right sides together, selvedge on selvedge. Smooth it so there are no ripples before marking."
+        },
+        {
+          "title": "Plan before chalk",
+          "body": "Place the biggest pieces first (back, front), then sleeves, then small pieces (collar, cuffs, pockets, facings). Turn all pieces the same way for velvet, corduroy and one-way prints."
+        },
+        {
+          "title": "Add allowances",
+          "body": "Mark the stitching line, then add seam allowance: 3/8–1/2 inch on side seams, 1/4–3/8 inch on necklines and collars, 1–1.5 inch at hems. Add 1 inch at side seams of a kameez if the customer may gain weight."
+        },
+        {
+          "title": "Match prints and checks",
+          "body": "For checks and stripes, line up the side seams and centre front at the same stripe. Cut the second piece by laying it on the first, not by measuring again."
+        },
+        {
+          "title": "Notch and mark",
+          "body": "Cut small 1/8 inch notches at centre front, shoulder, sleeve centre and slit points. Mark darts and pocket positions with chalk on the wrong side."
+        },
+        {
+          "title": "Cut cleanly",
+          "body": "Cut with long strokes of the shears, keep the cloth flat on the table, and do not lift it while cutting."
+        }
+      ],
+      "mistakes": [
+        "Cutting off-grain (garment twists after washing)",
+        "Mixing directions on velvet or one-way prints",
+        "Forgetting seam allowance on small pieces"
+      ],
+      "proTips": [
+        "Keep the leftover strip after cutting: it is the matching piping, button loops or patch for repair later.",
+        "Write the order number on each cut bundle with chalk before handing it to the karigar."
+      ]
+    },
+    {
+      "id": "draft-basic-kameez",
+      "category": "cutting",
+      "title": "Drafting a basic kameez",
+      "summary": "A simple, reliable kameez draft from chest, length, shoulder and sleeve that you can change into any new design.",
+      "level": "intermediate",
+      "minutes": 25,
+      "garments": [
+        "kameez",
+        "shalwar_kameez",
+        "ladies_suit",
+        "kurta_pajama"
+      ],
+      "tools": [
+        "Measuring tape",
+        "Chalk",
+        "L-square",
+        "Curve ruler",
+        "Shears"
+      ],
+      "steps": [
+        {
+          "title": "Fold and length",
+          "body": "Fold the cloth in half lengthwise (centre front on the fold). Mark the full length from the top plus 1.5 inch hem."
+        },
+        {
+          "title": "Shoulder line",
+          "body": "From the fold, mark half the shoulder measurement across. Drop the shoulder end 1 inch (normal slope) — 1.25 for sloping shoulders, 0.75 for square."
+        },
+        {
+          "title": "Armhole depth",
+          "body": "Armhole depth from the shoulder: half the armhole measurement plus 1 inch for ease is a safe start (for example 18 inch armhole → 10 inch depth)."
+        },
+        {
+          "title": "Chest line",
+          "body": "At the armhole depth mark a quarter of the chest plus ease: (chest + 4) ÷ 4 for regular men's fit, (chest + 3) ÷ 4 for a ladies' straight shirt. Add seam allowance 1/2 inch."
+        },
+        {
+          "title": "Waist and daaman",
+          "body": "Mark waist at a quarter of waist + ease, and hem at a quarter of daaman (at least hip + 3 inches). Join chest–waist–hem with a smooth line; mark the slit (chaak) start at hip level."
+        },
+        {
+          "title": "Neck",
+          "body": "Back neck: 3 inch wide, 1 inch deep. Front neck: same width, depth as the design (round 4–5 inch, V 7–9 inch). Keep the back piece's neck shallow."
+        },
+        {
+          "title": "Armhole curve",
+          "body": "Draw the armhole curve from shoulder to chest point: front curve deeper (scooped 1/2 inch more) than the back."
+        },
+        {
+          "title": "Sleeve",
+          "body": "Sleeve length from the shoulder; cap height about 1/3 of the armhole depth; bicep = half the armhole + 1 inch; taper to the wrist opening."
+        },
+        {
+          "title": "Check before cutting",
+          "body": "Walk the tape along the bodice armhole and the sleeve cap: the sleeve cap should be 1/2 to 1 inch larger to ease in."
+        }
+      ],
+      "mistakes": [
+        "Same neck depth on front and back",
+        "Armhole too deep (sleeve pulls when arm is raised)",
+        "Daaman narrower than hip, so slits open"
+      ],
+      "proTips": [
+        "Keep your proven block in cardboard for each regular customer.",
+        "Every new design (A-line, angrakha, straight long shirt) is this block with changes; do not start from zero."
+      ]
+    },
+    {
+      "id": "cut-shalwar-kali-aasan",
+      "category": "cutting",
+      "title": "Cutting a shalwar with kali and aasan",
+      "summary": "The classic loose shalwar: two legs, side kalis for fullness and an aasan for easy sitting.",
+      "level": "intermediate",
+      "minutes": 20,
+      "garments": [
+        "shalwar",
+        "shalwar_kameez",
+        "kids_shalwar_kameez"
+      ],
+      "tools": [
+        "Measuring tape",
+        "Chalk",
+        "Shears"
+      ],
+      "steps": [
+        {
+          "title": "Cloth needed",
+          "body": "An adult men's shalwar takes about 2.5–3 metres of 36–44 inch cloth; women's 2–2.5 metres. Kids: 1–1.5 metres."
+        },
+        {
+          "title": "Legs (panchay)",
+          "body": "Cut two leg pieces the length of the shalwar plus 2 inches for the nifa (waist casing) and 1 inch for the hem. The width at the top is the full width of the cloth folded; narrow the bottom to the paincha measurement."
+        },
+        {
+          "title": "Kali",
+          "body": "Cut two long triangular kalis from the leftover strip. They are sewn on the outer side of each leg to add width at the hip and taper to the ankle."
+        },
+        {
+          "title": "Aasan",
+          "body": "Cut a square (about 12 × 12 inch for men, 10 × 10 for women, 7 × 7 for kids). Fold on the diagonal; it is set into the crotch so the wearer can sit cross-legged without strain."
+        },
+        {
+          "title": "Assemble",
+          "body": "Join kali to leg, then join the two legs through the aasan: one triangle front, one back. Sew with 3/8 inch seams and finish with overlock."
+        },
+        {
+          "title": "Nifa and paincha",
+          "body": "Fold the waist 1.25 inch twice to make the nifa, leave a 1 inch opening for the azarband (drawstring) or elastic. Hem the paincha with a 1 inch fold; add a lining strip for stiff paincha."
+        }
+      ],
+      "mistakes": [
+        "Making the aasan too small (seam tears when sitting)",
+        "Twisting the leg on the kali seam",
+        "Nifa too narrow for the elastic"
+      ],
+      "proTips": [
+        "For a modern straight shalwar or trouser-shalwar, skip the kali and taper the leg; keep a small aasan for comfort.",
+        "Press all crotch seams open before joining; a flat aasan sits better and lasts longer."
+      ]
+    },
+    {
+      "id": "draft-trouser-block",
+      "category": "cutting",
+      "title": "Drafting a basic trouser block",
+      "summary": "A trouser draft from waist, hip, rise and length. Base for dress pants, cigarette pants and wide-leg pants.",
+      "level": "advanced",
+      "minutes": 30,
+      "garments": [
+        "trousers",
+        "dress_pant",
+        "ladies_pant_suit",
+        "jeans"
+      ],
+      "tools": [
+        "Pattern paper",
+        "L-square",
+        "Hip curve ruler",
+        "Measuring tape"
+      ],
+      "steps": [
+        {
+          "title": "Base lines",
+          "body": "Draw a vertical grain line. Mark the waist line at top, the crotch line at rise depth (seated rise + 1/2 inch ease), hip line 2/3 down from waist to crotch, knee halfway from crotch to hem plus 2 inches, hem at full length."
+        },
+        {
+          "title": "Front width",
+          "body": "Front hip = hip ÷ 4 − 1/2 inch (+ 1/2 inch ease). Front crotch extension = hip ÷ 16 (about 2.5 inches for a 40 inch hip)."
+        },
+        {
+          "title": "Back width",
+          "body": "Back hip = hip ÷ 4 + 1/2 inch (+ 1/2 inch ease). Back crotch extension = hip ÷ 8 (about 5 inches). Raise the centre back at the waist by 1 inch and slant it outwards 1 inch."
+        },
+        {
+          "title": "Waist and darts",
+          "body": "Front waist = waist ÷ 4 + 1/4; back waist = waist ÷ 4 + 1/4 plus a 1 inch dart. For pleated trousers add 1–1.25 inch per pleat to the front waist."
+        },
+        {
+          "title": "Leg shape",
+          "body": "Knee and hem: front = (bottom − 1) ÷ 2, back = (bottom + 1) ÷ 2, measured each side of the crease line. Draw smooth inseam and outseam."
+        },
+        {
+          "title": "Crotch curves",
+          "body": "Curve the front crotch shallow and the back crotch deeper. Walk both curves: total crotch length should equal the customer's full rise + 1 inch."
+        },
+        {
+          "title": "Add allowances",
+          "body": "Add 3/8 inch at crotch, 1 inch at outseam and inseam (for future letting out), 1.5 inch at the hem, 3/8 inch at the waist."
+        }
+      ],
+      "mistakes": [
+        "Same crotch shape on front and back",
+        "Crease line off-grain (leg twists)",
+        "No allowance left for future letting out"
+      ],
+      "proTips": [
+        "Mark the crease line from the draft on the cloth with thread tacks; pressing follows it exactly.",
+        "Cut a test pant in cheap cloth for a new regular customer; every next order is then quick and exact."
+      ]
+    },
+    {
+      "id": "seams-and-finishes",
+      "category": "techniques",
+      "title": "Seams and finishes: overlock, French and flat-felled",
+      "summary": "Choose the right seam for each fabric so the inside looks as good as the outside.",
+      "level": "beginner",
+      "minutes": 12,
+      "garments": [
+        "kameez",
+        "dress_shirt",
+        "casual_shirt",
+        "trousers",
+        "kids_frock"
+      ],
+      "tools": [
+        "Sewing machine",
+        "Overlock machine",
+        "Iron"
+      ],
+      "steps": [
+        {
+          "title": "Overlock (most kameez and trousers)",
+          "body": "Sew the seam at 3/8–1/2 inch, then overlock both edges together (or separately for trousers so the seam can be pressed open and let out later)."
+        },
+        {
+          "title": "French seam (lawn, chiffon, kids wear)",
+          "body": "Sew wrong sides together at 1/4 inch. Trim to 1/8 inch, press, fold right sides together and sew again at 1/4 inch. The raw edge is fully hidden — perfect for sheer fabric.",
+          "tip": "Total allowance needed: about 1/2 inch."
+        },
+        {
+          "title": "Flat-felled (shirts, jeans)",
+          "body": "Sew right sides together at 5/8 inch. Trim one side to 1/8 inch, fold the wider side over it, press flat and top-stitch close to the fold. Strong and neat on both sides."
+        },
+        {
+          "title": "Bound seam (unlined coats, silk)",
+          "body": "Wrap the raw edges in a 1 inch bias strip. Looks expensive and stops fraying in thick fabrics."
+        },
+        {
+          "title": "Press every seam",
+          "body": "Press the seam flat as sewn first, then open or to one side. Never cross a seam with another seam before pressing it."
+        }
+      ],
+      "mistakes": [
+        "Using overlock only on chiffon (shows through)",
+        "Pressing after the garment is finished instead of seam by seam",
+        "Wrong thread colour on visible top-stitching"
+      ],
+      "proTips": [
+        "A French-seamed lawn kameez can be sold as 'premium finish' for Rs 150–300 more.",
+        "Keep thread matched to fabric: one cone of each main colour saves time later."
+      ]
+    },
+    {
+      "id": "band-mandarin-collar",
+      "category": "techniques",
+      "title": "Band (ban) and mandarin collar",
+      "summary": "The most common kurta and kameez collar — clean, even and the same on both sides.",
+      "level": "intermediate",
+      "minutes": 15,
+      "garments": [
+        "kurta_pajama",
+        "kameez",
+        "sherwani",
+        "nehru_jacket",
+        "shalwar_kameez"
+      ],
+      "tools": [
+        "Fusing (interfacing)",
+        "Iron",
+        "Chalk",
+        "Curve ruler"
+      ],
+      "steps": [
+        {
+          "title": "Measure the neckline",
+          "body": "Measure the finished neckline seam of the kameez (front + back) with the tape on its edge. This is the collar length."
+        },
+        {
+          "title": "Draft",
+          "body": "Draw a rectangle: collar length × height (1.25 inch mandarin, 1.5–2 inch ban/sherwani). Raise the front end 1/4–1/2 inch and round it so the collar curves around the neck."
+        },
+        {
+          "title": "Cut and fuse",
+          "body": "Cut two pieces (outer and inner) with 3/8 inch seam allowance. Fuse the outer piece; for a stiffer sherwani collar fuse both."
+        },
+        {
+          "title": "Sew the collar",
+          "body": "Place right sides together, sew the top edge and ends. Trim to 1/8 inch, clip the curves, turn and press with a sharp edge."
+        },
+        {
+          "title": "Attach",
+          "body": "Match the collar centre back to the neck centre back and the front ends to the placket edges. Sew the outer collar to the neckline, then fold in the inner collar and top-stitch or hand-finish."
+        },
+        {
+          "title": "Check",
+          "body": "Both front ends must be the same height and meet exactly at the centre front. Fix now if they differ by even 1/16 inch."
+        }
+      ],
+      "mistakes": [
+        "Collar longer than the neckline (wavy collar)",
+        "No fusing — collar collapses after washing",
+        "Uneven front ends"
+      ],
+      "proTips": [
+        "Top-stitch 1/8 inch from the edge for a crisp, ready-made look.",
+        "For a sherwani collar add a hidden hook and eye at the front; it keeps the collar closed in photos."
+      ]
+    },
+    {
+      "id": "shirt-collar-with-stand",
+      "category": "techniques",
+      "title": "Shirt collar with stand",
+      "summary": "The two-part office shirt collar: a fall collar on a stand, with sharp points.",
+      "level": "advanced",
+      "minutes": 25,
+      "garments": [
+        "dress_shirt",
+        "casual_shirt",
+        "ladies_suit"
+      ],
+      "tools": [
+        "Collar fusing (stiff)",
+        "Iron",
+        "Point turner",
+        "Collar stays (optional)"
+      ],
+      "steps": [
+        {
+          "title": "Sizes",
+          "body": "Stand: neck + 1/2 inch long (plus button overlap 1.25 inch), 1.25–1.5 inch high. Collar (fall): same length to the stand's centre-front marks, 1.75 inch at the back, points 2.75–3 inch long."
+        },
+        {
+          "title": "Fuse",
+          "body": "Fuse the top collar and the outer stand with stiff collar fusing cut without seam allowance so the seams stay thin."
+        },
+        {
+          "title": "Make the collar",
+          "body": "Sew the two collar pieces right sides together leaving the neck edge open. At each point, take one or two diagonal stitches across instead of a sharp turn — the point turns out cleaner."
+        },
+        {
+          "title": "Turn and press",
+          "body": "Trim seams to 1/8 inch, cut the corners, turn, push the points with a point turner, and press with the seam rolled slightly to the under side. Top-stitch 1/4 inch from the edge."
+        },
+        {
+          "title": "Sandwich in the stand",
+          "body": "Place the collar between the two stand pieces, right sides facing the collar, and sew along the top edge of the stand. Turn and press."
+        },
+        {
+          "title": "Attach to shirt",
+          "body": "Sew the inner stand to the inside of the neckline (centre back to centre back, ends to the placket edges). Fold the outer stand over, press the 3/8 inch under, and top-stitch close to the edge all around the stand."
+        },
+        {
+          "title": "Buttonhole",
+          "body": "Make a horizontal buttonhole on the stand and a matching button. Check the collar points are mirror-equal."
+        }
+      ],
+      "mistakes": [
+        "Thick seams inside the points (bulky points)",
+        "Stand shorter than the neckline",
+        "Collar rolled the wrong way (seam visible)"
+      ],
+      "proTips": [
+        "Keep stand and collar patterns in card for sizes 14.5 to 18 — saves drafting each time.",
+        "Offer removable collar stays: small detail, big 'branded shirt' feel."
+      ]
+    },
+    {
+      "id": "front-placket-patti",
+      "category": "techniques",
+      "title": "Front placket (patti)",
+      "summary": "A straight, even button patti on kameez, kurta or shirt — open, hidden (concealed) or with a fancy edge.",
+      "level": "intermediate",
+      "minutes": 15,
+      "garments": [
+        "kameez",
+        "kurta_pajama",
+        "shalwar_kameez",
+        "dress_shirt",
+        "casual_shirt"
+      ],
+      "tools": [
+        "Fusing",
+        "Iron",
+        "Chalk",
+        "Buttonhole foot"
+      ],
+      "steps": [
+        {
+          "title": "Mark",
+          "body": "Mark the placket length on the centre front (kurta 9–12 inch, shirt full length). Placket width 1–1.25 inch for men, 3/4–1 inch for women."
+        },
+        {
+          "title": "Cut strips",
+          "body": "Cut two strips: length + 1 inch, width (2 × placket + 1/2 inch). Fuse half the width of each strip."
+        },
+        {
+          "title": "Slit and sew",
+          "body": "Cut the slit on the centre line, stopping 1/2 inch from the bottom, then clip diagonally into the corners. Sew one strip to each side, right sides together, 1/4 inch seam."
+        },
+        {
+          "title": "Fold and finish",
+          "body": "Fold the strips to the inside, press, and top-stitch close to the edge. Lay the right-hand placket over the left (for men; women's can be reversed)."
+        },
+        {
+          "title": "Box the bottom",
+          "body": "Tuck the triangle at the bottom inside and stitch a neat box or a triangle across both plackets through all layers."
+        },
+        {
+          "title": "Buttons",
+          "body": "Mark buttonholes 2.5–3 inch apart, the first one 1/2 inch below the neck seam. For a hidden placket, make the buttonholes on an inner layer only."
+        }
+      ],
+      "mistakes": [
+        "Slit cut too far (hole at the corner)",
+        "Placket wider at the bottom than at the top",
+        "Buttons not on the centre line"
+      ],
+      "proTips": [
+        "A contrast piping inside the placket edge is a cheap way to make a kurta look designer.",
+        "Hidden plackets are trending in men's kurta — offer them for formal orders."
+      ]
+    },
+    {
+      "id": "kameez-side-pockets",
+      "category": "techniques",
+      "title": "Side pockets in a kameez",
+      "summary": "Hidden in-seam pockets on the side seam of a kameez or kurta — a detail men always ask for.",
+      "level": "beginner",
+      "minutes": 10,
+      "garments": [
+        "kameez",
+        "kurta_pajama",
+        "shalwar_kameez"
+      ],
+      "tools": [
+        "Pocket lining cloth",
+        "Chalk",
+        "Iron"
+      ],
+      "steps": [
+        {
+          "title": "Position",
+          "body": "Mark the pocket opening on the side seam: start about 2 inches below the waist line, opening 6–7 inches long. Put the phone pocket on the right side."
+        },
+        {
+          "title": "Cut pocket bags",
+          "body": "Cut four pocket bags (two per side) in matching cloth or strong lining, 7 inch wide × 10 inch long, rounded at the bottom."
+        },
+        {
+          "title": "Attach bags",
+          "body": "Sew one bag to the front and one to the back at the marked opening, 3/8 inch from the edge. Press the bags out."
+        },
+        {
+          "title": "Close the side seam",
+          "body": "Sew the side seam above and below the opening, then pivot and sew around the pocket bags. Overlock everything together."
+        },
+        {
+          "title": "Secure",
+          "body": "Bar-tack (short back-and-forth stitch) at the top and bottom of the opening so it does not tear."
+        }
+      ],
+      "mistakes": [
+        "Pocket too high (hand cannot reach comfortably)",
+        "Thin lining on a phone pocket — tears",
+        "No bar-tack"
+      ],
+      "proTips": [
+        "For lawn kameez, use the same cloth for bags; lining shows through thin fabric.",
+        "Ask about a zip pocket inside the waistcoat or kurta for wallets — small extra charge, happy customer."
+      ]
+    },
+    {
+      "id": "invisible-zip",
+      "category": "techniques",
+      "title": "Inserting an invisible zip",
+      "summary": "Clean side or back zips for ladies kameez, frocks and fitted dresses.",
+      "level": "intermediate",
+      "minutes": 12,
+      "garments": [
+        "ladies_suit",
+        "kids_frock",
+        "frock_kurti",
+        "anarkali",
+        "lehenga_choli"
+      ],
+      "tools": [
+        "Invisible zip (2 inch longer than opening)",
+        "Invisible zip foot",
+        "Iron (cool)"
+      ],
+      "steps": [
+        {
+          "title": "Before closing the seam",
+          "body": "Insert the zip before you sew the seam below it. Overlock the seam edges first."
+        },
+        {
+          "title": "Open the coils",
+          "body": "Unzip and press the coils open with a cool iron so they lie flat."
+        },
+        {
+          "title": "First side",
+          "body": "Place the zip face down on the right side of the fabric, coil on the seam line. With the invisible foot, sew as close to the coil as possible, stopping 1/2 inch from the zip pull."
+        },
+        {
+          "title": "Second side",
+          "body": "Close the zip, mark the second side to match waistlines and prints, open it and sew the same way."
+        },
+        {
+          "title": "Close the seam",
+          "body": "Switch to a normal zip foot, close the seam below the zip starting 1/8 inch above and outside the last stitch."
+        },
+        {
+          "title": "Finish",
+          "body": "Stitch the zip tape ends to the seam allowance. Zip up — the zip should be invisible, only the pull shows."
+        }
+      ],
+      "mistakes": [
+        "Sewing the seam first (zip ends with a pucker)",
+        "Waistline or print not matching across the zip",
+        "Ironing the coils hot (they melt)"
+      ],
+      "proTips": [
+        "Keep invisible zips in 8, 12, 16 and 22 inch in common colours.",
+        "On heavy embroidery, use a regular lapped zip — invisible zips can split under weight."
+      ]
+    },
+    {
+      "id": "hem-daaman-slits",
+      "category": "techniques",
+      "title": "Hems, daaman curve and slits (chaak)",
+      "summary": "Straight or round daaman, neat side slits and hems that do not twist.",
+      "level": "beginner",
+      "minutes": 10,
+      "garments": [
+        "kameez",
+        "kurta_pajama",
+        "shalwar_kameez",
+        "casual_shirt",
+        "frock_kurti"
+      ],
+      "tools": [
+        "Chalk",
+        "Curve ruler",
+        "Iron",
+        "Facing cloth"
+      ],
+      "steps": [
+        {
+          "title": "Choose the hem",
+          "body": "Straight daaman for formal kurtas and straight shirts; round (curved) daaman for casual kameez and shirts. Curve depth 1.5–3 inches at the sides."
+        },
+        {
+          "title": "Slit height",
+          "body": "Slits start at the hip line or 1–2 inches above it. Long straight shirts need longer slits (12–14 inch) to walk freely."
+        },
+        {
+          "title": "Face the slit",
+          "body": "Cut 1.5 inch facing strips. Sew them to the slit edges, turn inside, and top-stitch. Make a small box or triangle stitch at the top of the slit."
+        },
+        {
+          "title": "Hem",
+          "body": "Fold 1/4 inch then 1 inch and stitch. On a round daaman use a narrow 1/4 inch double-fold hem or a bias facing so the curve does not ripple."
+        },
+        {
+          "title": "Press",
+          "body": "Press the hem from the inside; use a pressing cloth on dark or shiny cloth."
+        }
+      ],
+      "mistakes": [
+        "Deep hem on a curve (ripples)",
+        "Slit tops not at the same height",
+        "No reinforcement at the slit top (tears)"
+      ],
+      "proTips": [
+        "A lace or piping on the daaman matches 2027 lawn trends and costs little.",
+        "Hang the finished kameez for a few hours before the final hem on bias-cut or chiffon pieces."
+      ]
+    },
+    {
+      "id": "mens-kurta-shalwar",
+      "category": "garments",
+      "title": "Men's kurta with ban collar — full method",
+      "summary": "Step by step: a straight men's kurta with ban collar, hidden or open patti and side pockets.",
+      "level": "intermediate",
+      "minutes": 40,
+      "garments": [
+        "kurta_pajama",
+        "shalwar_kameez",
+        "kameez"
+      ],
+      "tools": [
+        "Basic kameez block",
+        "Fusing",
+        "Overlock",
+        "Iron"
+      ],
+      "steps": [
+        {
+          "title": "Cut",
+          "body": "From the kameez block: length 40–42 inches (or as asked), straight daaman, chest = chest + 5 inch ease. Cut front, back, 2 sleeves, 2 collar pieces, 2 placket strips, 4 pocket bags."
+        },
+        {
+          "title": "Placket first",
+          "body": "Make the front patti (open or hidden) before any seam — it is easier on a flat piece."
+        },
+        {
+          "title": "Shoulders",
+          "body": "Join front and back at the shoulders with 3/8 inch seam; overlock and press towards the back."
+        },
+        {
+          "title": "Collar",
+          "body": "Make the ban collar (1.5 inch for kurta) and attach it to the neckline, matching the placket edges."
+        },
+        {
+          "title": "Sleeves",
+          "body": "Set the sleeve flat: match the sleeve centre notch to the shoulder seam and ease the cap. Overlock."
+        },
+        {
+          "title": "Sides and pockets",
+          "body": "Attach pocket bags, then sew sleeve underarm and side seam in one line down to the slit point. Overlock."
+        },
+        {
+          "title": "Slits, cuffs and hem",
+          "body": "Face the slits, finish the sleeve hem (plain 1 inch fold or a cuff with button), then hem the daaman."
+        },
+        {
+          "title": "Buttons and press",
+          "body": "Make buttonholes on the patti, sew buttons, then press the full kurta: collar, placket, sleeves, body."
+        }
+      ],
+      "mistakes": [
+        "Making the placket after joining the shoulders",
+        "Pulling the sleeve cap instead of easing it",
+        "Side pockets at different heights"
+      ],
+      "proTips": [
+        "Offer three lengths: short kurta (34–36 in), regular (40–42), long (44–46). Note it in the order.",
+        "A matching shalwar or straight trouser makes it a 'suit' — easier to price as a set."
+      ]
+    },
+    {
+      "id": "office-dress-shirt",
+      "category": "garments",
+      "title": "Office dress shirt — complete method",
+      "summary": "Yoke, sleeve plackets, two-part collar and barrel cuffs: the full sequence for a clean formal shirt.",
+      "level": "advanced",
+      "minutes": 60,
+      "garments": [
+        "dress_shirt"
+      ],
+      "tools": [
+        "Shirt block",
+        "Collar & cuff fusing",
+        "Flat-felled seam or overlock",
+        "Buttonhole machine/foot"
+      ],
+      "steps": [
+        {
+          "title": "Cut pieces",
+          "body": "Front ×2 (with 1.25 inch button stand), back ×1, yoke ×2 (outer and inner), sleeves ×2, collar ×2, stand ×2, cuffs ×4, sleeve plackets ×2 (and ×2 underlaps). Ease: chest + 4–5 inch regular, + 3 slim fit."
+        },
+        {
+          "title": "Front stands and pocket",
+          "body": "Fold and stitch the button stand on the left front and the buttonhole placket on the right. Attach a chest pocket (5 × 5.5 inch) on the left front, 7–8 inch below the shoulder."
+        },
+        {
+          "title": "Back and yoke (burrito)",
+          "body": "Add a box pleat or two side pleats at centre back for movement. Place the back between the two yokes and sew; then roll the fronts inside, sew the front shoulders between the yokes, and pull out — all yoke seams are hidden."
+        },
+        {
+          "title": "Collar",
+          "body": "Make the collar and stand and attach to the neckline (see 'Shirt collar with stand')."
+        },
+        {
+          "title": "Sleeve plackets",
+          "body": "Cut a 5–6 inch slit on the back half of the sleeve, attach the underlap and the tower placket, and stitch the box with a cross at the top."
+        },
+        {
+          "title": "Set sleeves",
+          "body": "Sew sleeves to the armhole flat, with a flat-felled seam or overlock, and top-stitch."
+        },
+        {
+          "title": "Side seams",
+          "body": "Close the underarm and side seam in one line, flat-felled for a premium shirt."
+        },
+        {
+          "title": "Cuffs",
+          "body": "Make cuffs (wrist + 2 inch long, 2.5 inch deep, fused). Pleat the sleeve end into the cuff (two 1/2 inch pleats) and top-stitch."
+        },
+        {
+          "title": "Hem, buttons, press",
+          "body": "Narrow 1/4 inch double hem on the curved shirt-tail. Seven front buttons ~3.25–3.5 inch apart plus collar button. Press collar, cuffs, then body."
+        }
+      ],
+      "mistakes": [
+        "Stand shorter than the neck",
+        "Pleats at the cuff facing the wrong way",
+        "Uneven button spacing"
+      ],
+      "proTips": [
+        "Sell a 'fitting shirt' service: fix one perfect shirt, then repeat it in 3–5 colours.",
+        "Mother-of-pearl style buttons and a split yoke are cheap upgrades customers notice."
+      ]
+    },
+    {
+      "id": "casual-shirt",
+      "category": "garments",
+      "title": "Casual shirt (half sleeve / camp collar)",
+      "summary": "A quicker shirt with a camp (open, resort) collar or regular collar, short sleeves and a straight hem.",
+      "level": "intermediate",
+      "minutes": 40,
+      "garments": [
+        "casual_shirt"
+      ],
+      "tools": [
+        "Shirt block",
+        "Fusing",
+        "Overlock"
+      ],
+      "steps": [
+        {
+          "title": "Fit",
+          "body": "Ease: chest + 5–6 inches for a relaxed fit. Length 28–29 inches for untucked wear, straight hem."
+        },
+        {
+          "title": "Fronts with facing",
+          "body": "For a camp collar, cut the front with a grown-on facing 3 inches wide; fold it back along the centre front + 1/2 inch."
+        },
+        {
+          "title": "Back and yoke",
+          "body": "One-piece back or with yoke; add a centre box pleat if the customer has broad shoulders."
+        },
+        {
+          "title": "Camp collar",
+          "body": "One-piece collar without stand (3 inch wide at back). Sew collar, turn, press; sandwich between body and facing at the front and stitch the back neck with a bias strip."
+        },
+        {
+          "title": "Sleeves",
+          "body": "Short sleeves 9–10 inches, with a 1.25 inch turned-up hem or a cuff band. Set flat and overlock."
+        },
+        {
+          "title": "Finish",
+          "body": "Close side seams, hem 1/2 inch double, five buttons 4 inches apart, press."
+        }
+      ],
+      "mistakes": [
+        "Facing too narrow (shows when open)",
+        "Camp collar rolling unevenly",
+        "Short sleeves too tight at the bicep"
+      ],
+      "proTips": [
+        "Camp collar shirts in linen-look cotton are a strong summer 2027 seller for young men.",
+        "Offer matching shorts or trousers as a co-ord set."
+      ]
+    },
+    {
+      "id": "dress-pant-fly-zip",
+      "category": "garments",
+      "title": "Dress pant with fly zip and waistband",
+      "summary": "The full sequence for a formal trouser: front pleats or flat front, slant pockets, back welt pocket, fly zip and curtain waistband.",
+      "level": "advanced",
+      "minutes": 75,
+      "garments": [
+        "dress_pant",
+        "trousers",
+        "two_piece_suit"
+      ],
+      "tools": [
+        "Trouser block",
+        "7 inch trouser zip",
+        "Waistband interlining",
+        "Pocketing cloth",
+        "Hook and bar"
+      ],
+      "steps": [
+        {
+          "title": "Cut",
+          "body": "Fronts ×2, backs ×2, waistband (waist + 3 inch, 1.5 inch finished × 2 + allowance), fly facing (2.5 × 9 inch), fly shield (double, 3 × 9 inch), pocket bags, belt loops strip, welt and facing."
+        },
+        {
+          "title": "Darts, pleats, crease",
+          "body": "Sew back darts (1 inch, 4–5 inch long). Fold front pleats (1–1.25 inch) facing towards the pocket. Thread-tack the crease line."
+        },
+        {
+          "title": "Front pockets",
+          "body": "Slant pocket opening 6.5–7 inch, starting 1.25 inch in from the side seam. Face the opening, attach the bag, stay-stitch the opening on the edge."
+        },
+        {
+          "title": "Back welt pocket",
+          "body": "Mark a 5.5 inch opening 2.5–3 inch below the waist. Make a single or double welt (jetted) pocket and close the bag."
+        },
+        {
+          "title": "Fly zip",
+          "body": "Sew the crotch from the inseam to the fly mark. Attach the zip to the fly facing on the left front; top-stitch the J-curve 1.25–1.5 inch from centre front. Attach the other zip tape to the fly shield and right front."
+        },
+        {
+          "title": "Side seams and inseams",
+          "body": "Close the outseams, press open. Close the inseams in one line from hem to hem through the crotch, sewing twice on the crotch curve."
+        },
+        {
+          "title": "Waistband",
+          "body": "Attach the waistband with interlining; at the centre back leave a split (extra 1 inch allowance) for future alterations. Add belt loops (7) and hook-and-bar."
+        },
+        {
+          "title": "Hem and press",
+          "body": "Hem with blind stitch 1.5 inch; add a heel-guard tape inside the back hem. Press the crease sharp from hip to hem."
+        }
+      ],
+      "mistakes": [
+        "Fly top-stitching not even",
+        "Pleats facing the wrong way",
+        "No centre-back allowance (cannot let out later)"
+      ],
+      "proTips": [
+        "A clean trouser is 50% pressing: steam the crease with a damp cloth and let it cool before moving.",
+        "Ask if they want side adjusters instead of belt loops — a premium look many customers like."
+      ]
+    },
+    {
+      "id": "ladies-cigarette-pant",
+      "category": "garments",
+      "title": "Ladies cigarette pant and straight trouser (elastic + belt)",
+      "summary": "The everyday ladies trouser: half elastic back waist with a flat front belt, side zip or pull-on.",
+      "level": "intermediate",
+      "minutes": 40,
+      "garments": [
+        "ladies_pant_suit",
+        "trousers",
+        "salwar_suit",
+        "ladies_suit"
+      ],
+      "tools": [
+        "Trouser block",
+        "1.25 inch elastic",
+        "Fusing for front belt",
+        "Invisible zip (optional)"
+      ],
+      "steps": [
+        {
+          "title": "Fit choices",
+          "body": "Cigarette: bottom 11–12 inch, ankle length. Straight: bottom 14–16 inch. Wide-leg/palazzo: bottom 20 inch and more."
+        },
+        {
+          "title": "Hip ease",
+          "body": "Hip + 2 inches for cigarette, + 3 for straight. With stretch fabric reduce by 1 inch."
+        },
+        {
+          "title": "Front flat belt",
+          "body": "Cut the front waistband 1.5 inch finished width, fused, to half the front waist."
+        },
+        {
+          "title": "Back elastic",
+          "body": "Back waistband: a casing of 1.5 inch with elastic cut to 3/4 of the back waist measurement, stitched at both side seams."
+        },
+        {
+          "title": "Closure",
+          "body": "If the hip is much bigger than the waist (more than 10 inch), add a 7 inch invisible zip on the left side; otherwise pull-on is fine."
+        },
+        {
+          "title": "Sew",
+          "body": "Sew inseams, crotch, side seams; attach front belt and back casing; insert elastic; stitch through at the side seams so it does not twist."
+        },
+        {
+          "title": "Hem",
+          "body": "Turned-up 1 inch hem; for cigarette pants add a 2–3 inch side slit at the hem for ease of wearing."
+        }
+      ],
+      "mistakes": [
+        "Elastic too tight (gathers look bunched)",
+        "Cigarette bottom narrower than the heel (foot won't pass)",
+        "No zip on a narrow-waist, broad-hip customer"
+      ],
+      "proTips": [
+        "Matching straight trousers are the default with 2027 straight long shirts — offer them with every lawn suit.",
+        "Pearl or lace trim at the hem adds Rs 100–200 value with very little work."
+      ]
+    },
+    {
+      "id": "mens-waistcoat",
+      "category": "garments",
+      "title": "Men's waistcoat (sadri)",
+      "summary": "Lined waistcoat with V or round neck, welt pockets and an adjustable back — worn over kurta or suit.",
+      "level": "advanced",
+      "minutes": 60,
+      "garments": [
+        "waistcoat",
+        "nehru_jacket"
+      ],
+      "tools": [
+        "Coat chest measurement",
+        "Front fusing",
+        "Lining",
+        "Buttons"
+      ],
+      "steps": [
+        {
+          "title": "Measure",
+          "body": "Chest (over the kurta), waist, back length 24–26 inches, front length a little longer to the point. Ease: chest + 3–4 inches over a kurta."
+        },
+        {
+          "title": "Cut",
+          "body": "Two fronts (outer fabric + fusing), two backs (lining or same fabric), front facings, full lining for front and back."
+        },
+        {
+          "title": "Darts and pockets",
+          "body": "Sew a front dart (3/4 inch) from the waist upwards. Make two lower welt pockets (4.5 inch) and an optional chest welt (4 inch)."
+        },
+        {
+          "title": "Neck style",
+          "body": "Nehru/sadri: 1.25 inch band collar and round front. Suit waistcoat: V-neck with 5 or 6 buttons."
+        },
+        {
+          "title": "Line it (bag method)",
+          "body": "Sew the lining to the outer pieces around the neck, front edges, hem and armholes, leaving the side seams open. Turn through the shoulder."
+        },
+        {
+          "title": "Close sides",
+          "body": "Sew side seams of outer and lining. Add an optional back belt with a buckle for adjustment."
+        },
+        {
+          "title": "Finish",
+          "body": "Press, buttonholes 2.5 inch apart, buttons. Nehru style: 5–6 small buttons."
+        }
+      ],
+      "mistakes": [
+        "Armholes too low (kurta sleeve bunches)",
+        "Lining tighter than the outer (pulls)",
+        "Welt pockets not level"
+      ],
+      "proTips": [
+        "Embroidered or jamawar waistcoats sell well for mehndi and Eid — keep 3–4 sample fabrics to show.",
+        "Make a matching kids waistcoat for 'father & son' orders."
+      ]
+    },
+    {
+      "id": "a-line-frock",
+      "category": "garments",
+      "title": "Ladies A-line frock / long kurti",
+      "summary": "From the kameez block to a flowing A-line frock, with panels or flare and an optional yoke.",
+      "level": "intermediate",
+      "minutes": 45,
+      "garments": [
+        "frock_kurti",
+        "anarkali",
+        "ladies_suit",
+        "abaya"
+      ],
+      "tools": [
+        "Kameez block",
+        "Lining (lawn/cotton)",
+        "Invisible zip"
+      ],
+      "steps": [
+        {
+          "title": "Base",
+          "body": "Start from the fitted ladies kameez block: chest + 3 inch ease, waist + 2."
+        },
+        {
+          "title": "Mark the flare",
+          "body": "From the chest line down, slash and spread: for a gentle A-line add 4–6 inches at each side seam at the hem; for a fuller frock add panels (kalis) — 8 or 12 panels each 3–6 inch at the top widening to 10–14 inch at the hem."
+        },
+        {
+          "title": "Yoke option",
+          "body": "For a yoke frock, cut the bodice above the chest (5–7 inch below shoulder) and gather or pleat the skirt part onto it."
+        },
+        {
+          "title": "Lining",
+          "body": "Cut lining for the bodice; for sheer fabrics line the full frock 2 inches shorter than the outer."
+        },
+        {
+          "title": "Sew",
+          "body": "Join panels and side seams with French seams on lawn/chiffon; set sleeves; insert a side or back zip; finish the neck with a facing or piping."
+        },
+        {
+          "title": "Hem",
+          "body": "Let the frock hang 24 hours (bias edges drop), then level the hem from the floor and finish with a narrow hem or lace."
+        }
+      ],
+      "mistakes": [
+        "Hemming immediately (hem becomes uneven later)",
+        "Gathering too much at the yoke (looks heavy)",
+        "Panels not matched in length"
+      ],
+      "proTips": [
+        "Mark panel numbers with chalk; a 12-panel frock is easy to mix up.",
+        "Long A-line frocks with straight trousers remain a dependable formal option for 2027."
+      ]
+    },
+    {
+      "id": "kids-frock",
+      "category": "garments",
+      "title": "Kids frock (tiered or gathered)",
+      "summary": "A quick, comfortable girls' frock with a lined bodice, gathered or tiered skirt and back buttons or zip.",
+      "level": "beginner",
+      "minutes": 35,
+      "garments": [
+        "kids_frock"
+      ],
+      "tools": [
+        "Kids measurements (chest, length, age)",
+        "Lining",
+        "Elastic or zip"
+      ],
+      "steps": [
+        {
+          "title": "Measure",
+          "body": "Chest, frock length, bodice length (shoulder to waist), sleeve. For growing kids add 2 inches to chest and 1.5 inches extra hem to let down later."
+        },
+        {
+          "title": "Bodice",
+          "body": "Cut bodice front and back (back in two halves for buttons) and the same in lining. Ease: chest + 3 inches."
+        },
+        {
+          "title": "Skirt",
+          "body": "Skirt width = 2 to 2.5 × the waist for a gathered skirt. For tiers: tier 1 = 1.5 × waist, tier 2 = 1.5 × tier 1."
+        },
+        {
+          "title": "Gather",
+          "body": "Two rows of long stitches at the top of the skirt, pull evenly, match quarter points to the bodice."
+        },
+        {
+          "title": "Line the bodice",
+          "body": "Sew bodice and lining at the neck and armholes (sleeveless) or set sleeves, then attach the skirt; finish inside with the lining."
+        },
+        {
+          "title": "Close and hem",
+          "body": "Back buttons with loops or a zip; soft French seams inside so nothing scratches the skin; deep 2 inch hem."
+        }
+      ],
+      "mistakes": [
+        "Scratchy seams or net touching the skin",
+        "No room to grow",
+        "Gathers bunched in one place"
+      ],
+      "proTips": [
+        "Keep a cotton lining always — mothers notice comfort first.",
+        "Mother-daughter matching frocks are an easy upsell for Eid and weddings."
+      ]
+    },
+    {
+      "id": "kids-shalwar-kameez",
+      "category": "garments",
+      "title": "Kids shalwar kameez",
+      "summary": "A comfortable kids suit sized for growth, with easy elastic shalwar and a simple neck opening.",
+      "level": "beginner",
+      "minutes": 30,
+      "garments": [
+        "kids_shalwar_kameez"
+      ],
+      "tools": [
+        "Kids measurements",
+        "1 inch elastic",
+        "Soft fusing"
+      ],
+      "steps": [
+        {
+          "title": "Measure and size up",
+          "body": "Chest, length, shoulder, sleeve, shalwar length. Add 2 inches chest ease and keep 1.5 inch extra hem and 1 inch extra sleeve to let down later."
+        },
+        {
+          "title": "Kameez",
+          "body": "Use the kameez block in small size, straight cut, side slits 4–6 inches. Keep the neck opening (placket 6–7 inch) big enough to pass the head easily."
+        },
+        {
+          "title": "Collar",
+          "body": "Ban collar 1 inch high or a simple round neck with piping."
+        },
+        {
+          "title": "Shalwar",
+          "body": "Elastic waist (no drawstring for small kids), aasan 7 × 7 inches, paincha 5–6 inches."
+        },
+        {
+          "title": "Finish",
+          "body": "Overlock or French seams; reinforce the pocket and button areas — kids pull hard."
+        }
+      ],
+      "mistakes": [
+        "Neck opening too small",
+        "Drawstrings on toddlers (unsafe)",
+        "No allowance to let down"
+      ],
+      "proTips": [
+        "Father-son matching kurta and waistcoat sets are among the easiest upsells for Eid.",
+        "Price kids suits by age band (2–4, 5–8, 9–12) so quoting is fast."
+      ]
+    },
+    {
+      "id": "fitting-session-fixes",
+      "category": "fitting",
+      "title": "Trial (fitting) checklist and common fixes",
+      "summary": "What to check in a trial and how to fix gaping necks, tight armholes, twisting sleeves and pulling buttons.",
+      "level": "intermediate",
+      "minutes": 20,
+      "garments": [
+        "kameez",
+        "ladies_suit",
+        "two_piece_suit",
+        "sherwani",
+        "dress_shirt"
+      ],
+      "tools": [
+        "Pins",
+        "Chalk",
+        "Mirror",
+        "Measuring tape"
+      ],
+      "steps": [
+        {
+          "title": "Check in order",
+          "body": "Shoulders → neck → chest → armhole → sleeve → waist → length. Fix from the top down; a shoulder change moves everything below it."
+        },
+        {
+          "title": "Gaping neckline",
+          "body": "Pinch out the gap at the shoulder seam (take 1/4–1/2 inch from the front neck side of the shoulder) — not at the neck edge."
+        },
+        {
+          "title": "Tight or pulling armhole",
+          "body": "Lower the armhole 1/2 inch at the underarm and let out the side seam 1/4 inch each side if allowance exists."
+        },
+        {
+          "title": "Sleeve twisting",
+          "body": "Unpick the cap, rotate the sleeve 1/4–1/2 inch forward or back until it hangs straight from the shoulder, and re-set."
+        },
+        {
+          "title": "Buttons pulling at the chest",
+          "body": "Let out the side seams (that's why you leave 1 inch). For ladies, a small side bust dart (3/4 inch) removes drag lines."
+        },
+        {
+          "title": "Horizontal folds at the back",
+          "body": "The back is too long between shoulders and waist — take a tuck at the back yoke or shoulder."
+        },
+        {
+          "title": "Mark and confirm",
+          "body": "Mark every change with chalk and pins while the customer is wearing it, then tell them what will change and write it in the order."
+        }
+      ],
+      "mistakes": [
+        "Fixing the length before the shoulders",
+        "Promising changes without noting them",
+        "Taking in more than the seam allowance allows"
+      ],
+      "proTips": [
+        "Book the trial 3–5 days before delivery — enough time to fix, and the customer feels cared for.",
+        "Photograph the trial marks: the karigar sees exactly what to change."
+      ]
+    },
+    {
+      "id": "alterations-in-out",
+      "category": "fitting",
+      "title": "Alterations: taking in and letting out",
+      "summary": "Charge right and work fast on the most common alteration jobs.",
+      "level": "beginner",
+      "minutes": 15,
+      "garments": [
+        "alteration",
+        "kameez",
+        "trousers",
+        "dress_pant",
+        "dress_shirt"
+      ],
+      "tools": [
+        "Seam ripper",
+        "Chalk",
+        "Iron"
+      ],
+      "steps": [
+        {
+          "title": "Check the allowance first",
+          "body": "Open the side seam and see how much cloth is left. You can let out only what is there minus 1/4 inch."
+        },
+        {
+          "title": "Taking in a kameez",
+          "body": "Turn inside out, pin evenly on both sides, mark a smooth new line from the armhole down to the hem, sew, overlock, and trim."
+        },
+        {
+          "title": "Trouser waist",
+          "body": "Take in or let out at the centre back seam (up to 1.5 inch total). Re-sew the waistband split and the back crotch curve smoothly."
+        },
+        {
+          "title": "Shortening",
+          "body": "Mark the new hem with the customer in shoes. Keep the original hem finish (blind stitch, original hem on jeans)."
+        },
+        {
+          "title": "Sleeves",
+          "body": "Shorten from the cuff end for shirts (remove cuff, cut, re-attach) and from the hem for kameez."
+        },
+        {
+          "title": "Press like new",
+          "body": "Remove old crease lines with steam and a damp cloth before pressing the new ones."
+        }
+      ],
+      "mistakes": [
+        "Letting out more than the allowance (seam splits)",
+        "Uneven taking in on one side only",
+        "Old fold lines visible"
+      ],
+      "proTips": [
+        "Keep a printed rate list for alterations — it stops bargaining.",
+        "Alterations bring new customers; do them fast and they come back for full orders."
+      ]
+    },
+    {
+      "id": "pressing-finishing",
+      "category": "fitting",
+      "title": "Pressing and finishing for delivery",
+      "summary": "The last 10 minutes that make a garment look like a branded piece.",
+      "level": "beginner",
+      "minutes": 8,
+      "garments": [
+        "kameez",
+        "dress_shirt",
+        "dress_pant",
+        "two_piece_suit",
+        "sherwani"
+      ],
+      "tools": [
+        "Steam iron",
+        "Pressing cloth",
+        "Thread snips",
+        "Hangers and covers"
+      ],
+      "steps": [
+        {
+          "title": "Clean threads",
+          "body": "Cut all loose threads inside and outside, especially buttonholes and the hem."
+        },
+        {
+          "title": "Press in order",
+          "body": "Collar → cuffs → sleeves → yoke/shoulders → body. For trousers: pockets → waistband → legs → crease."
+        },
+        {
+          "title": "Use the right heat",
+          "body": "Cotton/lawn: high with steam. Wash-and-wear: medium. Silk/chiffon: low with pressing cloth. Velvet: steam only from behind."
+        },
+        {
+          "title": "Fold or hang",
+          "body": "Hang suits, sherwanis and formal kurtas on proper hangers with a cover. Fold kameez with tissue paper so creases are soft."
+        },
+        {
+          "title": "Pack with the slip",
+          "body": "Attach the bill/slip and add a care card (wash cold, iron medium). Small touch, big impression."
+        }
+      ],
+      "mistakes": [
+        "Shine marks on dark cloth",
+        "Leftover chalk marks",
+        "Delivering in a plastic bag crushed"
+      ],
+      "proTips": [
+        "A simple branded hanger or cover with your shop name works like free advertising.",
+        "Check buttons by pulling once — a loose button found by the customer costs your reputation."
+      ]
+    },
+    {
+      "id": "pricing-express",
+      "category": "business",
+      "title": "Pricing your work and express charges",
+      "summary": "Set prices that cover time, cloth wastage and karigar wages — and charge properly for rush orders.",
+      "level": "beginner",
+      "minutes": 10,
+      "garments": [],
+      "tools": [
+        "TailorBook rate card",
+        "Calculator"
+      ],
+      "steps": [
+        {
+          "title": "Know your cost per piece",
+          "body": "Add karigar rate + thread/buttons/lining + your shop costs per piece (rent + bills ÷ pieces per month). This is your floor price."
+        },
+        {
+          "title": "Add your margin",
+          "body": "Simple stitching: cost + 30–50%. Design-heavy (angrakha, embroidered, bridal): cost + 60–100%. Your skill is the product."
+        },
+        {
+          "title": "Express (urgent)",
+          "body": "Charge 20–50% extra for delivery in 1–3 days. Set the % in the shop profile so TailorBook adds it automatically."
+        },
+        {
+          "title": "Extras price list",
+          "body": "Price add-ons separately: lining, piping, lace, hidden placket, extra pockets, French seams. Customers accept small add-ons more easily than a big total."
+        },
+        {
+          "title": "Revise twice a year",
+          "body": "Before Ramadan/Eid and before the wedding season, review rates with your costs."
+        }
+      ],
+      "mistakes": [
+        "Same price for simple and complex designs",
+        "No charge for urgent work",
+        "Forgetting the karigar's rate rise"
+      ],
+      "proTips": [
+        "Show a printed rate card at the counter: it builds trust and cuts bargaining.",
+        "Offer an 'Eid booking' discount for orders placed 4+ weeks early to spread your workload."
+      ]
+    },
+    {
+      "id": "delivery-capacity",
+      "category": "business",
+      "title": "Avoiding late deliveries",
+      "summary": "Plan capacity so every promise is kept — especially in the Eid and wedding rush.",
+      "level": "beginner",
+      "minutes": 10,
+      "garments": [],
+      "tools": [
+        "TailorBook delivery calendar",
+        "Workshop board"
+      ],
+      "steps": [
+        {
+          "title": "Know your daily capacity",
+          "body": "Count how many pieces your shop really finishes per day (for example 8 kameez + 4 shalwar). Write it down."
+        },
+        {
+          "title": "Check the calendar before promising",
+          "body": "Before giving a date, see how many orders are already due that day. TailorBook shows the count when you pick a date."
+        },
+        {
+          "title": "Buffer",
+          "body": "Promise 1–2 days later than your real finishing date. Early delivery makes customers happy; late delivery loses them."
+        },
+        {
+          "title": "Close bookings on time",
+          "body": "For Eid, announce a last booking date (usually 15–20 days before Eid) and stick to it."
+        },
+        {
+          "title": "Daily stand-up",
+          "body": "Each morning check the workshop board: what is due today and tomorrow, what is stuck at cutting or stitching."
+        },
+        {
+          "title": "Tell early, not late",
+          "body": "If a piece will be late, inform the customer at least a day before, with a new date."
+        }
+      ],
+      "mistakes": [
+        "Saying yes to every order in the rush",
+        "Not knowing your real capacity",
+        "Silent delays"
+      ],
+      "proTips": [
+        "Use WhatsApp 'ready for pickup' messages — collected pieces free your racks and your mind.",
+        "Hire extra karigars on piece rate for the last 3 weeks before Eid instead of overpromising."
+      ]
+    },
+    {
+      "id": "handling-complaints",
+      "category": "business",
+      "title": "Handling complaints and keeping customers",
+      "summary": "Turn an unhappy customer into a loyal one with a calm, fixed process.",
+      "level": "beginner",
+      "minutes": 8,
+      "garments": [],
+      "tools": [
+        "Order history",
+        "Measurements on record"
+      ],
+      "steps": [
+        {
+          "title": "Listen first",
+          "body": "Let the customer explain fully. Do not argue in front of other customers."
+        },
+        {
+          "title": "Check the record",
+          "body": "Open the saved measurements and order notes. Show them calmly what was asked and measured."
+        },
+        {
+          "title": "Offer a fix",
+          "body": "If the mistake is yours, fix it free and quickly. If it is a new request, explain the small charge."
+        },
+        {
+          "title": "Set a date",
+          "body": "Give an exact date for the fix and keep it — earlier if possible."
+        },
+        {
+          "title": "Follow up",
+          "body": "After delivery, send a short message asking if all is fine. Note the issue so it doesn't repeat."
+        }
+      ],
+      "mistakes": [
+        "Arguing about who is right",
+        "Making the customer wait again for a fix",
+        "No record of what was ordered"
+      ],
+      "proTips": [
+        "Taking a photo of the design and writing notes at booking prevents most complaints.",
+        "A small discount on the next order after a mistake keeps the customer coming back."
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "id": "trend-straight-long-shirt",
+      "kind": "trend",
+      "title": "Straight long shirt with straight trousers",
+      "summary": "Clean, long and straight: the everyday formal look for women, expected to stay strong through Eid 2027.",
+      "when": "Spring/Summer & Eid ul Fitr 2027",
+      "audience": "women",
+      "heat": 3,
+      "garments": [
+        "ladies_suit",
+        "kameez",
+        "trousers",
+        "salwar_suit"
+      ],
+      "details": [
+        "Kameez 44–48 inches long, straight cut, little or no flare",
+        "High side slits 12–14 inches",
+        "Straight or slightly wide trousers instead of shalwar",
+        "Detail on neckline, sleeves and daaman border rather than all over"
+      ],
+      "measurements": [
+        "Length: knee to mid-calf (44–48 in)",
+        "Daaman at least hip + 3 in so slits don't open",
+        "Chest ease + 3 in for a relaxed straight fit",
+        "Trouser bottom 14–16 in (straight) or 18–20 in (wide)"
+      ],
+      "stitching": [
+        "Start from the basic ladies kameez block and extend the length to 44–48 in.",
+        "Keep the side seam straight from the waist down; no waist shaping beyond 1/2 in.",
+        "Mark slits 12–14 in high and face them with 1.5 in facing.",
+        "Finish the neckline with a facing and a fine piping in a contrast colour.",
+        "Attach lace or a border on the daaman and sleeve hem before closing the side seams.",
+        "Pair with a straight trouser: hip + 3 in ease, 1.25 in back elastic, flat front belt.",
+        "Press the slits flat and hang the shirt; long shirts show every wrinkle."
+      ],
+      "fabrics": [
+        "Lawn",
+        "Cambric",
+        "Khaddar (winter)",
+        "Raw silk for formals"
+      ],
+      "colors": [
+        {
+          "name": "Sage green",
+          "hex": "#9CAF88"
+        },
+        {
+          "name": "Powder blue",
+          "hex": "#B0C4DE"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F4EFE1"
+        },
+        {
+          "name": "Blush pink",
+          "hex": "#E8B4B8"
+        }
+      ],
+      "businessTip": "Sell shirt + trouser as one 'suit' price; offer the trouser in a matching or contrast colour as an option."
+    },
+    {
+      "id": "trend-dhoti-shalwar",
+      "kind": "trend",
+      "title": "Dhoti shalwar with short kurti",
+      "summary": "A draped, gathered U-shaped shalwar paired with a short kurti — festive, young and comfortable.",
+      "when": "Eid ul Fitr & Eid ul Adha 2027",
+      "audience": "women",
+      "heat": 2,
+      "garments": [
+        "shalwar",
+        "frock_kurti",
+        "ladies_suit"
+      ],
+      "details": [
+        "Dhoti-style drape at the front, gathered into a U",
+        "Short kurti (30–34 in) or fitted shirt",
+        "Narrow ankle cuff or plain paincha"
+      ],
+      "measurements": [
+        "Waist and hip (elastic waist)",
+        "Length waist to ankle",
+        "Paincha/cuff 10–12 in",
+        "Kurti length 30–34 in, chest + 3 in ease"
+      ],
+      "stitching": [
+        "Cut each leg 1.5× wider than a straight trouser at the hip.",
+        "On the front, extend the top 8–10 in and fold it into 3–4 pleats towards the side to create the drape.",
+        "Join the crotch with a deeper seat (add 1 in to the rise) for the drop.",
+        "Gather the ankle into a 2 in cuff or narrow paincha.",
+        "Elastic back waist with a flat front belt keeps the drape tidy.",
+        "Make the kurti short and straight with side slits 6–8 in."
+      ],
+      "fabrics": [
+        "Raw silk",
+        "Cotton silk",
+        "Lawn (summer)",
+        "Grip"
+      ],
+      "colors": [
+        {
+          "name": "Mustard",
+          "hex": "#D4A017"
+        },
+        {
+          "name": "Teal",
+          "hex": "#2F7F7A"
+        },
+        {
+          "name": "Rust",
+          "hex": "#B7472A"
+        },
+        {
+          "name": "Off-white",
+          "hex": "#F5F1E8"
+        }
+      ],
+      "businessTip": "Charge 20–30% more than a simple shalwar — it takes more cloth and pleating skill."
+    },
+    {
+      "id": "trend-gharara-farshi-revival",
+      "kind": "trend",
+      "title": "Gharara and farshi shalwar revival",
+      "summary": "Wedding guests and brides are bringing back gharara and floor-length farshi shalwar with short or medium shirts.",
+      "when": "Winter wedding season 2026–27",
+      "audience": "women",
+      "heat": 3,
+      "garments": [
+        "gharara",
+        "lehenga_choli",
+        "ladies_suit"
+      ],
+      "details": [
+        "Gharara: fitted to the knee, then a flared, gathered bottom with a gota/lace band at the knee",
+        "Farshi shalwar: very wide, floor-touching, often with a short shirt",
+        "Tissue, jamawar and velvet for winter"
+      ],
+      "measurements": [
+        "Waist, hip, knee (gharara joint)",
+        "Length waist to floor with heels",
+        "Gharara flare: 3–4 m of cloth per leg for full volume",
+        "Shirt length 28–36 in"
+      ],
+      "stitching": [
+        "Cut the upper gharara (waist to knee) like a fitted trouser leg, knee 2 in loose.",
+        "Cut the lower part as a wide rectangle or panels, 3–4 × the knee width.",
+        "Gather the lower part and join it at the knee; cover the joint with a 2–3 in gota or lace band.",
+        "Line the gharara fully with soft cotton so it falls well and doesn't scratch.",
+        "For farshi shalwar, use panels flaring from waist to floor, hem with a horsehair or crin strip for body.",
+        "Finish the hem to floor length in the customer's wedding shoes."
+      ],
+      "fabrics": [
+        "Tissue",
+        "Jamawar",
+        "Velvet",
+        "Raw silk",
+        "Organza"
+      ],
+      "colors": [
+        {
+          "name": "Antique gold",
+          "hex": "#C9A227"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1F6F50"
+        },
+        {
+          "name": "Deep maroon",
+          "hex": "#6D1A36"
+        },
+        {
+          "name": "Champagne",
+          "hex": "#E6D3B3"
+        }
+      ],
+      "businessTip": "Price by cloth metres and lining; take an advance of at least 50% — these use a lot of fabric and time."
+    },
+    {
+      "id": "trend-new-bridal-reds",
+      "kind": "trend",
+      "title": "Bridal reds, reworked",
+      "summary": "Red stays, but in cherry, coral, rust and scarlet tones; many brides mix red with gold or soft pastel dupattas.",
+      "when": "Baraat season 2026–27",
+      "audience": "women",
+      "heat": 3,
+      "garments": [
+        "lehenga_choli",
+        "gharara",
+        "anarkali"
+      ],
+      "details": [
+        "Fitted short choli or long shirt with a voluminous lehenga",
+        "Brighter or deeper reds instead of classic crimson",
+        "Contrast dupatta (gold, blush, pistachio) and lighter-weight embellishment"
+      ],
+      "measurements": [
+        "Bust, under-bust, waist, hip",
+        "Choli length and lehenga waist-to-floor in heels",
+        "Armhole and bicep (fitted sleeves)",
+        "Dupatta 2.5–3 m"
+      ],
+      "stitching": [
+        "Make a muslin test of the choli; bridal bodices need a perfect fit.",
+        "Add darts or princess seams; use cups or padding if requested.",
+        "Cut the lehenga in 8–16 panels (kalis) for even flare; join with French seams.",
+        "Add can-can or a net layer between lining and outer for volume.",
+        "Attach the heavy embroidered panels last and support them with a cotton lining.",
+        "Use a side hook-and-zip closure on the lehenga and a back zip or dori on the choli.",
+        "Level the hem on the bride in her shoes at the final trial."
+      ],
+      "fabrics": [
+        "Raw silk",
+        "Velvet",
+        "Tissue",
+        "Net",
+        "Organza"
+      ],
+      "colors": [
+        {
+          "name": "Cherry red",
+          "hex": "#C2185B"
+        },
+        {
+          "name": "Coral",
+          "hex": "#F08060"
+        },
+        {
+          "name": "Rust",
+          "hex": "#B7472A"
+        },
+        {
+          "name": "Scarlet",
+          "hex": "#D7263D"
+        },
+        {
+          "name": "Old gold",
+          "hex": "#C5A253"
+        }
+      ],
+      "businessTip": "Offer a bridal package: trials, minor alterations and pressing on the day — price it as one premium service."
+    },
+    {
+      "id": "trend-coord-sets",
+      "kind": "trend",
+      "title": "Matching co-ord sets",
+      "summary": "Kurta and trousers (or shirt and pants) in the same print or colour — popular in ready-to-wear and easy for tailors.",
+      "when": "All of 2027",
+      "audience": "all",
+      "heat": 2,
+      "garments": [
+        "ladies_suit",
+        "ladies_pant_suit",
+        "kurta_pajama",
+        "casual_shirt",
+        "trousers"
+      ],
+      "details": [
+        "Same fabric top and bottom",
+        "Short or medium kurta, boxy shirt for women; kurta-trouser for men",
+        "Minimal embroidery, focus on cut"
+      ],
+      "measurements": [
+        "Top length 30–36 in",
+        "Chest + 4–5 in ease (relaxed)",
+        "Trouser hip + 3 in, bottom 14–18 in"
+      ],
+      "stitching": [
+        "Plan the layout so prints run the same way on top and bottom.",
+        "Cut the top with a straight or slightly boxy silhouette and short slits.",
+        "Use the same trim (piping or buttons) on top and bottom to tie them together.",
+        "Make trousers with elastic back and flat front.",
+        "Finish with French seams for light prints, overlock for heavier cotton."
+      ],
+      "fabrics": [
+        "Cotton",
+        "Linen-blend",
+        "Lawn",
+        "Khaddar"
+      ],
+      "colors": [
+        {
+          "name": "Olive",
+          "hex": "#708238"
+        },
+        {
+          "name": "Stone beige",
+          "hex": "#D6CBB8"
+        },
+        {
+          "name": "Dusty blue",
+          "hex": "#7A9CB8"
+        },
+        {
+          "name": "Terracotta",
+          "hex": "#C8644A"
+        }
+      ],
+      "businessTip": "Sell a co-ord as a set price; it uses a single fabric, so your cutting is faster."
+    },
+    {
+      "id": "trend-angrakha-overlap",
+      "kind": "trend",
+      "title": "Angrakha and wrap necklines",
+      "summary": "Overlapping angrakha fronts with tie or button closures for women's festive wear and men's kurtas.",
+      "when": "Eid 2027 & wedding events",
+      "audience": "all",
+      "heat": 2,
+      "garments": [
+        "kameez",
+        "kurta_pajama",
+        "anarkali",
+        "frock_kurti"
+      ],
+      "details": [
+        "Front panels overlap diagonally across the chest",
+        "Ties (doris) or hidden buttons at the side",
+        "Often with a flared or A-line skirt for women"
+      ],
+      "measurements": [
+        "Chest and under-bust (women)",
+        "Overlap depth 3–5 in at the chest",
+        "Length as design (women 40–48 in)"
+      ],
+      "stitching": [
+        "From the kameez block, draw the overlap line from the shoulder near the neck down to the opposite side under the arm.",
+        "Cut the overlapping front panel with the extension; cut a full under-panel too.",
+        "Face the overlap edge with a 1.5 in facing or bias piping.",
+        "Sew ties at the side seam and inside to keep the overlap closed.",
+        "For a flared angrakha, cut the skirt from the waist with panels and join.",
+        "Check at the trial that the overlap doesn't gape when sitting."
+      ],
+      "fabrics": [
+        "Cotton silk",
+        "Lawn",
+        "Raw silk",
+        "Chiffon"
+      ],
+      "colors": [
+        {
+          "name": "Ivory",
+          "hex": "#F4EFE1"
+        },
+        {
+          "name": "Peach",
+          "hex": "#F6C1A0"
+        },
+        {
+          "name": "Indigo",
+          "hex": "#3F51B5"
+        },
+        {
+          "name": "Mint",
+          "hex": "#A8D8C3"
+        }
+      ],
+      "businessTip": "Show customers a sample or photo; angrakha takes more skill, so price it above a regular kameez."
+    },
+    {
+      "id": "trend-pastel-chunri-lawn",
+      "kind": "trend",
+      "title": "Pastel and chunri lawn",
+      "summary": "Summer 2027 lawn is expected to keep pastels and bring back traditional chunri (tie-dye style) prints with clean cuts.",
+      "when": "Summer lawn 2027",
+      "audience": "women",
+      "heat": 3,
+      "garments": [
+        "ladies_suit",
+        "kameez",
+        "salwar_suit"
+      ],
+      "details": [
+        "Mint, blush, powder blue, lavender",
+        "Chunri and floral prints",
+        "Clean straight shapes, light lace or pearl trims"
+      ],
+      "measurements": [
+        "Standard ladies kameez measurements",
+        "Daaman for straight cut",
+        "Trouser or shalwar as preferred"
+      ],
+      "stitching": [
+        "Pre-wash lawn: it shrinks 2–4%.",
+        "Use a straight or slightly A-line cut; let the print be the hero.",
+        "Choose one trim (lace, pearls, or piping) — not all three.",
+        "French seams for fine lawn; lining only in sheer areas.",
+        "Cut sleeves to 3/4 length with a small slit or scalloped edge."
+      ],
+      "fabrics": [
+        "Lawn",
+        "Voile",
+        "Chiffon dupatta"
+      ],
+      "colors": [
+        {
+          "name": "Mint",
+          "hex": "#A8D8C3"
+        },
+        {
+          "name": "Blush",
+          "hex": "#E8B4B8"
+        },
+        {
+          "name": "Powder blue",
+          "hex": "#B0C4DE"
+        },
+        {
+          "name": "Lavender",
+          "hex": "#B9A7D6"
+        }
+      ],
+      "businessTip": "Promote 'lawn season' slots early (Feb–Mar); offer quick standard designs at a fixed price for volume."
+    },
+    {
+      "id": "trend-statement-sleeves",
+      "kind": "trend",
+      "title": "Statement sleeves",
+      "summary": "Bell, balloon and embroidered cuff sleeves give a simple shirt a designer look.",
+      "when": "Eid 2027 & formals",
+      "audience": "women",
+      "heat": 2,
+      "garments": [
+        "kameez",
+        "frock_kurti",
+        "ladies_suit"
+      ],
+      "details": [
+        "Bell sleeve: flares from the elbow",
+        "Balloon sleeve: gathered into a cuff",
+        "Embroidered or laced cuff band 3–4 in"
+      ],
+      "measurements": [
+        "Sleeve length",
+        "Bicep and elbow",
+        "Wrist (for balloon cuff)"
+      ],
+      "stitching": [
+        "Bell: cut the sleeve fitted to the elbow, then slash and spread 4–8 in at the hem.",
+        "Balloon: add 3–5 in width at the bicep and 2 in length; gather into a 3 in cuff.",
+        "Line sheer sleeves or finish edges with a narrow rolled hem.",
+        "Attach cuff bands with embroidery/lace before setting the sleeve.",
+        "Ease the cap smoothly; big sleeves must still have a clean shoulder."
+      ],
+      "fabrics": [
+        "Chiffon",
+        "Organza",
+        "Lawn",
+        "Cotton silk"
+      ],
+      "colors": [
+        {
+          "name": "Pistachio",
+          "hex": "#BEDC9C"
+        },
+        {
+          "name": "Dusty rose",
+          "hex": "#C98B8B"
+        },
+        {
+          "name": "Pearl white",
+          "hex": "#F2F0EB"
+        }
+      ],
+      "businessTip": "Price sleeves as an add-on design (Rs 300–800 depending on work); customers can choose per order."
+    },
+    {
+      "id": "trend-men-soft-colour-kurta",
+      "kind": "trend",
+      "title": "Men's kurta in soft colours",
+      "summary": "Moving past plain white: sage, olive, dusty blue, stone and ivory kurtas with clean ban collars and hidden plackets.",
+      "when": "Eid ul Fitr 2027",
+      "audience": "men",
+      "heat": 3,
+      "garments": [
+        "kurta_pajama",
+        "shalwar_kameez",
+        "kameez"
+      ],
+      "details": [
+        "Soft muted colours in wash-and-wear, cotton or karandi",
+        "Clean ban collar 1.25–1.5 in",
+        "Hidden placket, minimal embroidery or tone-on-tone thread work"
+      ],
+      "measurements": [
+        "Chest + 5 in ease (regular), + 4 (slim)",
+        "Length 40–42 in",
+        "Shoulder and sleeve",
+        "Neck + 1/2 in for the collar"
+      ],
+      "stitching": [
+        "Cut a straight kurta with a straight daaman and side slits 8–10 in.",
+        "Make a hidden placket: buttonholes on an inner strip so no buttons show.",
+        "Use a sharp 1.5 in ban collar with fusing and 1/8 in top-stitch.",
+        "Add side pockets on both sides.",
+        "Optional: tone-on-tone embroidery on the collar and placket only.",
+        "Pair with a straight shalwar or straight trouser in the same colour."
+      ],
+      "fabrics": [
+        "Wash-and-wear",
+        "Cotton",
+        "Karandi (winter)",
+        "Boski"
+      ],
+      "colors": [
+        {
+          "name": "Sage green",
+          "hex": "#9CAF88"
+        },
+        {
+          "name": "Olive",
+          "hex": "#708238"
+        },
+        {
+          "name": "Dusty blue",
+          "hex": "#7A9CB8"
+        },
+        {
+          "name": "Stone",
+          "hex": "#C9C0B0"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F4EFE1"
+        }
+      ],
+      "businessTip": "Show a colour swatch card at the counter; offer 'Eid ready by 20 Ramadan' slots at a premium."
+    },
+    {
+      "id": "trend-open-waistcoat-prince-coat",
+      "kind": "trend",
+      "title": "Open waistcoat and prince coat layering",
+      "summary": "Young men wear the waistcoat or prince coat open over a soft kurta; embroidered or jamawar waistcoats for mehndi.",
+      "when": "Wedding season 2026–27 & Eid",
+      "audience": "men",
+      "heat": 3,
+      "garments": [
+        "waistcoat",
+        "nehru_jacket",
+        "sherwani",
+        "kurta_pajama"
+      ],
+      "details": [
+        "Waistcoat slightly longer (26–27 in) and worn open",
+        "Prince coat: knee-length, band collar, worn over kurta",
+        "Textured fabrics: jamawar, tweed-look, raw silk"
+      ],
+      "measurements": [
+        "Chest over the kurta + 3–4 in (waistcoat), + 4–5 in (prince coat)",
+        "Back length: waistcoat 25–27 in, prince coat 40–44 in",
+        "Shoulder and sleeve (prince coat)"
+      ],
+      "stitching": [
+        "Cut the waistcoat with a slightly longer front (straight hem, no point) so it looks good open.",
+        "Finish the inside neatly — it is seen when open: full lining and bound seams.",
+        "Prince coat: cut like a sherwani but shorter and lighter, 1.5 in band collar, 6–7 buttons.",
+        "Fuse the fronts fully so they hang straight when open.",
+        "Use contrast lining or piping as a visible detail.",
+        "Do a basted trial for the prince coat shoulders."
+      ],
+      "fabrics": [
+        "Jamawar",
+        "Raw silk",
+        "Tweed-look suiting",
+        "Velvet (winter)"
+      ],
+      "colors": [
+        {
+          "name": "Charcoal",
+          "hex": "#36454F"
+        },
+        {
+          "name": "Navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Maroon",
+          "hex": "#6D1A36"
+        },
+        {
+          "name": "Beige",
+          "hex": "#D8C3A5"
+        }
+      ],
+      "businessTip": "Sell kurta + waistcoat as a package; offer a matching kids waistcoat as 'father & son'."
+    },
+    {
+      "id": "trend-modern-shalwar-kameez-men",
+      "kind": "trend",
+      "title": "Modern men's shalwar kameez cut",
+      "summary": "Slightly shorter kameez, cleaner shoulders and a straighter, less baggy shalwar or trouser-shalwar.",
+      "when": "All of 2027",
+      "audience": "men",
+      "heat": 2,
+      "garments": [
+        "shalwar_kameez",
+        "kameez",
+        "shalwar"
+      ],
+      "details": [
+        "Kameez 38–40 in",
+        "Shalwar straighter, paincha 8–9 in, smaller kali",
+        "Round or straight daaman with neat slits"
+      ],
+      "measurements": [
+        "Chest + 4–5 in",
+        "Length 38–40 in",
+        "Shalwar paincha 8–9 in",
+        "Aasan smaller (10 in) for a cleaner leg"
+      ],
+      "stitching": [
+        "Reduce the kameez length by 2 in versus a classic cut.",
+        "Take 1/2 in off the side seam at the waist for a slight shape.",
+        "Cut the shalwar with a smaller kali and straighter leg.",
+        "Keep a small aasan for comfort when sitting.",
+        "Use a shirt collar or ban collar as the customer prefers."
+      ],
+      "fabrics": [
+        "Wash-and-wear",
+        "Cotton",
+        "Latha"
+      ],
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Grey",
+          "hex": "#9E9E9E"
+        },
+        {
+          "name": "Navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Sand",
+          "hex": "#C2B280"
+        }
+      ],
+      "businessTip": "Keep the classic and modern cut as two named options in your rate card."
+    },
+    {
+      "id": "trend-pleated-wide-trousers",
+      "kind": "trend",
+      "title": "Pleated and straighter-leg trousers",
+      "summary": "Office and formal trousers move away from skinny: single pleats and straight or slightly wide legs.",
+      "when": "2027 office & formal wear",
+      "audience": "men",
+      "heat": 2,
+      "garments": [
+        "dress_pant",
+        "trousers",
+        "two_piece_suit"
+      ],
+      "details": [
+        "One or two forward pleats",
+        "Straight leg, bottom 8.5–9.5 in (men)",
+        "Higher rise, sits at the natural waist"
+      ],
+      "measurements": [
+        "Waist (natural waist)",
+        "Hip + 3 in ease",
+        "Thigh + 2.5–3 in",
+        "Bottom 8.5–9.5 in"
+      ],
+      "stitching": [
+        "Draft the trouser block with a slightly higher rise (+1 in).",
+        "Add 1–1.25 in per pleat at the front waist; pleats face the pocket.",
+        "Draw a straight leg from the knee to the hem (no taper).",
+        "Press the pleat into a sharp crease line down to the hem.",
+        "Finish with a 1.5 in hem or a 1.5 in turn-up (cuff) for a classic look."
+      ],
+      "fabrics": [
+        "Wool-blend suiting",
+        "Cotton twill",
+        "Linen (summer)"
+      ],
+      "colors": [
+        {
+          "name": "Charcoal",
+          "hex": "#36454F"
+        },
+        {
+          "name": "Taupe",
+          "hex": "#8B8589"
+        },
+        {
+          "name": "Navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Olive",
+          "hex": "#708238"
+        }
+      ],
+      "businessTip": "Ask every suit customer 'pleated or flat front?' — it shows expertise and you can price pleats slightly higher."
+    },
+    {
+      "id": "trend-soft-tailored-suit",
+      "kind": "trend",
+      "title": "Softer tailored suits",
+      "summary": "Less padding, natural shoulders and a slightly relaxed fit — comfortable for weddings and office.",
+      "when": "2027 wedding & office",
+      "audience": "men",
+      "heat": 2,
+      "garments": [
+        "two_piece_suit",
+        "three_piece_suit",
+        "blazer"
+      ],
+      "details": [
+        "Light or no shoulder pad",
+        "Slightly longer coat",
+        "Wider lapels and straighter trousers"
+      ],
+      "measurements": [
+        "Chest + 4–5 in ease",
+        "Natural shoulder width (no extension)",
+        "Coat length to cover the seat",
+        "Trouser as pleated/straight trend"
+      ],
+      "stitching": [
+        "Use a thin shoulder pad (1/4 in) or only a sleeve head.",
+        "Use lighter canvas/fusing so the front drapes softly.",
+        "Widen the lapel by 1/4–1/2 in at the notch.",
+        "Keep the sleeve slightly wider at the cuff (6 in).",
+        "Do a basted trial to set the natural shoulder correctly."
+      ],
+      "fabrics": [
+        "Wool-blend",
+        "Linen-blend (summer)",
+        "Textured suiting"
+      ],
+      "colors": [
+        {
+          "name": "Navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Mid grey",
+          "hex": "#7D7D7D"
+        },
+        {
+          "name": "Brown",
+          "hex": "#6F4E37"
+        },
+        {
+          "name": "Cream",
+          "hex": "#F3E9D2"
+        }
+      ],
+      "businessTip": "Offer a 'wedding suit package' with a matching waistcoat (3-piece) at a set price."
+    },
+    {
+      "id": "trend-camp-collar-summer-shirts",
+      "kind": "trend",
+      "title": "Camp collar summer shirts",
+      "summary": "Boxy short-sleeve shirts with an open camp collar in linen-look cotton — a young men's summer favourite.",
+      "when": "Summer 2027",
+      "audience": "men",
+      "heat": 2,
+      "garments": [
+        "casual_shirt"
+      ],
+      "details": [
+        "Open one-piece collar, no stand",
+        "Boxy fit, straight hem, untucked",
+        "Prints, stripes or plain linen-look"
+      ],
+      "measurements": [
+        "Chest + 6 in ease",
+        "Length 28–29 in",
+        "Short sleeve 9–10 in",
+        "Bicep + 2 in"
+      ],
+      "stitching": [
+        "Cut fronts with a 3 in grown-on facing.",
+        "Make the camp collar in one piece and attach between body and facing.",
+        "Keep the hem straight with 3–4 in side vents.",
+        "Short sleeves with a 1.25 in turn-up.",
+        "Use flat-felled or neat overlock seams — the shirt is often worn open."
+      ],
+      "fabrics": [
+        "Linen-blend",
+        "Cotton",
+        "Viscose"
+      ],
+      "colors": [
+        {
+          "name": "Sand",
+          "hex": "#C2B280"
+        },
+        {
+          "name": "Sky blue",
+          "hex": "#87CEEB"
+        },
+        {
+          "name": "Olive",
+          "hex": "#708238"
+        },
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "businessTip": "Keep a sample shirt hanging — young customers order after seeing the fit."
+    },
+    {
+      "id": "trend-kids-mini-me",
+      "kind": "trend",
+      "title": "Kids mini-me and matching family outfits",
+      "summary": "Matching father-son kurta & waistcoat and mother-daughter frocks for Eid and weddings.",
+      "when": "Eid 2027 & weddings",
+      "audience": "kids",
+      "heat": 3,
+      "garments": [
+        "kids_shalwar_kameez",
+        "kids_frock",
+        "waistcoat"
+      ],
+      "details": [
+        "Same fabric and trim as the parent's outfit",
+        "Kids waistcoat over kurta",
+        "Tiered or gathered frocks with soft lining"
+      ],
+      "measurements": [
+        "Kids chest + 2 in growth ease",
+        "Length plus 1.5 in extra hem",
+        "Elastic waist for shalwar/pants"
+      ],
+      "stitching": [
+        "Buy enough cloth for parent + child at once so colour matches.",
+        "Use the same collar, placket and trim as the parent's piece.",
+        "Soft cotton lining inside; no scratchy net on the skin.",
+        "Elastic waist, no drawstrings for small kids.",
+        "Leave extra hem and sleeve to let down."
+      ],
+      "fabrics": [
+        "Cotton",
+        "Raw silk",
+        "Jamawar (waistcoat)",
+        "Lawn"
+      ],
+      "colors": [
+        {
+          "name": "Mint",
+          "hex": "#A8D8C3"
+        },
+        {
+          "name": "Mustard",
+          "hex": "#D4A017"
+        },
+        {
+          "name": "Maroon",
+          "hex": "#6D1A36"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F4EFE1"
+        }
+      ],
+      "businessTip": "Offer a family bundle price (parent + kids) — one of the easiest upsells in the Eid rush."
+    },
+    {
+      "id": "trend-tiered-a-line-dress",
+      "kind": "trend",
+      "title": "Tiered and A-line dresses",
+      "summary": "Long A-line and tiered dresses/frocks — eastern prints or plain — for girls and women's casual and party wear.",
+      "when": "Spring/Summer 2027",
+      "audience": "women",
+      "heat": 2,
+      "garments": [
+        "frock_kurti",
+        "kids_frock",
+        "anarkali"
+      ],
+      "details": [
+        "2–3 tiers or a long A-line",
+        "Square or V-neck, puff or 3/4 sleeves",
+        "Waist tie or elastic"
+      ],
+      "measurements": [
+        "Chest + 3 in, waist + 2 in",
+        "Total length and tier heights",
+        "Sleeve type and length"
+      ],
+      "stitching": [
+        "Cut a fitted bodice (lined).",
+        "Tier widths: each tier 1.5× the one above.",
+        "Gather each tier evenly with two rows of long stitches.",
+        "Join tiers with overlock and top-stitch flat.",
+        "Hang 24 hours before levelling the hem."
+      ],
+      "fabrics": [
+        "Lawn",
+        "Cotton voile",
+        "Viscose",
+        "Chiffon"
+      ],
+      "colors": [
+        {
+          "name": "Coral",
+          "hex": "#F08060"
+        },
+        {
+          "name": "Sky blue",
+          "hex": "#87CEEB"
+        },
+        {
+          "name": "Butter yellow",
+          "hex": "#F3E5AB"
+        },
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "businessTip": "Easy to make in volume — offer a fixed 'dress price' for standard sizes."
+    },
+    {
+      "id": "classic-shalwar-kameez",
+      "kind": "classic",
+      "title": "Simple shalwar kameez (ban or shirt collar)",
+      "summary": "The everyday men's suit: straight kameez, ban or shirt collar, side pockets and a loose shalwar.",
+      "when": "All year",
+      "audience": "men",
+      "heat": 3,
+      "garments": [
+        "shalwar_kameez",
+        "kameez",
+        "shalwar"
+      ],
+      "details": [
+        "Kameez 40–42 in, round or straight daaman",
+        "Ban collar 1.25–1.5 in or shirt collar with stand",
+        "Half placket 9–11 in, side pockets",
+        "Loose shalwar with kali and aasan"
+      ],
+      "measurements": [
+        "Chest + 5–6 in ease (regular)",
+        "Length 40–42 in",
+        "Shoulder, sleeve, armhole, neck + 1/2 in",
+        "Shalwar length and paincha 8–9 in"
+      ],
+      "stitching": [
+        "Cut the kameez from your block: front, back, sleeves, collar, placket strips, pocket bags.",
+        "Make the placket on the flat front.",
+        "Join shoulders, attach collar, then set sleeves flat.",
+        "Add side pockets and close sleeve + side seam to the slit point.",
+        "Face the slits, hem sleeves and daaman.",
+        "Cut and stitch the shalwar with kali and aasan; 1.25 in nifa for azarband or elastic.",
+        "Buttonholes, buttons and a full press."
+      ],
+      "fabrics": [
+        "Wash-and-wear",
+        "Cotton",
+        "Latha",
+        "Boski",
+        "Karandi (winter)"
+      ],
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Light grey",
+          "hex": "#C9CCD1"
+        },
+        {
+          "name": "Sky blue",
+          "hex": "#A7C7E7"
+        },
+        {
+          "name": "Navy",
+          "hex": "#1F2A44"
+        }
+      ],
+      "businessTip": "Your bread and butter: keep a fixed price, quick 5–7 day slots and save every customer's block."
+    },
+    {
+      "id": "classic-pathani-kabuli",
+      "kind": "classic",
+      "title": "Pathani / Kabuli suit",
+      "summary": "Long kameez with a shirt collar, front patti and a straight or round daaman, worn with a wide shalwar.",
+      "when": "All year",
+      "audience": "men",
+      "heat": 3,
+      "garments": [
+        "shalwar_kameez",
+        "kameez",
+        "shalwar"
+      ],
+      "details": [
+        "Long kameez 42–44 in with shirt collar (often with stand)",
+        "Long front patti with 4–5 buttons",
+        "Pocket on the chest and sides",
+        "Wide shalwar, paincha 9–10 in"
+      ],
+      "measurements": [
+        "Chest + 6 in ease (loose)",
+        "Length 42–44 in",
+        "Neck + 1/2 in for collar",
+        "Shalwar paincha 9–10 in"
+      ],
+      "stitching": [
+        "Cut a loose straight kameez from the block with 6 in chest ease.",
+        "Make a long patti (13–15 in) and a chest pocket with flap if wanted.",
+        "Attach a shirt collar with stand.",
+        "Set sleeves; optional cuff with two buttons.",
+        "Round daaman with 1/4 in double hem, slits 8–10 in.",
+        "Cut a full shalwar with generous kali and 12 in aasan.",
+        "Press the collar and patti sharp."
+      ],
+      "fabrics": [
+        "Wash-and-wear",
+        "Karandi",
+        "Khaddar",
+        "Cotton"
+      ],
+      "colors": [
+        {
+          "name": "Brown",
+          "hex": "#6F4E37"
+        },
+        {
+          "name": "Olive",
+          "hex": "#708238"
+        },
+        {
+          "name": "Black",
+          "hex": "#1C1C1C"
+        },
+        {
+          "name": "Off-white",
+          "hex": "#F5F1E8"
+        }
+      ],
+      "businessTip": "Popular across ages; offer embroidery on the collar and patti as a paid add-on."
+    },
+    {
+      "id": "classic-kurta-sherwani-collar",
+      "kind": "classic",
+      "title": "Kurta with sherwani collar",
+      "summary": "A formal kurta with a stiff 1.5–2 in sherwani (band) collar and concealed or open placket.",
+      "when": "Weddings & Eid",
+      "audience": "men",
+      "heat": 3,
+      "garments": [
+        "kurta_pajama",
+        "kameez"
+      ],
+      "details": [
+        "Stiff high band collar with rounded front",
+        "Concealed placket or fancy buttons",
+        "Straight daaman, 42–44 in",
+        "Worn with churidar or straight pajama"
+      ],
+      "measurements": [
+        "Chest + 4–5 in ease",
+        "Length 42–44 in",
+        "Neck + 1/2 in (collar 1.5–2 in high)",
+        "Churidar: thigh, knee, calf and ankle"
+      ],
+      "stitching": [
+        "Cut a straight kurta from the block.",
+        "Make the concealed placket first.",
+        "Fuse both collar layers for a stiff sherwani collar; round the front ends.",
+        "Attach the collar with ends meeting exactly at centre front; add a hook.",
+        "Set sleeves, add side pockets, close side seams.",
+        "Face 10 in slits, straight hem, press sharp."
+      ],
+      "fabrics": [
+        "Raw silk",
+        "Cotton silk",
+        "Jamawar",
+        "Wash-and-wear"
+      ],
+      "colors": [
+        {
+          "name": "Ivory",
+          "hex": "#F4EFE1"
+        },
+        {
+          "name": "Champagne",
+          "hex": "#E6D3B3"
+        },
+        {
+          "name": "Black",
+          "hex": "#1C1C1C"
+        },
+        {
+          "name": "Maroon",
+          "hex": "#6D1A36"
+        }
+      ],
+      "businessTip": "Sell with churidar and a matching waistcoat as a 3-piece wedding set."
+    },
+    {
+      "id": "classic-nehru-waistcoat",
+      "kind": "classic",
+      "title": "Nehru waistcoat (sadri)",
+      "summary": "Short band-collar waistcoat over kurta — a timeless formal layer for Eid and weddings.",
+      "when": "All year (winter peak)",
+      "audience": "men",
+      "heat": 3,
+      "garments": [
+        "waistcoat",
+        "nehru_jacket"
+      ],
+      "details": [
+        "Band collar 1.25 in, round front",
+        "5–6 small buttons",
+        "Two welt pockets + chest pocket"
+      ],
+      "measurements": [
+        "Chest over the kurta + 3–4 in",
+        "Back length 24–26 in",
+        "Shoulder"
+      ],
+      "stitching": [
+        "Cut fronts with fusing, backs, facings and lining.",
+        "Sew front darts; make welt pockets.",
+        "Attach the band collar to the outer layer.",
+        "Bag-line the waistcoat, turning through the shoulder.",
+        "Close side seams; add optional back belt.",
+        "Buttonholes 2.5 in apart, press."
+      ],
+      "fabrics": [
+        "Jamawar",
+        "Raw silk",
+        "Suiting",
+        "Velvet"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1C1C1C"
+        },
+        {
+          "name": "Navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Maroon",
+          "hex": "#6D1A36"
+        },
+        {
+          "name": "Beige",
+          "hex": "#D8C3A5"
+        }
+      ],
+      "businessTip": "Keep sample fabrics; waistcoat orders spike 4–6 weeks before Eid and weddings."
+    },
+    {
+      "id": "classic-sherwani",
+      "kind": "classic",
+      "title": "Sherwani",
+      "summary": "Knee-length structured coat with band collar — the classic groom and wedding guest garment.",
+      "when": "Weddings",
+      "audience": "men",
+      "heat": 3,
+      "garments": [
+        "sherwani",
+        "groom_sherwani"
+      ],
+      "details": [
+        "Knee-length, fitted chest, slight flare",
+        "1.75–2 in band collar",
+        "8–10 buttons, side slits",
+        "Full lining, often embroidery"
+      ],
+      "measurements": [
+        "Chest + 4 in ease (over kurta)",
+        "Length to just above or below the knee (40–44 in)",
+        "Shoulder, sleeve, waist",
+        "Posture notes"
+      ],
+      "stitching": [
+        "Cut fronts, backs (with centre seam), sleeves, collar, lining and canvas/fusing.",
+        "Fuse fronts fully; add a chest canvas for structure.",
+        "Shape with front darts and a back centre seam.",
+        "Make a basted trial: fix shoulders, length and sleeve.",
+        "Attach collar (both layers fused), set sleeves with a sleeve head.",
+        "Bag the lining; face 10–12 in side slits.",
+        "Buttons/hooks, final steam press on a form."
+      ],
+      "fabrics": [
+        "Jamawar",
+        "Raw silk",
+        "Velvet",
+        "Banarsi"
+      ],
+      "colors": [
+        {
+          "name": "Ivory",
+          "hex": "#F4EFE1"
+        },
+        {
+          "name": "Gold",
+          "hex": "#C9A227"
+        },
+        {
+          "name": "Maroon",
+          "hex": "#6D1A36"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1F6F50"
+        }
+      ],
+      "businessTip": "Always take a 50% advance and plan two trials; price embroidery separately."
+    },
+    {
+      "id": "classic-two-piece-suit",
+      "kind": "classic",
+      "title": "Two-piece suit",
+      "summary": "Single-breasted coat and trousers — office, weddings and formal events.",
+      "when": "All year (winter peak)",
+      "audience": "men",
+      "heat": 3,
+      "garments": [
+        "two_piece_suit",
+        "three_piece_suit",
+        "blazer",
+        "dress_pant"
+      ],
+      "details": [
+        "Two-button single-breasted, notch lapel",
+        "Two flap pockets + chest welt",
+        "Back vent: single or double",
+        "Flat-front or pleated trousers"
+      ],
+      "measurements": [
+        "Chest + 4 in ease",
+        "Coat length (half neck-to-floor)",
+        "Shoulder, sleeve showing 1/4–1/2 in shirt cuff",
+        "Trouser waist, hip, rise, length"
+      ],
+      "stitching": [
+        "Cut coat pieces, canvas/fusing, lining and pockets.",
+        "Fuse fronts, add chest piece, sew darts and pockets.",
+        "Make the basted trial; correct shoulder and balance.",
+        "Make the collar and lapel; set the collar under the lapel notch.",
+        "Set sleeves with a sleeve head and shoulder pad.",
+        "Bag the lining; finish vents and sleeve buttons.",
+        "Make trousers (see dress pant lesson) and press both with a cloth."
+      ],
+      "fabrics": [
+        "Wool-blend",
+        "Tropical wool",
+        "Tweed-look (winter)"
+      ],
+      "colors": [
+        {
+          "name": "Navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#36454F"
+        },
+        {
+          "name": "Mid grey",
+          "hex": "#7D7D7D"
+        },
+        {
+          "name": "Black",
+          "hex": "#1C1C1C"
+        }
+      ],
+      "businessTip": "Offer the third piece (waistcoat) as an add-on — many customers accept."
+    },
+    {
+      "id": "classic-dress-shirt",
+      "kind": "classic",
+      "title": "Office dress shirt (regular and slim fit)",
+      "summary": "The formal shirt with collar stand, cuffs and yoke — in regular or slim fit.",
+      "when": "All year",
+      "audience": "men",
+      "heat": 3,
+      "garments": [
+        "dress_shirt"
+      ],
+      "details": [
+        "Two-part collar, barrel cuffs",
+        "Split or plain yoke, back pleats (regular) or darts (slim)",
+        "Curved shirt-tail hem"
+      ],
+      "measurements": [
+        "Neck + 1/2 in",
+        "Chest + 4–5 in (regular), + 3 in (slim)",
+        "Waist + 4 in (slim: back darts 1/2–3/4 in)",
+        "Sleeve to wrist bone + 1/2 in; cuff wrist + 2 in"
+      ],
+      "stitching": [
+        "Cut pieces with the right ease for regular or slim fit.",
+        "Slim fit: add two back darts; regular: a box pleat or side pleats at the yoke.",
+        "Make front plackets and pocket.",
+        "Attach yoke with the burrito method.",
+        "Make and attach collar with stand.",
+        "Sleeve plackets, set sleeves, close side seams flat-felled.",
+        "Cuffs, narrow hem, buttons, press."
+      ],
+      "fabrics": [
+        "Cotton poplin",
+        "Oxford",
+        "Twill",
+        "Cotton-blend"
+      ],
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Light blue",
+          "hex": "#ADD8E6"
+        },
+        {
+          "name": "Pale pink",
+          "hex": "#F4D1D9"
+        },
+        {
+          "name": "Grey stripe",
+          "hex": "#B0B3B8"
+        }
+      ],
+      "businessTip": "Fix one perfect fit and sell repeat shirts in different colours at a slightly lower price."
+    },
+    {
+      "id": "classic-dress-pant",
+      "kind": "classic",
+      "title": "Formal dress pant",
+      "summary": "Flat-front or pleated formal trouser with slant pockets, back welt pockets and fly zip.",
+      "when": "All year",
+      "audience": "men",
+      "heat": 3,
+      "garments": [
+        "dress_pant",
+        "trousers"
+      ],
+      "details": [
+        "Flat front or 1–2 pleats",
+        "Slant side pockets, back welt pockets",
+        "Fly zip, waistband with hook and bar",
+        "Sharp crease"
+      ],
+      "measurements": [
+        "Waist + 1/2–1 in",
+        "Hip + 2–3 in",
+        "Rise (seated + 1/2 in)",
+        "Bottom 8–9.5 in, length in shoes"
+      ],
+      "stitching": [
+        "Draft from the trouser block; mark the crease line.",
+        "Sew back darts and fold front pleats.",
+        "Make slant pockets and back welt pockets.",
+        "Insert the fly zip and top-stitch the J-curve.",
+        "Close outseams and inseams; double-stitch the crotch.",
+        "Attach waistband with centre-back split; belt loops.",
+        "Blind hem with heel guard; press the crease."
+      ],
+      "fabrics": [
+        "Wool-blend",
+        "Polyester-viscose",
+        "Cotton twill"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1C1C1C"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#36454F"
+        },
+        {
+          "name": "Navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Khaki",
+          "hex": "#C3B091"
+        }
+      ],
+      "businessTip": "Offer a second pair in the same fit at a discount — easy repeat business."
+    },
+    {
+      "id": "classic-chinos",
+      "kind": "classic",
+      "title": "Chinos (casual trousers)",
+      "summary": "Cotton twill casual trousers with slant pockets and a slimmer leg.",
+      "when": "All year",
+      "audience": "men",
+      "heat": 2,
+      "garments": [
+        "trousers",
+        "jeans"
+      ],
+      "details": [
+        "Flat front, slant pockets, back welt or patch pockets",
+        "Slim or straight leg",
+        "Top-stitching like jeans-lite"
+      ],
+      "measurements": [
+        "Waist, hip + 2 in",
+        "Thigh + 2 in",
+        "Bottom 7–8 in (slim), 8.5 in (straight)"
+      ],
+      "stitching": [
+        "Pre-wash cotton twill (shrinks 2–3%).",
+        "Draft from the trouser block with less hip ease.",
+        "Make slant pockets and back pockets.",
+        "Fly zip with double top-stitching.",
+        "Flat-felled or overlocked seams with top-stitch.",
+        "Waistband with button; 1.25 in hem."
+      ],
+      "fabrics": [
+        "Cotton twill",
+        "Stretch cotton"
+      ],
+      "colors": [
+        {
+          "name": "Khaki",
+          "hex": "#C3B091"
+        },
+        {
+          "name": "Olive",
+          "hex": "#708238"
+        },
+        {
+          "name": "Navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Stone",
+          "hex": "#C9C0B0"
+        }
+      ],
+      "businessTip": "Pair with casual shirts as an outfit offer for young customers."
+    },
+    {
+      "id": "classic-straight-shirt-shalwar",
+      "kind": "classic",
+      "title": "Straight shirt with shalwar",
+      "summary": "The everyday ladies suit: straight kameez, shalwar and dupatta.",
+      "when": "All year",
+      "audience": "women",
+      "heat": 3,
+      "garments": [
+        "ladies_suit",
+        "salwar_suit",
+        "kameez",
+        "shalwar"
+      ],
+      "details": [
+        "Kameez 38–42 in, straight",
+        "Round, V or boat neck with piping",
+        "3/4 or full sleeves",
+        "Shalwar with kali or tulip shalwar"
+      ],
+      "measurements": [
+        "Chest + 3 in, waist + 2 in, hip + 3 in",
+        "Length 38–42 in",
+        "Armhole, sleeve, neck depth as design",
+        "Shalwar length, paincha 6–8 in"
+      ],
+      "stitching": [
+        "Cut the kameez from the ladies block with bust darts if needed.",
+        "Finish the neckline with facing or piping.",
+        "Join shoulders, set sleeves, close sides with a side zip if fitted.",
+        "Face slits (8–10 in), hem daaman and sleeves.",
+        "Cut and stitch the shalwar with kali and aasan; elastic waist.",
+        "Press and fold with tissue."
+      ],
+      "fabrics": [
+        "Lawn",
+        "Cambric",
+        "Khaddar",
+        "Linen"
+      ],
+      "colors": [
+        {
+          "name": "Pink",
+          "hex": "#F4A6B8"
+        },
+        {
+          "name": "Teal",
+          "hex": "#2F7F7A"
+        },
+        {
+          "name": "Mustard",
+          "hex": "#D4A017"
+        },
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "businessTip": "Keep a quick 'standard design' price so walk-in customers decide fast."
+    },
+    {
+      "id": "classic-a-line-kurti",
+      "kind": "classic",
+      "title": "A-line frock / kurti",
+      "summary": "A softly flared long kurti or frock — flattering and easy to wear.",
+      "when": "All year",
+      "audience": "women",
+      "heat": 3,
+      "garments": [
+        "frock_kurti",
+        "ladies_suit"
+      ],
+      "details": [
+        "Fitted bodice, flare from chest or waist",
+        "Knee to mid-calf length",
+        "Often with a yoke or panels"
+      ],
+      "measurements": [
+        "Chest + 3 in, waist + 2 in",
+        "Length 36–48 in",
+        "Hem flare 4–6 in per side or panels"
+      ],
+      "stitching": [
+        "Start from the fitted ladies block.",
+        "Slash and spread from the chest for flare, or cut panels.",
+        "Line the bodice; French seams for sheer fabrics.",
+        "Set sleeves and a side zip if fitted.",
+        "Hang 24 hours, then level and hem."
+      ],
+      "fabrics": [
+        "Lawn",
+        "Cotton",
+        "Chiffon",
+        "Linen"
+      ],
+      "colors": [
+        {
+          "name": "Peach",
+          "hex": "#F6C1A0"
+        },
+        {
+          "name": "Sky blue",
+          "hex": "#87CEEB"
+        },
+        {
+          "name": "Lilac",
+          "hex": "#C8A2C8"
+        },
+        {
+          "name": "Mint",
+          "hex": "#A8D8C3"
+        }
+      ],
+      "businessTip": "Offer three lengths and two flares; most customers pick quickly from a sample."
+    },
+    {
+      "id": "classic-anarkali",
+      "kind": "classic",
+      "title": "Anarkali",
+      "summary": "Fitted bodice with a full flared skirt from the high waist, floor or ankle length.",
+      "when": "Weddings & Eid",
+      "audience": "women",
+      "heat": 3,
+      "garments": [
+        "anarkali",
+        "frock_kurti",
+        "churidar"
+      ],
+      "details": [
+        "Fitted bodice to the high waist",
+        "Full skirt with 12–24 kalis",
+        "Worn with churidar and long dupatta"
+      ],
+      "measurements": [
+        "Bust, under-bust, waist",
+        "Bodice length (shoulder to under-bust)",
+        "Total length to the ankle",
+        "Churidar measurements"
+      ],
+      "stitching": [
+        "Cut a fitted bodice with princess seams or darts.",
+        "Cut 12–24 kalis (narrow at top, wide at hem); total hem 4–8 m.",
+        "Join kalis carefully; mark each with chalk numbers.",
+        "Attach the skirt to the bodice at the high waist; add a waist band of lace or gota.",
+        "Line with soft cotton; add can-can for extra volume if asked.",
+        "Back or side zip; hang overnight and level the hem."
+      ],
+      "fabrics": [
+        "Chiffon",
+        "Organza",
+        "Raw silk",
+        "Net"
+      ],
+      "colors": [
+        {
+          "name": "Royal blue",
+          "hex": "#2F4BA0"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1F6F50"
+        },
+        {
+          "name": "Deep red",
+          "hex": "#9B1B30"
+        },
+        {
+          "name": "Gold",
+          "hex": "#C9A227"
+        }
+      ],
+      "businessTip": "Price by number of kalis and lining layers; heavy anarkalis need a trial."
+    },
+    {
+      "id": "classic-short-kurti-trouser",
+      "kind": "classic",
+      "title": "Short kurti with trouser",
+      "summary": "Hip-length kurti with straight or cigarette trousers — college and office everyday wear.",
+      "when": "All year",
+      "audience": "women",
+      "heat": 2,
+      "garments": [
+        "frock_kurti",
+        "ladies_pant_suit",
+        "trousers"
+      ],
+      "details": [
+        "Kurti 28–32 in",
+        "Collar or round neck, often a front placket",
+        "Straight or cigarette trouser"
+      ],
+      "measurements": [
+        "Chest + 3 in, hip + 3 in",
+        "Kurti length 28–32 in",
+        "Trouser hip + 2–3 in, bottom 11–16 in"
+      ],
+      "stitching": [
+        "Cut a straight kurti with 6–8 in side slits.",
+        "Add a small collar or placket as designed.",
+        "Set sleeves (3/4 or full).",
+        "Make trousers with elastic back and flat front belt.",
+        "Hem and press."
+      ],
+      "fabrics": [
+        "Cotton",
+        "Linen",
+        "Lawn",
+        "Viscose"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1C1C1C"
+        },
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Denim blue",
+          "hex": "#4F6D8F"
+        },
+        {
+          "name": "Rust",
+          "hex": "#B7472A"
+        }
+      ],
+      "businessTip": "Students and working women order in bulk before term start — offer a 3-piece deal."
+    },
+    {
+      "id": "classic-peshwas-maxi",
+      "kind": "classic",
+      "title": "Peshwas / maxi",
+      "summary": "Floor-length flared dress with a fitted bodice — a formal and wedding favourite.",
+      "when": "Weddings",
+      "audience": "women",
+      "heat": 2,
+      "garments": [
+        "anarkali",
+        "frock_kurti"
+      ],
+      "details": [
+        "Floor length, full flare",
+        "Fitted bodice, often embroidered",
+        "Long sleeves or 3/4"
+      ],
+      "measurements": [
+        "Bust, waist, hip",
+        "Length to floor in heels",
+        "Sleeve and armhole"
+      ],
+      "stitching": [
+        "Cut a fitted bodice; line it.",
+        "Cut a full circle or panelled skirt to floor length.",
+        "Join skirt to bodice at the natural or high waist.",
+        "Insert a back zip; add can-can if needed.",
+        "Hang 24 hours, then level the hem in her shoes."
+      ],
+      "fabrics": [
+        "Chiffon",
+        "Organza",
+        "Velvet",
+        "Net"
+      ],
+      "colors": [
+        {
+          "name": "Ice blue",
+          "hex": "#C9E3F0"
+        },
+        {
+          "name": "Blush",
+          "hex": "#E8B4B8"
+        },
+        {
+          "name": "Wine",
+          "hex": "#722F37"
+        },
+        {
+          "name": "Silver",
+          "hex": "#C0C0C0"
+        }
+      ],
+      "businessTip": "Book the trial in the customer's wedding shoes and price lining/can-can separately."
+    },
+    {
+      "id": "classic-sharara",
+      "kind": "classic",
+      "title": "Sharara",
+      "summary": "Wide-flared pants from the waist, worn with a short shirt and dupatta.",
+      "when": "Weddings & Eid",
+      "audience": "women",
+      "heat": 2,
+      "garments": [
+        "gharara",
+        "ladies_suit"
+      ],
+      "details": [
+        "Flared from the waist (no knee joint, unlike gharara)",
+        "Short shirt 28–34 in",
+        "Lace or border at the hem"
+      ],
+      "measurements": [
+        "Waist and hip",
+        "Length to floor",
+        "Hem flare (each leg 2–3 m around)"
+      ],
+      "stitching": [
+        "Cut each leg as a wide flare from the waist (panels or a half circle).",
+        "Join the crotch with a comfortable seat.",
+        "Line with soft cotton.",
+        "Elastic or drawstring waist with a flat front.",
+        "Attach the hem border before final hemming."
+      ],
+      "fabrics": [
+        "Raw silk",
+        "Chiffon",
+        "Tissue",
+        "Organza"
+      ],
+      "colors": [
+        {
+          "name": "Pistachio",
+          "hex": "#BEDC9C"
+        },
+        {
+          "name": "Gold",
+          "hex": "#C9A227"
+        },
+        {
+          "name": "Pink",
+          "hex": "#F4A6B8"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F4EFE1"
+        }
+      ],
+      "businessTip": "Pair with a matching short shirt; sell as a set price."
+    },
+    {
+      "id": "classic-lehenga-choli",
+      "kind": "classic",
+      "title": "Lehenga choli",
+      "summary": "Fitted choli and flared lehenga with dupatta — brides and wedding guests.",
+      "when": "Weddings",
+      "audience": "women",
+      "heat": 3,
+      "garments": [
+        "lehenga_choli"
+      ],
+      "details": [
+        "Fitted short or long choli",
+        "Panelled or circular lehenga",
+        "Heavy or light embellishment"
+      ],
+      "measurements": [
+        "Bust, under-bust, waist, hip",
+        "Choli length",
+        "Lehenga waist to floor in heels",
+        "Armhole, bicep"
+      ],
+      "stitching": [
+        "Make a muslin test for the choli.",
+        "Use princess seams or darts; add cups if asked.",
+        "Cut lehenga in 8–16 panels; join with French seams.",
+        "Add a can-can layer between lining and outer for volume.",
+        "Side hook-and-zip on the lehenga; back zip or dori on the choli.",
+        "Level the hem at the final trial."
+      ],
+      "fabrics": [
+        "Raw silk",
+        "Velvet",
+        "Net",
+        "Organza"
+      ],
+      "colors": [
+        {
+          "name": "Red",
+          "hex": "#C1121F"
+        },
+        {
+          "name": "Gold",
+          "hex": "#C9A227"
+        },
+        {
+          "name": "Pink",
+          "hex": "#E75480"
+        },
+        {
+          "name": "Mint",
+          "hex": "#A8D8C3"
+        }
+      ],
+      "businessTip": "Take a 50% advance and schedule two trials."
+    },
+    {
+      "id": "classic-cigarette-pant-suit",
+      "kind": "classic",
+      "title": "Cigarette pant suit",
+      "summary": "Straight kameez with slim cigarette pants — a modern everyday classic.",
+      "when": "All year",
+      "audience": "women",
+      "heat": 3,
+      "garments": [
+        "ladies_pant_suit",
+        "ladies_suit",
+        "trousers"
+      ],
+      "details": [
+        "Straight kameez 36–42 in",
+        "Cigarette pant to the ankle, bottom 11–12 in",
+        "Small slits at the pant hem"
+      ],
+      "measurements": [
+        "Chest + 3 in, hip + 2 in",
+        "Kameez length",
+        "Pant hip + 2 in, bottom 11–12 in, ankle length"
+      ],
+      "stitching": [
+        "Cut a straight kameez with slits 10–12 in.",
+        "Cut cigarette pants from the trouser block, tapered from knee.",
+        "Elastic back waist, flat front belt.",
+        "Add 2–3 in slits at the pant hem.",
+        "Hem with 1 in fold; add lace if wanted."
+      ],
+      "fabrics": [
+        "Cotton",
+        "Lawn",
+        "Linen",
+        "Cambric"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1C1C1C"
+        },
+        {
+          "name": "Off-white",
+          "hex": "#F5F1E8"
+        },
+        {
+          "name": "Olive",
+          "hex": "#708238"
+        },
+        {
+          "name": "Maroon",
+          "hex": "#6D1A36"
+        }
+      ],
+      "businessTip": "Offer the pant alone too — customers bring ready-made shirts for matching pants."
+    },
+    {
+      "id": "classic-saree-blouse",
+      "kind": "classic",
+      "title": "Saree blouse",
+      "summary": "Fitted blouse with darts, back or front opening and a lined finish.",
+      "when": "Weddings & events",
+      "audience": "women",
+      "heat": 2,
+      "garments": [
+        "saree_blouse"
+      ],
+      "details": [
+        "Fitted short blouse",
+        "Neck designs: round, deep back, boat",
+        "Short or elbow sleeves"
+      ],
+      "measurements": [
+        "Bust, under-bust, waist",
+        "Blouse length",
+        "Shoulder, armhole, sleeve, bicep",
+        "Front and back neck depths"
+      ],
+      "stitching": [
+        "Draft a fitted bodice with bust and waist darts.",
+        "Cut outer and lining; fuse neck facings.",
+        "Sew darts, join shoulders, finish the neck with lining.",
+        "Set sleeves; add hooks or a zip at the opening.",
+        "Trial is a must: adjust darts and side seams."
+      ],
+      "fabrics": [
+        "Raw silk",
+        "Cotton silk",
+        "Brocade",
+        "Velvet"
+      ],
+      "colors": [
+        {
+          "name": "Gold",
+          "hex": "#C9A227"
+        },
+        {
+          "name": "Black",
+          "hex": "#1C1C1C"
+        },
+        {
+          "name": "Red",
+          "hex": "#C1121F"
+        },
+        {
+          "name": "Emerald",
+          "hex": "#1F6F50"
+        }
+      ],
+      "businessTip": "Price back-neck designs and tassels/latkans as extras."
+    },
+    {
+      "id": "classic-churidar-pajama",
+      "kind": "classic",
+      "title": "Churidar pajama",
+      "summary": "Bias-cut fitted pajama with gathered folds at the ankle — under anarkali or kurta.",
+      "when": "Weddings & Eid",
+      "audience": "all",
+      "heat": 2,
+      "garments": [
+        "churidar",
+        "kurta_pajama"
+      ],
+      "details": [
+        "Cut on the bias for stretch",
+        "Extra length gathered at the ankle",
+        "Ankle opening with buttons or a zip"
+      ],
+      "measurements": [
+        "Waist and hip + 2 in",
+        "Thigh, knee and calf + 1/2 in each",
+        "Ankle + 1/2 in (so the foot passes with the slit open)",
+        "Length + 8–12 in for the ankle gathers"
+      ],
+      "stitching": [
+        "Cut each leg on the bias (45°) — this gives it stretch.",
+        "Add 8–12 in extra length for the ankle gathers.",
+        "Taper close to the calf and ankle measurements + 1/2 in.",
+        "Ankle slit 3–4 in with small buttons or a zip.",
+        "Elastic or drawstring waist."
+      ],
+      "fabrics": [
+        "Cotton",
+        "Lycra cotton",
+        "Raw silk"
+      ],
+      "colors": [
+        {
+          "name": "Ivory",
+          "hex": "#F4EFE1"
+        },
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Gold",
+          "hex": "#C9A227"
+        }
+      ],
+      "businessTip": "Cutting on bias uses more cloth — tell the customer the cloth requirement upfront."
+    },
+    {
+      "id": "classic-abaya",
+      "kind": "classic",
+      "title": "Abaya",
+      "summary": "Loose full-length outer robe — front-open or closed, with sleeve and neck details.",
+      "when": "All year",
+      "audience": "women",
+      "heat": 2,
+      "garments": [
+        "abaya"
+      ],
+      "details": [
+        "Full length, loose A-line or butterfly",
+        "Front-open with snaps or closed",
+        "Embroidered or piped edges"
+      ],
+      "measurements": [
+        "Shoulder, bust + 6–8 in ease",
+        "Full length to the floor",
+        "Sleeve length and wrist"
+      ],
+      "stitching": [
+        "Cut front(s), back and sleeves with generous ease.",
+        "For butterfly style, cut a wide one-piece with the sleeve.",
+        "French or overlock seams.",
+        "Finish front edges with facing; add snaps or buttons.",
+        "Hem to the floor in the customer's usual shoes."
+      ],
+      "fabrics": [
+        "Nida",
+        "Crepe",
+        "Jersey"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1C1C1C"
+        },
+        {
+          "name": "Navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Dusty brown",
+          "hex": "#8B6F5A"
+        }
+      ],
+      "businessTip": "Offer embroidery or lace trims as paid options."
+    },
+    {
+      "id": "classic-kids-shalwar-kameez",
+      "kind": "classic",
+      "title": "Kids shalwar kameez",
+      "summary": "Simple kids suit with ban collar, elastic shalwar and room to grow.",
+      "when": "Eid & all year",
+      "audience": "kids",
+      "heat": 3,
+      "garments": [
+        "kids_shalwar_kameez"
+      ],
+      "details": [
+        "Straight kameez with ban collar",
+        "Elastic shalwar",
+        "Matching waistcoat option"
+      ],
+      "measurements": [
+        "Chest + 2 in growth ease",
+        "Length + 1.5 in extra hem",
+        "Shalwar length, elastic waist"
+      ],
+      "stitching": [
+        "Cut a small straight kameez; neck opening 6–7 in.",
+        "1 in ban collar or piped round neck.",
+        "Set sleeves, close sides, face short slits.",
+        "Elastic shalwar with 7 × 7 in aasan.",
+        "Soft seams; reinforce buttons."
+      ],
+      "fabrics": [
+        "Cotton",
+        "Wash-and-wear",
+        "Lawn"
+      ],
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Sky blue",
+          "hex": "#87CEEB"
+        },
+        {
+          "name": "Mint",
+          "hex": "#A8D8C3"
+        },
+        {
+          "name": "Mustard",
+          "hex": "#D4A017"
+        }
+      ],
+      "businessTip": "Price by age band; add a matching waistcoat as an Eid upsell."
+    },
+    {
+      "id": "classic-kids-frock",
+      "kind": "classic",
+      "title": "Kids frock",
+      "summary": "Gathered or tiered girls' frock with lined bodice and back buttons.",
+      "when": "Eid & all year",
+      "audience": "kids",
+      "heat": 3,
+      "garments": [
+        "kids_frock"
+      ],
+      "details": [
+        "Lined bodice",
+        "Gathered or tiered skirt",
+        "Back buttons or zip"
+      ],
+      "measurements": [
+        "Chest + 3 in",
+        "Frock length + 1.5 in extra hem",
+        "Bodice length, sleeve"
+      ],
+      "stitching": [
+        "Cut bodice and lining.",
+        "Skirt width 2–2.5× waist; tiers 1.5× each.",
+        "Gather evenly and join to bodice.",
+        "Line the bodice so seams don't scratch.",
+        "Back buttons with loops; deep hem to let down."
+      ],
+      "fabrics": [
+        "Cotton",
+        "Lawn",
+        "Organza (party)",
+        "Net with cotton lining"
+      ],
+      "colors": [
+        {
+          "name": "Pink",
+          "hex": "#F4A6B8"
+        },
+        {
+          "name": "Lilac",
+          "hex": "#C8A2C8"
+        },
+        {
+          "name": "Peach",
+          "hex": "#F6C1A0"
+        },
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "businessTip": "Mother-daughter matching sets sell well for Eid."
+    }
+  ],
+  "tips": [
+    "Read every measurement back to the customer before they leave.",
+    "Write the fit (loose, regular, fitted) with every measurement.",
+    "Pre-wash cotton and lawn before cutting; most shrinkage complaints start here.",
+    "Change the machine needle every 2–3 suits.",
+    "Press every seam as you sew it, not only at the end.",
+    "Leave 1 inch at kameez side seams for future letting out.",
+    "Match the thread colour to the fabric, especially for top-stitching.",
+    "Cut the biggest pieces first, then the small ones.",
+    "Notch the centre front, shoulder and sleeve centre — joining becomes exact.",
+    "A basted trial saves a finished suit from being remade.",
+    "Promise delivery 1–2 days after your real finishing date.",
+    "Check tomorrow's deliveries every evening.",
+    "Send a 'ready for pickup' message the same day the piece is ready.",
+    "Keep a printed rate list at the counter — it reduces bargaining.",
+    "Charge for express work; your time is worth it.",
+    "Photograph the design the customer shows at booking.",
+    "Close Eid bookings on a fixed date and announce it early.",
+    "Take at least a 50% advance on bridal and heavy orders.",
+    "Clean lint from the bobbin area every day.",
+    "Use a pressing cloth on dark, silk and shiny fabrics.",
+    "Bar-tack the top and bottom of every pocket opening.",
+    "Offer matching kids outfits — families love it at Eid.",
+    "Back up your TailorBook data every week.",
+    "Keep sample swatches of trending colours to show customers.",
+    "Hang long shirts and frocks overnight before levelling the hem.",
+    "Use French seams on lawn and chiffon for a premium finish.",
+    "Count your daily capacity honestly before the Eid rush.",
+    "Pay karigars on time — good workers stay with shops they trust.",
+    "Pull every button once before delivery.",
+    "A small care card with the delivery builds a branded feel."
+  ]
+}

@@ -1645,6 +1645,246 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get guideTitle => 'Learn';
+
+  @override
+  String get guideSectionTitle => 'Learn';
+
+  @override
+  String get guideMoreTitle => 'Learn & trends';
+
+  @override
+  String get guideMoreHint => 'Stitching lessons and what\'s in this season';
+
+  @override
+  String guideUpdated(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get guideOffline =>
+      'Works offline · new trends arrive with app updates';
+
+  @override
+  String get guideSearchHint => 'Search lessons and trends';
+
+  @override
+  String get guideTabLessons => 'Lessons';
+
+  @override
+  String get guideTabTrends => 'Trends';
+
+  @override
+  String get guideTabSaved => 'Saved';
+
+  @override
+  String guideProgress(int done, int total) {
+    return '$done of $total lessons done';
+  }
+
+  @override
+  String get guideProgressHint =>
+      'Learn a technique, practise it, then mark it done';
+
+  @override
+  String get guideAllCategories => 'All';
+
+  @override
+  String get guideLevelBeginner => 'Beginner';
+
+  @override
+  String get guideLevelIntermediate => 'Intermediate';
+
+  @override
+  String get guideLevelAdvanced => 'Advanced';
+
+  @override
+  String guideMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String guideStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideTools => 'What you need';
+
+  @override
+  String get guideStepsTitle => 'Step by step';
+
+  @override
+  String guideStepLabel(int number) {
+    return 'Step $number';
+  }
+
+  @override
+  String get guideMistakes => 'Common mistakes';
+
+  @override
+  String get guideProTips => 'Pro tips';
+
+  @override
+  String get guideMarkDone => 'Mark as done';
+
+  @override
+  String get guideDone => 'Done';
+
+  @override
+  String get guideDoneUndo => 'Done — tap to undo';
+
+  @override
+  String get guideNextLesson => 'Next lesson';
+
+  @override
+  String get guideSave => 'Save';
+
+  @override
+  String get guideUnsave => 'Remove from saved';
+
+  @override
+  String get guideAudienceAll => 'Everyone';
+
+  @override
+  String get guideAudienceMen => 'Men';
+
+  @override
+  String get guideAudienceWomen => 'Women';
+
+  @override
+  String get guideAudienceKids => 'Kids';
+
+  @override
+  String get guideHeat1 => 'Rising';
+
+  @override
+  String get guideHeat2 => 'Popular';
+
+  @override
+  String get guideHeat3 => 'Very hot';
+
+  @override
+  String get guideTrendLook => 'The look';
+
+  @override
+  String get guideTrendMeasurements => 'Measurements to take';
+
+  @override
+  String get guideTrendStitching => 'How to stitch it';
+
+  @override
+  String get guideTrendFabrics => 'Fabrics';
+
+  @override
+  String get guideTrendColors => 'Colours';
+
+  @override
+  String get guideTrendBusiness => 'Business tip';
+
+  @override
+  String get guideRelatedLessons => 'Related lessons';
+
+  @override
+  String get guideRelatedHint => 'The base technique behind this look';
+
+  @override
+  String get guideShare => 'Share';
+
+  @override
+  String guideShareFooter(String shop) {
+    return 'From $shop';
+  }
+
+  @override
+  String get guideEmpty => 'Nothing matches';
+
+  @override
+  String get guideEmptyHint => 'Try another word or clear the filter';
+
+  @override
+  String get guideSavedEmpty => 'Nothing saved yet';
+
+  @override
+  String get guideSavedEmptyHint =>
+      'Tap the bookmark on a lesson or trend to keep it here';
+
+  @override
+  String get guideNotFound => 'This guide item is not available';
+
+  @override
+  String get guideUnavailable => 'The guide could not be loaded';
+
+  @override
+  String get guideTipOfDay => 'Tip of the day';
+
+  @override
+  String get guideSeasonTrends => 'Season trends';
+
+  @override
+  String get guideOpen => 'Open guide';
+
+  @override
+  String get guideFor => 'For';
+
+  @override
+  String guideTrendsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trends',
+      one: '1 trend',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String guideLessonsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons',
+      one: '1 lesson',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideTabDesigns => 'Designs';
+
+  @override
+  String get guideDesignsHint => 'Classic styles and how to stitch them';
+
+  @override
+  String get guideClassic1 => 'Classic';
+
+  @override
+  String get guideClassic2 => 'Popular';
+
+  @override
+  String get guideClassic3 => 'All-time favourite';
+
+  @override
+  String get guideClassicLabel => 'Classic design';
+
+  @override
+  String guideDesignsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count designs',
+      one: '1 design',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get measureTitle => 'Measurements';
 
   @override

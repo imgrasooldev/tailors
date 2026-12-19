@@ -8,6 +8,7 @@ import '../features/business/business_module.dart';
 import '../features/customers/customers_module.dart';
 import '../features/dashboard/dashboard_module.dart';
 import '../features/debug/debug_module.dart';
+import '../features/guide/guide_module.dart';
 import '../features/measurements/measurements_module.dart';
 import '../features/notifications/notifications_module.dart';
 import '../features/onboarding/onboarding_module.dart';
@@ -35,6 +36,7 @@ const List<FeatureModule> appModules = [
   OrdersModule(),
   WorkshopModule(),
   WorkersModule(),
+  GuideModule(),
   BusinessModule(),
   SettingsModule(),
   BackupModule(),

@@ -2964,6 +2964,396 @@ abstract class AppLocalizations {
   /// **'oldest {days}d'**
   String dashboardOldestWaiting(int days);
 
+  /// No description provided for @guideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get guideTitle;
+
+  /// No description provided for @guideSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get guideSectionTitle;
+
+  /// No description provided for @guideMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn & trends'**
+  String get guideMoreTitle;
+
+  /// No description provided for @guideMoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stitching lessons and what\'s in this season'**
+  String get guideMoreHint;
+
+  /// No description provided for @guideUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String guideUpdated(String date);
+
+  /// No description provided for @guideOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline · new trends arrive with app updates'**
+  String get guideOffline;
+
+  /// No description provided for @guideSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search lessons and trends'**
+  String get guideSearchHint;
+
+  /// No description provided for @guideTabLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get guideTabLessons;
+
+  /// No description provided for @guideTabTrends.
+  ///
+  /// In en, this message translates to:
+  /// **'Trends'**
+  String get guideTabTrends;
+
+  /// No description provided for @guideTabSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get guideTabSaved;
+
+  /// No description provided for @guideProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} lessons done'**
+  String guideProgress(int done, int total);
+
+  /// No description provided for @guideProgressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a technique, practise it, then mark it done'**
+  String get guideProgressHint;
+
+  /// No description provided for @guideAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get guideAllCategories;
+
+  /// No description provided for @guideLevelBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get guideLevelBeginner;
+
+  /// No description provided for @guideLevelIntermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get guideLevelIntermediate;
+
+  /// No description provided for @guideLevelAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get guideLevelAdvanced;
+
+  /// No description provided for @guideMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String guideMinutes(int count);
+
+  /// No description provided for @guideStepCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 step} other{{count} steps}}'**
+  String guideStepCount(int count);
+
+  /// No description provided for @guideTools.
+  ///
+  /// In en, this message translates to:
+  /// **'What you need'**
+  String get guideTools;
+
+  /// No description provided for @guideStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step by step'**
+  String get guideStepsTitle;
+
+  /// No description provided for @guideStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number}'**
+  String guideStepLabel(int number);
+
+  /// No description provided for @guideMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Common mistakes'**
+  String get guideMistakes;
+
+  /// No description provided for @guideProTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro tips'**
+  String get guideProTips;
+
+  /// No description provided for @guideMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get guideMarkDone;
+
+  /// No description provided for @guideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get guideDone;
+
+  /// No description provided for @guideDoneUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Done — tap to undo'**
+  String get guideDoneUndo;
+
+  /// No description provided for @guideNextLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson'**
+  String get guideNextLesson;
+
+  /// No description provided for @guideSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get guideSave;
+
+  /// No description provided for @guideUnsave.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get guideUnsave;
+
+  /// No description provided for @guideAudienceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get guideAudienceAll;
+
+  /// No description provided for @guideAudienceMen.
+  ///
+  /// In en, this message translates to:
+  /// **'Men'**
+  String get guideAudienceMen;
+
+  /// No description provided for @guideAudienceWomen.
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get guideAudienceWomen;
+
+  /// No description provided for @guideAudienceKids.
+  ///
+  /// In en, this message translates to:
+  /// **'Kids'**
+  String get guideAudienceKids;
+
+  /// No description provided for @guideHeat1.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising'**
+  String get guideHeat1;
+
+  /// No description provided for @guideHeat2.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get guideHeat2;
+
+  /// No description provided for @guideHeat3.
+  ///
+  /// In en, this message translates to:
+  /// **'Very hot'**
+  String get guideHeat3;
+
+  /// No description provided for @guideTrendLook.
+  ///
+  /// In en, this message translates to:
+  /// **'The look'**
+  String get guideTrendLook;
+
+  /// No description provided for @guideTrendMeasurements.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements to take'**
+  String get guideTrendMeasurements;
+
+  /// No description provided for @guideTrendStitching.
+  ///
+  /// In en, this message translates to:
+  /// **'How to stitch it'**
+  String get guideTrendStitching;
+
+  /// No description provided for @guideTrendFabrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Fabrics'**
+  String get guideTrendFabrics;
+
+  /// No description provided for @guideTrendColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours'**
+  String get guideTrendColors;
+
+  /// No description provided for @guideTrendBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business tip'**
+  String get guideTrendBusiness;
+
+  /// No description provided for @guideRelatedLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Related lessons'**
+  String get guideRelatedLessons;
+
+  /// No description provided for @guideRelatedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The base technique behind this look'**
+  String get guideRelatedHint;
+
+  /// No description provided for @guideShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get guideShare;
+
+  /// No description provided for @guideShareFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'From {shop}'**
+  String guideShareFooter(String shop);
+
+  /// No description provided for @guideEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches'**
+  String get guideEmpty;
+
+  /// No description provided for @guideEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word or clear the filter'**
+  String get guideEmptyHint;
+
+  /// No description provided for @guideSavedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet'**
+  String get guideSavedEmpty;
+
+  /// No description provided for @guideSavedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark on a lesson or trend to keep it here'**
+  String get guideSavedEmptyHint;
+
+  /// No description provided for @guideNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This guide item is not available'**
+  String get guideNotFound;
+
+  /// No description provided for @guideUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The guide could not be loaded'**
+  String get guideUnavailable;
+
+  /// No description provided for @guideTipOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip of the day'**
+  String get guideTipOfDay;
+
+  /// No description provided for @guideSeasonTrends.
+  ///
+  /// In en, this message translates to:
+  /// **'Season trends'**
+  String get guideSeasonTrends;
+
+  /// No description provided for @guideOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open guide'**
+  String get guideOpen;
+
+  /// No description provided for @guideFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get guideFor;
+
+  /// No description provided for @guideTrendsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 trend} other{{count} trends}}'**
+  String guideTrendsCount(int count);
+
+  /// No description provided for @guideLessonsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 lesson} other{{count} lessons}}'**
+  String guideLessonsCount(int count);
+
+  /// No description provided for @guideTabDesigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Designs'**
+  String get guideTabDesigns;
+
+  /// No description provided for @guideDesignsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic styles and how to stitch them'**
+  String get guideDesignsHint;
+
+  /// No description provided for @guideClassic1.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get guideClassic1;
+
+  /// No description provided for @guideClassic2.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get guideClassic2;
+
+  /// No description provided for @guideClassic3.
+  ///
+  /// In en, this message translates to:
+  /// **'All-time favourite'**
+  String get guideClassic3;
+
+  /// No description provided for @guideClassicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic design'**
+  String get guideClassicLabel;
+
+  /// No description provided for @guideDesignsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 design} other{{count} designs}}'**
+  String guideDesignsCount(int count);
+
   /// No description provided for @measureTitle.
   ///
   /// In en, this message translates to:

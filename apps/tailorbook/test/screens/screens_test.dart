@@ -8,6 +8,7 @@
 @Tags(['screens'])
 library;
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
@@ -292,6 +293,51 @@ void main() {
     await shot('17_shop_profile', AppRoutes.businessProfile);
     await shot('18_garment_new', AppRoutes.garmentNew);
     await shot('19_new_order_blank', AppRoutes.orderNew());
+
+    // Guide (bundled content; skipped until the content file exists).
+    final guideFile = File('assets/guide/guide_en.json');
+    if (guideFile.existsSync()) {
+      final guide = jsonDecode(guideFile.readAsStringSync()) as Map;
+      final lessons = (guide['lessons'] as List?) ?? const [];
+      final trends = (guide['trends'] as List?) ?? const [];
+      await shot('20_guide', AppRoutes.guide);
+      if (lessons.isNotEmpty) {
+        await shot(
+          '21_guide_lesson',
+          AppRoutes.guideLesson('${(lessons.first as Map)['id']}'),
+        );
+        await tester.drag(
+          find.byType(Scrollable).first,
+          const Offset(0, -1400),
+        );
+        await settle(tester);
+        await snap('21b_guide_lesson_steps');
+      }
+      final trend = trends.cast<Map<String, Object?>>().where(
+        (t) => t['kind'] != 'classic',
+      );
+      if (trend.isNotEmpty) {
+        await shot(
+          '22_guide_trend',
+          AppRoutes.guideTrend('${trend.first['id']}'),
+        );
+        await tester.drag(
+          find.byType(Scrollable).first,
+          const Offset(0, -1400),
+        );
+        await settle(tester);
+        await snap('22b_guide_trend_stitch');
+      }
+      final classic = trends.cast<Map<String, Object?>>().where(
+        (t) => t['kind'] == 'classic',
+      );
+      if (classic.isNotEmpty) {
+        await shot(
+          '23_guide_design',
+          AppRoutes.guideTrend('${classic.first['id']}'),
+        );
+      }
+    }
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));

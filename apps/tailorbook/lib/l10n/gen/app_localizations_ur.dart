@@ -1645,6 +1645,246 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get guideTitle => 'سیکھیں';
+
+  @override
+  String get guideSectionTitle => 'سیکھیں';
+
+  @override
+  String get guideMoreTitle => 'سیکھیں اور نئے ٹرینڈز';
+
+  @override
+  String get guideMoreHint => 'سلائی کے سبق اور اس سیزن میں کیا چل رہا ہے';
+
+  @override
+  String guideUpdated(String date) {
+    return 'اپ ڈیٹ: $date';
+  }
+
+  @override
+  String get guideOffline =>
+      'بغیر انٹرنیٹ چلتا ہے · نئے ٹرینڈز ایپ اپ ڈیٹ کے ساتھ آتے ہیں';
+
+  @override
+  String get guideSearchHint => 'سبق اور ٹرینڈز تلاش کریں';
+
+  @override
+  String get guideTabLessons => 'سبق';
+
+  @override
+  String get guideTabTrends => 'ٹرینڈز';
+
+  @override
+  String get guideTabSaved => 'محفوظ';
+
+  @override
+  String guideProgress(int done, int total) {
+    return '$total میں سے $done سبق مکمل';
+  }
+
+  @override
+  String get guideProgressHint =>
+      'طریقہ سیکھیں، مشق کریں، پھر مکمل کا نشان لگائیں';
+
+  @override
+  String get guideAllCategories => 'سب';
+
+  @override
+  String get guideLevelBeginner => 'آسان';
+
+  @override
+  String get guideLevelIntermediate => 'درمیانہ';
+
+  @override
+  String get guideLevelAdvanced => 'ماہر';
+
+  @override
+  String guideMinutes(int count) {
+    return '$count منٹ';
+  }
+
+  @override
+  String guideStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مراحل',
+      one: '1 مرحلہ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideTools => 'کیا چاہیے';
+
+  @override
+  String get guideStepsTitle => 'مرحلہ وار طریقہ';
+
+  @override
+  String guideStepLabel(int number) {
+    return 'مرحلہ $number';
+  }
+
+  @override
+  String get guideMistakes => 'عام غلطیاں';
+
+  @override
+  String get guideProTips => 'ماہرانہ مشورے';
+
+  @override
+  String get guideMarkDone => 'مکمل کا نشان لگائیں';
+
+  @override
+  String get guideDone => 'مکمل';
+
+  @override
+  String get guideDoneUndo => 'مکمل — واپس لینے کے لیے دبائیں';
+
+  @override
+  String get guideNextLesson => 'اگلا سبق';
+
+  @override
+  String get guideSave => 'محفوظ کریں';
+
+  @override
+  String get guideUnsave => 'محفوظ سے ہٹائیں';
+
+  @override
+  String get guideAudienceAll => 'سب کے لیے';
+
+  @override
+  String get guideAudienceMen => 'مرد';
+
+  @override
+  String get guideAudienceWomen => 'خواتین';
+
+  @override
+  String get guideAudienceKids => 'بچے';
+
+  @override
+  String get guideHeat1 => 'ابھرتا ہوا';
+
+  @override
+  String get guideHeat2 => 'مقبول';
+
+  @override
+  String get guideHeat3 => 'بہت مقبول';
+
+  @override
+  String get guideTrendLook => 'انداز';
+
+  @override
+  String get guideTrendMeasurements => 'کون سے ناپ لیں';
+
+  @override
+  String get guideTrendStitching => 'سلائی کا طریقہ';
+
+  @override
+  String get guideTrendFabrics => 'کپڑا';
+
+  @override
+  String get guideTrendColors => 'رنگ';
+
+  @override
+  String get guideTrendBusiness => 'کاروباری مشورہ';
+
+  @override
+  String get guideRelatedLessons => 'متعلقہ سبق';
+
+  @override
+  String get guideRelatedHint => 'اس انداز کے پیچھے بنیادی طریقہ';
+
+  @override
+  String get guideShare => 'شیئر کریں';
+
+  @override
+  String guideShareFooter(String shop) {
+    return '$shop کی طرف سے';
+  }
+
+  @override
+  String get guideEmpty => 'کچھ نہیں ملا';
+
+  @override
+  String get guideEmptyHint => 'کوئی اور لفظ آزمائیں یا فلٹر ہٹائیں';
+
+  @override
+  String get guideSavedEmpty => 'ابھی کچھ محفوظ نہیں';
+
+  @override
+  String get guideSavedEmptyHint =>
+      'کسی سبق یا ٹرینڈ پر بُک مارک دبائیں، وہ یہاں آ جائے گا';
+
+  @override
+  String get guideNotFound => 'یہ مواد دستیاب نہیں';
+
+  @override
+  String get guideUnavailable => 'گائیڈ نہیں کھل سکی';
+
+  @override
+  String get guideTipOfDay => 'آج کا مشورہ';
+
+  @override
+  String get guideSeasonTrends => 'سیزن کے ٹرینڈز';
+
+  @override
+  String get guideOpen => 'گائیڈ کھولیں';
+
+  @override
+  String get guideFor => 'کس کے لیے';
+
+  @override
+  String guideTrendsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ٹرینڈز',
+      one: '1 ٹرینڈ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String guideLessonsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سبق',
+      one: '1 سبق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideTabDesigns => 'ڈیزائن';
+
+  @override
+  String get guideDesignsHint => 'مشہور روایتی انداز اور ان کی سلائی';
+
+  @override
+  String get guideClassic1 => 'روایتی';
+
+  @override
+  String get guideClassic2 => 'مقبول';
+
+  @override
+  String get guideClassic3 => 'ہمیشہ کا پسندیدہ';
+
+  @override
+  String get guideClassicLabel => 'روایتی ڈیزائن';
+
+  @override
+  String guideDesignsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ڈیزائن',
+      one: '1 ڈیزائن',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get measureTitle => 'ناپ';
 
   @override

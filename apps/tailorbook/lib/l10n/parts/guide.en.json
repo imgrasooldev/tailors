@@ -1,0 +1,133 @@
+{
+  "guideTitle": "Learn",
+  "guideSectionTitle": "Learn",
+  "guideMoreTitle": "Learn & trends",
+  "guideMoreHint": "Stitching lessons and what's in this season",
+  "guideUpdated": "Updated {date}",
+  "@guideUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "guideOffline": "Works offline · new trends arrive with app updates",
+  "guideSearchHint": "Search lessons and trends",
+  "guideTabLessons": "Lessons",
+  "guideTabTrends": "Trends",
+  "guideTabSaved": "Saved",
+  "guideProgress": "{done} of {total} lessons done",
+  "@guideProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guideProgressHint": "Learn a technique, practise it, then mark it done",
+  "guideAllCategories": "All",
+  "guideLevelBeginner": "Beginner",
+  "guideLevelIntermediate": "Intermediate",
+  "guideLevelAdvanced": "Advanced",
+  "guideMinutes": "{count} min",
+  "@guideMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepCount": "{count, plural, =1{1 step} other{{count} steps}}",
+  "@guideStepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideTools": "What you need",
+  "guideStepsTitle": "Step by step",
+  "guideStepLabel": "Step {number}",
+  "@guideStepLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "guideMistakes": "Common mistakes",
+  "guideProTips": "Pro tips",
+  "guideMarkDone": "Mark as done",
+  "guideDone": "Done",
+  "guideDoneUndo": "Done — tap to undo",
+  "guideNextLesson": "Next lesson",
+  "guideSave": "Save",
+  "guideUnsave": "Remove from saved",
+  "guideAudienceAll": "Everyone",
+  "guideAudienceMen": "Men",
+  "guideAudienceWomen": "Women",
+  "guideAudienceKids": "Kids",
+  "guideHeat1": "Rising",
+  "guideHeat2": "Popular",
+  "guideHeat3": "Very hot",
+  "guideTrendLook": "The look",
+  "guideTrendMeasurements": "Measurements to take",
+  "guideTrendStitching": "How to stitch it",
+  "guideTrendFabrics": "Fabrics",
+  "guideTrendColors": "Colours",
+  "guideTrendBusiness": "Business tip",
+  "guideRelatedLessons": "Related lessons",
+  "guideRelatedHint": "The base technique behind this look",
+  "guideShare": "Share",
+  "guideShareFooter": "From {shop}",
+  "@guideShareFooter": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "guideEmpty": "Nothing matches",
+  "guideEmptyHint": "Try another word or clear the filter",
+  "guideSavedEmpty": "Nothing saved yet",
+  "guideSavedEmptyHint": "Tap the bookmark on a lesson or trend to keep it here",
+  "guideNotFound": "This guide item is not available",
+  "guideUnavailable": "The guide could not be loaded",
+  "guideTipOfDay": "Tip of the day",
+  "guideSeasonTrends": "Season trends",
+  "guideOpen": "Open guide",
+  "guideFor": "For",
+  "guideTrendsCount": "{count, plural, =1{1 trend} other{{count} trends}}",
+  "@guideTrendsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideLessonsCount": "{count, plural, =1{1 lesson} other{{count} lessons}}",
+  "@guideLessonsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideTabDesigns": "Designs",
+  "guideDesignsHint": "Classic styles and how to stitch them",
+  "guideClassic1": "Classic",
+  "guideClassic2": "Popular",
+  "guideClassic3": "All-time favourite",
+  "guideClassicLabel": "Classic design",
+  "guideDesignsCount": "{count, plural, =1{1 design} other{{count} designs}}",
+  "@guideDesignsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

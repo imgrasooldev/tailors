@@ -13,6 +13,7 @@ import '../../../../l10n/l10n.dart';
 import '../cubit/dashboard_cubit.dart';
 import '../cubit/dashboard_summary.dart';
 import '../widgets/dashboard_order_card.dart';
+import '../widgets/guide_teaser_card.dart';
 import '../widgets/pipeline_bar.dart';
 import '../widgets/weekly_chart.dart';
 
@@ -113,6 +114,8 @@ class _DashboardBody extends StatelessWidget {
                         Space.gapSm,
                       ],
                     ],
+                    Space.gapMd,
+                    const GuideTeaserCard(),
                     SectionHeader(
                       l10n.dashboardPipelineTitle,
                       action: l10n.navWorkshop,

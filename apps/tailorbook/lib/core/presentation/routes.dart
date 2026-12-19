@@ -69,6 +69,13 @@ abstract final class AppRoutes {
   /// Import customers (and measurements) from a CSV / Excel register.
   static const importRegister = '/settings/import';
 
+  // Guide: stitching lessons and season trends (bundled, offline)
+  static const guide = '/guide';
+  static const guideLessonPattern = '/guide/lesson/:id';
+  static const guideTrendPattern = '/guide/trend/:id';
+  static String guideLesson(String id) => '/guide/lesson/$id';
+  static String guideTrend(String id) => '/guide/trend/$id';
+
   // Karigars (workers paid per piece)
   static const workers = '/workers';
   static const workerNew = '/workers/new';
