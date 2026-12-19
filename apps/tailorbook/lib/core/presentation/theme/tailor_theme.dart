@@ -82,7 +82,10 @@ abstract final class TailorTheme {
         backgroundColor: colors.surfaceContainer,
         indicatorColor: colors.primaryContainer,
         elevation: 0,
-        labelTextStyle: WidgetStatePropertyAll(text.labelMedium),
+        // Five tabs on a 360 dp phone: keep labels on one line.
+        labelTextStyle: WidgetStatePropertyAll(
+          text.labelMedium?.copyWith(fontSize: 12, letterSpacing: 0),
+        ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: colors.primary,

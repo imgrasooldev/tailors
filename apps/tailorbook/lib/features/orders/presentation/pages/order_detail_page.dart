@@ -628,6 +628,7 @@ class _ActionBar extends StatelessWidget {
             children: [
               if (order.balance > 0) ...[
                 Expanded(
+                  flex: 2,
                   child: AppButton.secondary(
                     label: l10n.paymentReceive,
                     icon: Icons.payments_outlined,
@@ -639,6 +640,7 @@ class _ActionBar extends StatelessWidget {
                 Space.gapSm,
               ],
               Expanded(
+                flex: 3,
                 child: AppButton(
                   label: l10n.orderMarkDelivered,
                   icon: Icons.local_shipping_outlined,

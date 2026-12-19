@@ -175,8 +175,8 @@ void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
   testWidgets('screens', (tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
-    tester.view.devicePixelRatio = 2.625;
+    tester.view.physicalSize = const Size(1080, 2436);
+    tester.view.devicePixelRatio = 3; // 360 dp wide, like a TECNO CL6
     addTearDown(tester.view.reset);
     TailorTheme.splashOverride = InkRipple.splashFactory;
     // flutter_test draws elevation as a hard black outline unless real

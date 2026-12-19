@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -59,7 +60,13 @@ class _DashboardBody extends StatelessWidget {
 
     return CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(child: _Hero(now: now)),
+        SliverToBoxAdapter(
+          // The hero is dark navy in both themes: white status bar icons.
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.light,
+            child: _Hero(now: now),
+          ),
+        ),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(
             Space.md,
@@ -496,7 +503,7 @@ class _MoneyCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       label,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: context.text.labelMedium?.copyWith(
                         color: context.colors.onSurfaceVariant,
