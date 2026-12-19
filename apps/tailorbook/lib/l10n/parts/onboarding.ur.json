@@ -22,5 +22,9 @@
   "setupRegionSection": "ملک اور پیمائش",
   "setupCountrySearch": "ملک یا کرنسی تلاش کریں",
   "setupUnit": "ناپ کی اکائی",
-  "setupSubmit": "میری دکان کھولیں"
+  "setupSubmit": "میری دکان کھولیں",
+  "setupShopSectionHint": "آپ کی انوائس پر چھپتا ہے",
+  "setupContactSectionHint": "تاکہ گاہک آپ سے رابطہ کر سکیں",
+  "setupRegionSectionHint": "رقم اور ناپ کا انداز",
+  "setupCountry": "ملک"
 }

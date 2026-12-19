@@ -119,5 +119,17 @@
   "importColPhone": "فون",
   "importColWhatsApp": "واٹس ایپ",
   "importColAddress": "پتہ",
-  "importColNotes": "نوٹس"
+  "importColNotes": "نوٹس",
+  "businessShopSectionHint": "انوائس اور پیغامات پر چھپتا ہے",
+  "businessContactSectionHint": "گاہک یہ ہر انوائس پر دیکھتے ہیں",
+  "businessRegionSectionHint": "رقم اور ناپ کا انداز",
+  "businessOrdersSectionHint": "نمبر، ڈیلیوری کا وقت اور چارجز",
+  "businessInvoiceSectionHint": "ہر انوائس کے نیچے دکھائی دیتا ہے",
+  "businessCountry": "ملک",
+  "businessUnit": "ناپ کی اکائی",
+  "garmentDetailsHint": "آرڈر بُک کرتے وقت ایسے نظر آئے گا",
+  "garmentPricingHint": "اس کپڑے کا آپ کا عام ریٹ",
+  "garmentFieldsHint": "اس کپڑے کے لیے آپ کیا ناپتے ہیں",
+  "garmentStylesHint": "ہر پیس پر ڈیزائن کے انتخاب",
+  "garmentNameHint": "مثلاً شیروانی"
 }

@@ -135,5 +135,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "customerSectionContactHint": "For calls, WhatsApp updates and reminders",
+  "customerSectionPersonalHint": "Helps you greet them and remember what they like",
+  "customerNotesSectionHint": "Only you can see these",
+  "customerPhoneHint": "0300 1234567",
+  "customerNameHint": "e.g. Muhammad Usman"
 }

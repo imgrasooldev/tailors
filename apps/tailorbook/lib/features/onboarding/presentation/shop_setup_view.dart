@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/domain/entities/business_profile.dart';
 import '../../../core/presentation/labels.dart';
 import '../../../core/presentation/theme/tailor_theme.dart';
+import '../../../core/presentation/widgets/form_widgets.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/presentation/failure_message.dart';
 import 'onboarding_page.dart';
@@ -98,112 +99,125 @@ class _SetupFormState extends State<_SetupForm> {
                   ),
                   Space.gapMd,
                   const _GuestBanner(),
-                  _Group(title: l10n.setupShopSection),
-                  TextField(
-                    key: const Key('setup-name'),
-                    controller: _name,
-                    textCapitalization: TextCapitalization.words,
-                    textInputAction: TextInputAction.next,
-                    onChanged: cubit.nameChanged,
-                    decoration: InputDecoration(
-                      labelText: l10n.setupShopName,
-                      hintText: l10n.setupShopNameHint,
-                      prefixIcon: const Icon(Icons.storefront_outlined),
-                      errorText: _error('name'),
-                    ),
-                  ),
                   Space.gapMd,
-                  TextField(
-                    controller: _owner,
-                    textCapitalization: TextCapitalization.words,
-                    textInputAction: TextInputAction.next,
-                    onChanged: cubit.ownerChanged,
-                    decoration: InputDecoration(
-                      labelText: l10n.setupOwnerName,
-                      prefixIcon: const Icon(Icons.person_outline),
-                    ),
-                  ),
-                  _Group(title: l10n.setupContactSection),
-                  TextField(
-                    controller: _phone,
-                    keyboardType: TextInputType.phone,
-                    textInputAction: TextInputAction.next,
-                    onChanged: cubit.phoneChanged,
-                    decoration: InputDecoration(
-                      labelText: l10n.setupPhone,
-                      prefixIcon: const Icon(Icons.call_outlined),
-                      errorText: _error('phone'),
-                    ),
-                  ),
-                  Space.gapMd,
-                  TextField(
-                    controller: _whatsapp,
-                    keyboardType: TextInputType.phone,
-                    textInputAction: TextInputAction.next,
-                    onChanged: cubit.whatsappChanged,
-                    decoration: InputDecoration(
-                      labelText: l10n.setupWhatsApp,
-                      prefixIcon: const Icon(Icons.chat_outlined),
-                      errorText: _error('whatsapp'),
-                    ),
-                  ),
-                  Space.gapMd,
-                  TextField(
-                    controller: _address,
-                    minLines: 1,
-                    maxLines: 3,
-                    textCapitalization: TextCapitalization.sentences,
-                    onChanged: cubit.addressChanged,
-                    decoration: InputDecoration(
-                      labelText: l10n.setupAddress,
-                      prefixIcon: const Icon(Icons.place_outlined),
-                    ),
-                  ),
-                  _Group(title: l10n.setupRegionSection),
-                  Card(
-                    child: ListTile(
-                      leading: const Icon(Icons.flag_outlined),
-                      title: Text(state.country.name),
-                      subtitle: Text(
-                        '${state.country.currencyCode} · '
-                        '${state.country.currencySymbol}',
+                  FormSection(
+                    icon: Icons.storefront_outlined,
+                    title: l10n.setupShopSection,
+                    subtitle: l10n.setupShopSectionHint,
+                    children: [
+                      TextField(
+                        key: const Key('setup-name'),
+                        controller: _name,
+                        textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
+                        onChanged: cubit.nameChanged,
+                        decoration: InputDecoration(
+                          labelText: l10n.setupShopName,
+                          hintText: l10n.setupShopNameHint,
+                          prefixIcon: const Icon(Icons.storefront_outlined),
+                          errorText: _error('name'),
+                        ),
                       ),
-                      trailing: const Icon(Icons.expand_more),
-                      onTap: () async {
-                        final picked = await pickCountry(
-                          context,
-                          state.country,
-                        );
-                        if (picked != null) cubit.countryChanged(picked);
-                      },
-                    ),
+                      TextField(
+                        controller: _owner,
+                        textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
+                        onChanged: cubit.ownerChanged,
+                        decoration: InputDecoration(
+                          labelText: l10n.setupOwnerName,
+                          prefixIcon: const Icon(Icons.person_outline),
+                        ),
+                      ),
+                    ],
                   ),
                   Space.gapMd,
-                  Text(l10n.setupUnit, style: context.text.bodyMedium),
-                  Space.gapSm,
-                  SegmentedButton<MeasurementUnit>(
-                    showSelectedIcon: false,
-                    segments: [
-                      for (final u in MeasurementUnit.values)
-                        ButtonSegment(value: u, label: Text(l10n.unit(u))),
+                  FormSection(
+                    icon: Icons.contact_phone_outlined,
+                    title: l10n.setupContactSection,
+                    subtitle: l10n.setupContactSectionHint,
+                    children: [
+                      TextField(
+                        controller: _phone,
+                        keyboardType: TextInputType.phone,
+                        textInputAction: TextInputAction.next,
+                        onChanged: cubit.phoneChanged,
+                        decoration: InputDecoration(
+                          labelText: l10n.setupPhone,
+                          prefixIcon: const Icon(Icons.call_outlined),
+                          errorText: _error('phone'),
+                        ),
+                      ),
+                      TextField(
+                        controller: _whatsapp,
+                        keyboardType: TextInputType.phone,
+                        textInputAction: TextInputAction.next,
+                        onChanged: cubit.whatsappChanged,
+                        decoration: InputDecoration(
+                          labelText: l10n.setupWhatsApp,
+                          prefixIcon: const Icon(Icons.chat_outlined),
+                          errorText: _error('whatsapp'),
+                        ),
+                      ),
+                      TextField(
+                        controller: _address,
+                        minLines: 1,
+                        maxLines: 3,
+                        textCapitalization: TextCapitalization.sentences,
+                        onChanged: cubit.addressChanged,
+                        decoration: InputDecoration(
+                          labelText: l10n.setupAddress,
+                          prefixIcon: const Icon(Icons.place_outlined),
+                        ),
+                      ),
                     ],
-                    selected: {state.unit},
-                    onSelectionChanged: (s) => cubit.unitChanged(s.single),
                   ),
-                  if (widget.onLanguageChanged case final setLocale?) ...[
-                    Space.gapMd,
-                    Text(l10n.settingsLanguage, style: context.text.bodyMedium),
-                    Space.gapSm,
-                    SegmentedButton<String>(
-                      showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(value: 'en', label: Text('English')),
-                        ButtonSegment(value: 'ur', label: Text('اردو')),
+                  Space.gapMd,
+                  FormSection(
+                    icon: Icons.public,
+                    title: l10n.setupRegionSection,
+                    subtitle: l10n.setupRegionSectionHint,
+                    gap: Space.sm + Space.xs,
+                    children: [
+                      FormPickerRow(
+                        icon: Icons.flag_outlined,
+                        label: l10n.setupCountry,
+                        value:
+                            '${state.country.name} · '
+                            '${state.country.currencyCode} '
+                            '(${state.country.currencySymbol})',
+                        onTap: () async {
+                          final picked = await pickCountry(
+                            context,
+                            state.country,
+                          );
+                          if (picked != null) cubit.countryChanged(picked);
+                        },
+                      ),
+                      _FieldLabel(l10n.setupUnit),
+                      SegmentedButton<MeasurementUnit>(
+                        showSelectedIcon: false,
+                        segments: [
+                          for (final u in MeasurementUnit.values)
+                            ButtonSegment(value: u, label: Text(l10n.unit(u))),
+                        ],
+                        selected: {state.unit},
+                        onSelectionChanged: (s) => cubit.unitChanged(s.single),
+                      ),
+                      if (widget.onLanguageChanged case final setLocale?) ...[
+                        _FieldLabel(l10n.settingsLanguage),
+                        SegmentedButton<String>(
+                          showSelectedIcon: false,
+                          segments: const [
+                            ButtonSegment(value: 'en', label: Text('English')),
+                            ButtonSegment(value: 'ur', label: Text('اردو')),
+                          ],
+                          selected: {if (language == 'ur') 'ur' else 'en'},
+                          onSelectionChanged: (s) =>
+                              setLocale(Locale(s.single)),
+                        ),
                       ],
-                      selected: {if (language == 'ur') 'ur' else 'en'},
-                      onSelectionChanged: (s) => setLocale(Locale(s.single)),
-                    ),
-                  ],
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -265,17 +279,20 @@ class _GuestBanner extends StatelessWidget {
   }
 }
 
-class _Group extends StatelessWidget {
-  const new({required this.title});
+class _FieldLabel extends StatelessWidget {
+  const new(this.text);
 
-  final String title;
+  final String text;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: Space.lg, bottom: Space.sm),
+    padding: const EdgeInsetsDirectional.only(start: Space.xs, top: Space.xs),
     child: Text(
-      title,
-      style: context.text.titleSmall?.copyWith(color: context.colors.primary),
+      text,
+      style: context.text.bodyMedium?.copyWith(
+        color: context.colors.onSurfaceVariant,
+        fontWeight: FontWeight.w600,
+      ),
     ),
   );
 }

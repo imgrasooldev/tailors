@@ -12,6 +12,7 @@ import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/routes.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
 import '../../../../core/presentation/theme/tailor_theme.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../core/presentation/widgets/garment_picker.dart';
 import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
@@ -150,18 +151,32 @@ class _EditorBody extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
             Space.md,
-            Space.xs,
+            Space.sm,
             Space.md,
             Space.xxl,
           ),
           children: [
-            _StepTitle(number: 1, title: l10n.orderStepCustomer),
-            _CustomerSection(state: state, customers: customers),
-            _StepTitle(number: 2, title: l10n.orderStepPieces),
-            _PiecesSection(state: state),
-            _StepTitle(number: 3, title: l10n.orderStepDates),
+            FormSection(
+              icon: Icons.person_outline,
+              title: l10n.orderStepCustomer,
+              subtitle: l10n.orderStepCustomerHint,
+              children: [_CustomerField(state: state, customers: customers)],
+            ),
+            Space.gapMd,
+            FormSection(
+              icon: Icons.checkroom_outlined,
+              title: l10n.orderStepPieces,
+              subtitle: l10n.orderStepPiecesHint,
+              trailing: draft.items.isEmpty
+                  ? null
+                  : _CountBadge(
+                      count: draft.items.fold(0, (n, i) => n + i.quantity),
+                    ),
+              children: [_PiecesSection(state: state)],
+            ),
+            Space.gapMd,
             _DatesSection(draft: draft, error: state.fieldErrors['dueAt']),
-            _StepTitle(number: 4, title: l10n.orderStepPayment),
+            Space.gapMd,
             _MoneySection(draft: draft, error: state.fieldErrors['amounts']),
             Space.gapMd,
             TotalsCard(
@@ -175,34 +190,48 @@ class _EditorBody extends StatelessWidget {
   }
 }
 
-class _StepTitle extends StatelessWidget {
-  const new({required this.number, required this.title});
+class _CountBadge extends StatelessWidget {
+  const new({required this.count});
 
-  final int number;
-  final String title;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    decoration: BoxDecoration(
+      color: context.colors.primaryContainer,
+      borderRadius: BorderRadius.circular(99),
+    ),
+    child: Text(
+      '$count',
+      style: context.text.labelLarge?.copyWith(
+        color: context.colors.onPrimaryContainer,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
+}
+
+/// A small error line under a field-like row.
+class _FieldError extends StatelessWidget {
+  const new(this.message);
+
+  final String message;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: Space.lg, bottom: Space.sm),
+    padding: const EdgeInsetsDirectional.only(start: Space.md, top: Space.xs),
     child: Row(
       children: [
-        CircleAvatar(
-          radius: 12,
-          backgroundColor: context.colors.primary,
-          foregroundColor: context.colors.onPrimary,
+        Icon(Icons.error_outline, size: 16, color: context.colors.error),
+        const SizedBox(width: Space.xs),
+        Expanded(
           child: Text(
-            '$number',
-            style: context.text.labelMedium?.copyWith(
-              color: context.colors.onPrimary,
-              fontWeight: FontWeight.w700,
+            message,
+            style: context.text.bodySmall?.copyWith(
+              color: context.colors.error,
+              fontWeight: FontWeight.w500,
             ),
-          ),
-        ),
-        Space.gapSm,
-        Text(
-          title,
-          style: context.text.titleMedium?.copyWith(
-            fontWeight: FontWeight.w700,
           ),
         ),
       ],
@@ -210,7 +239,7 @@ class _StepTitle extends StatelessWidget {
   );
 }
 
-class _CustomerSection extends StatelessWidget {
+class _CustomerField extends StatelessWidget {
   const new({required this.state, required this.customers});
 
   final OrderEditorState state;
@@ -225,49 +254,103 @@ class _CustomerSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final c = context.colors;
     final customer = state.customer;
     final missing = state.fieldErrors.containsKey('customer');
     if (customer == null) {
-      return Card(
-        color: missing ? context.colors.errorContainer : null,
-        child: ListTile(
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: Space.md,
-            vertical: Space.sm,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FieldShell(
+            selected: missing,
+            onTap: () => _pick(context),
+            child: Padding(
+              padding: const EdgeInsets.all(Space.sm + Space.xxs),
+              child: Row(
+                children: [
+                  FormIconBadge(
+                    Icons.person_search_outlined,
+                    size: 44,
+                    color: missing ? c.error : c.primary,
+                  ),
+                  Space.gapMd,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.orderPickCustomer,
+                          style: context.text.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: c.primary,
+                          ),
+                        ),
+                        Text(
+                          l10n.orderPickCustomerHint,
+                          style: context.text.bodySmall?.copyWith(
+                            color: c.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: c.onSurfaceVariant),
+                ],
+              ),
+            ),
           ),
-          leading: CircleAvatar(
-            backgroundColor: context.colors.primaryContainer,
-            child: Icon(Icons.person_add_alt_1, color: context.colors.primary),
-          ),
-          title: Text(l10n.orderPickCustomer),
-          subtitle: Text(
-            missing ? l10n.orderCustomerRequired : l10n.orderPickCustomerHint,
-          ),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => _pick(context),
-        ),
+          if (missing) _FieldError(l10n.orderCustomerRequired),
+        ],
       );
     }
-    return Card(
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: Space.md,
-          vertical: Space.xs,
+    final contact = [
+      customer.code,
+      customer.contactNumber,
+    ].where((s) => s.isNotEmpty).join(' · ');
+    return FieldShell(
+      onTap: state.isNew ? () => _pick(context) : null,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          Space.sm + Space.xxs,
+          Space.sm + Space.xxs,
+          Space.xs,
+          Space.sm + Space.xxs,
         ),
-        leading: CustomerAvatar(name: customer.name, isVip: customer.isVip),
-        title: Text(customer.name, style: context.text.titleMedium),
-        subtitle: Text(
-          [
-            customer.code,
-            customer.contactNumber,
-          ].where((s) => s.isNotEmpty).join(' · '),
-        ),
-        trailing: state.isNew
-            ? TextButton(
+        child: Row(
+          children: [
+            CustomerAvatar(name: customer.name, isVip: customer.isVip),
+            Space.gapMd,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    customer.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (contact.isNotEmpty)
+                    Text(
+                      contact,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.bodySmall?.copyWith(
+                        color: c.onSurfaceVariant,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (state.isNew)
+              TextButton(
                 onPressed: () => _pick(context),
                 child: Text(l10n.orderChange),
-              )
-            : null,
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -338,6 +421,7 @@ class _PiecesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final c = context.colors;
     final items = state.draft.items;
     final missing = state.fieldErrors.containsKey('items');
     return Column(
@@ -356,27 +440,23 @@ class _PiecesSection extends StatelessWidget {
         ],
         OutlinedButton.icon(
           style: OutlinedButton.styleFrom(
-            minimumSize: const Size.fromHeight(56),
+            minimumSize: const Size.fromHeight(52),
+            backgroundColor: c.primary.withValues(alpha: 0.05),
+            foregroundColor: missing ? c.error : c.primary,
             side: BorderSide(
-              color: missing ? context.colors.error : context.colors.outline,
+              color: missing ? c.error : c.primary.withValues(alpha: 0.45),
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
             ),
           ),
           onPressed: () => _add(context),
-          icon: const Icon(Icons.add),
+          icon: const Icon(Icons.add_circle_outline),
           label: Text(
             items.isEmpty ? l10n.orderAddFirstPiece : l10n.orderAddPiece,
           ),
         ),
-        if (missing)
-          Padding(
-            padding: const EdgeInsets.only(top: Space.xs),
-            child: Text(
-              l10n.orderItemsRequired,
-              style: context.text.bodySmall?.copyWith(
-                color: context.colors.error,
-              ),
-            ),
-          ),
+        if (missing) _FieldError(l10n.orderItemsRequired),
       ],
     );
   }
@@ -405,65 +485,67 @@ class _PieceCard extends StatelessWidget {
         l10n.orderPieceStylesCount(item.styles.length),
       l10n.fabric(item.fabricSource),
     ].join(' · ');
-    return Card(
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            Space.md,
-            Space.sm + Space.xs,
-            Space.xs,
-            Space.sm + Space.xs,
-          ),
-          child: Row(
-            children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: context.colors.primaryContainer,
-                  borderRadius: Corners.mdBorder,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.sm),
-                  child: Icon(
-                    TailorIcons.category(
-                      garment?.category ?? GarmentCategory.custom,
+    return FieldShell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          Space.sm + Space.xxs,
+          Space.sm,
+          0,
+          Space.sm,
+        ),
+        child: Row(
+          children: [
+            FormIconBadge(
+              TailorIcons.category(garment?.category ?? GarmentCategory.custom),
+              size: 44,
+            ),
+            Space.gapMd,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${item.garmentName}  ×${item.quantity}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
                     ),
-                    color: context.colors.onPrimaryContainer,
                   ),
-                ),
-              ),
-              Space.gapMd,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${item.garmentName}  ×${item.quantity}',
-                      style: context.text.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                  const SizedBox(height: 2),
+                  Text(
+                    details,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.bodySmall?.copyWith(
+                      color: item.measurements.isEmpty
+                          ? context.palette.warning
+                          : context.colors.onSurfaceVariant,
                     ),
-                    Text(
-                      details,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.text.bodySmall?.copyWith(
-                        color: item.measurements.isEmpty
-                            ? context.palette.warning
-                            : context.colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              Text(shop.money(item.total), style: context.text.titleSmall),
-              IconButton(
-                tooltip: l10n.orderRemovePiece,
-                icon: const Icon(Icons.close),
-                onPressed: onRemove,
+            ),
+            Space.gapSm,
+            Text(
+              shop.money(item.total),
+              style: context.text.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
-            ],
-          ),
+            ),
+            IconButton(
+              tooltip: l10n.orderRemovePiece,
+              visualDensity: VisualDensity.compact,
+              icon: Icon(
+                Icons.close,
+                size: 20,
+                color: context.colors.onSurfaceVariant,
+              ),
+              onPressed: onRemove,
+            ),
+          ],
         ),
       ),
     );
@@ -500,144 +582,151 @@ class _DatesSection extends StatelessWidget {
     final booked = draft.bookedAt.toLocal();
     DateTime plus(int days) =>
         DateTime(booked.year, booked.month, booked.day + days, 18).toUtc();
+    const calendar = Icon(Icons.edit_calendar_outlined);
 
-    Widget dateTile({
-      required IconData icon,
-      required String label,
-      required String value,
-      required VoidCallback onTap,
-      Widget? trailing,
-      bool isError = false,
-    }) => ListTile(
-      leading: Icon(icon, color: isError ? context.colors.error : null),
-      title: Text(label),
-      subtitle: Text(
-        value,
-        style: isError ? TextStyle(color: context.colors.error) : null,
-      ),
-      trailing: trailing ?? const Icon(Icons.edit_calendar_outlined),
-      onTap: onTap,
-    );
-
-    return Card(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          dateTile(
-            icon: Icons.event_available,
-            label: l10n.orderDueDate,
-            value: shop.weekdayDate(draft.dueAt),
-            isError: error != null,
-            onTap: () async {
-              final d = await _pickDate(context, draft.dueAt);
-              if (d != null) bloc.add(OrderEditorDatesChanged(dueAt: d));
-            },
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.md, Space.sm),
-            child: Wrap(
-              spacing: Space.sm,
-              children: [
-                for (final days in const [3, 7, 10, 14])
-                  ChoiceChip(
-                    label: Text(l10n.orderDueInDays(days)),
-                    selected: daysUntil(draft.dueAt, draft.bookedAt) == days,
-                    onSelected: (_) =>
-                        bloc.add(OrderEditorDatesChanged(dueAt: plus(days))),
-                  ),
-              ],
-            ),
-          ),
-          _DayLoadHint(dueAt: draft.dueAt),
-          if (error != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                Space.md,
-                0,
-                Space.md,
-                Space.sm,
-              ),
-              child: Text(
-                l10n.orderDueBeforeBooking,
-                style: context.text.bodySmall?.copyWith(
-                  color: context.colors.error,
+    return FormSection(
+      icon: Icons.event_outlined,
+      title: l10n.orderStepDates,
+      subtitle: l10n.orderStepDatesHint,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FieldShell(
+              selected: error != null,
+              onTap: () async {
+                final d = await _pickDate(context, draft.dueAt);
+                if (d != null) bloc.add(OrderEditorDatesChanged(dueAt: d));
+              },
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.event_available,
+                      color: error != null
+                          ? context.colors.error
+                          : context.colors.primary,
+                    ),
+                    Space.gapMd,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.orderDueDate,
+                            style: context.text.bodyMedium?.copyWith(
+                              color: context.colors.onSurfaceVariant,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            shop.weekdayDate(draft.dueAt),
+                            style: context.text.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: error != null
+                                  ? context.colors.error
+                                  : null,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.edit_calendar_outlined,
+                      color: context.colors.onSurfaceVariant,
+                    ),
+                  ],
                 ),
               ),
             ),
-          const Divider(),
-          dateTile(
-            icon: Icons.accessibility_new,
-            label: l10n.orderTrialDate,
-            value: draft.trialAt == null
-                ? l10n.orderTrialNone
-                : shop.weekdayDate(draft.trialAt!),
-            trailing: draft.trialAt == null
-                ? null
-                : IconButton(
-                    tooltip: l10n.actionClear,
-                    icon: const Icon(Icons.close),
-                    onPressed: () => bloc.add(
-                      const OrderEditorDatesChanged(clearTrial: true),
+            if (error != null) _FieldError(l10n.orderDueBeforeBooking),
+            const SizedBox(height: Space.sm),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final days in const [3, 7, 10, 14])
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: Space.sm),
+                      child: ChoiceChip(
+                        label: Text(l10n.orderDueInDays(days)),
+                        selected:
+                            daysUntil(draft.dueAt, draft.bookedAt) == days,
+                        onSelected: (_) => bloc.add(
+                          OrderEditorDatesChanged(dueAt: plus(days)),
+                        ),
+                      ),
                     ),
-                  ),
-            onTap: () async {
-              final d = await _pickDate(context, draft.trialAt ?? plus(3));
-              if (d != null) bloc.add(OrderEditorDatesChanged(trialAt: d));
+                ],
+              ),
+            ),
+            const SizedBox(height: Space.sm),
+            _DayLoadHint(dueAt: draft.dueAt),
+          ],
+        ),
+        FormPickerRow(
+          icon: Icons.accessibility_new,
+          label: l10n.orderTrialDate,
+          value: draft.trialAt == null
+              ? l10n.orderTrialNone
+              : shop.weekdayDate(draft.trialAt!),
+          placeholder: draft.trialAt == null,
+          trailing: draft.trialAt == null
+              ? calendar
+              : IconButton(
+                  tooltip: l10n.actionClear,
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.close),
+                  onPressed: () =>
+                      bloc.add(const OrderEditorDatesChanged(clearTrial: true)),
+                ),
+          onTap: () async {
+            final d = await _pickDate(context, draft.trialAt ?? plus(3));
+            if (d != null) bloc.add(OrderEditorDatesChanged(trialAt: d));
+          },
+        ),
+        FormPickerRow(
+          icon: Icons.edit_note,
+          label: l10n.orderBookedOn,
+          value: shop.date(draft.bookedAt),
+          trailing: calendar,
+          onTap: () async {
+            final d = await _pickDate(context, draft.bookedAt);
+            if (d != null) bloc.add(OrderEditorDatesChanged(bookedAt: d));
+          },
+        ),
+        FormSwitchRow(
+          icon: Icons.bolt,
+          title: l10n.orderExpress,
+          subtitle: expressPercent > 0
+              ? '${l10n.orderExpressHint} · '
+                    '${l10n.orderExpressAuto(expressPercent)}'
+              : l10n.orderExpressHint,
+          value: draft.isExpress,
+          onChanged: (v) => bloc.add(OrderEditorTermsChanged(isExpress: v)),
+        ),
+        // A surcharge the tailor typed stays visible even without express,
+        // so no charge is ever hidden.
+        if (draft.isExpress || draft.surcharge > 0)
+          MoneyField(
+            key: const Key('order-surcharge'),
+            label: surchargeIsAuto
+                ? '${l10n.orderSurcharge} · '
+                      '${l10n.orderExpressAuto(expressPercent)}'
+                : l10n.orderSurcharge,
+            helperText: surchargeIsAuto ? l10n.orderExpressAutoHint : null,
+            value: draft.surcharge,
+            textInputAction: TextInputAction.next,
+            onChanged: (v) {
+              // The field echoes outside changes back; only a real edit
+              // takes the surcharge over.
+              if (v != draft.surcharge) {
+                bloc.add(OrderEditorTermsChanged(surcharge: v));
+              }
             },
           ),
-          const Divider(),
-          dateTile(
-            icon: Icons.edit_note,
-            label: l10n.orderBookedOn,
-            value: shop.date(draft.bookedAt),
-            onTap: () async {
-              final d = await _pickDate(context, draft.bookedAt);
-              if (d != null) bloc.add(OrderEditorDatesChanged(bookedAt: d));
-            },
-          ),
-          const Divider(),
-          SwitchListTile(
-            secondary: Icon(Icons.bolt, color: context.palette.warning),
-            title: Text(l10n.orderExpress),
-            subtitle: Text(l10n.orderExpressHint),
-            value: draft.isExpress,
-            onChanged: (v) => bloc.add(OrderEditorTermsChanged(isExpress: v)),
-          ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 200),
-            // A surcharge the tailor typed stays visible even without
-            // express, so no charge is ever hidden.
-            child: draft.isExpress || draft.surcharge > 0
-                ? Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      Space.md,
-                      0,
-                      Space.md,
-                      Space.md,
-                    ),
-                    child: MoneyField(
-                      key: const Key('order-surcharge'),
-                      label: surchargeIsAuto
-                          ? '${l10n.orderSurcharge} · '
-                                '${l10n.orderExpressAuto(expressPercent)}'
-                          : l10n.orderSurcharge,
-                      helperText: surchargeIsAuto
-                          ? l10n.orderExpressAutoHint
-                          : null,
-                      value: draft.surcharge,
-                      onChanged: (v) {
-                        // The field echoes outside changes back; only a
-                        // real edit takes the surcharge over.
-                        if (v != draft.surcharge) {
-                          bloc.add(OrderEditorTermsChanged(surcharge: v));
-                        }
-                      },
-                    ),
-                  )
-                : const SizedBox(width: double.infinity),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -673,56 +762,74 @@ class _MoneySectionState extends State<_MoneySection> {
     final l10n = context.l10n;
     final bloc = context.read<OrderEditorBloc>();
     final draft = widget.draft;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Space.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return FormSection(
+      icon: Icons.payments_outlined,
+      title: l10n.orderStepPayment,
+      subtitle: l10n.orderStepPaymentHint,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: MoneyField(
-                    label: l10n.orderDiscount,
-                    value: draft.discount,
-                    errorText: widget.error != null
-                        ? l10n.orderAmountInvalid
-                        : null,
-                    onChanged: (v) =>
-                        bloc.add(OrderEditorTermsChanged(discount: v)),
+            Expanded(
+              flex: 3,
+              child: MoneyField(
+                label: l10n.orderDiscount,
+                value: draft.discount,
+                textInputAction: TextInputAction.next,
+                errorText: widget.error != null
+                    ? l10n.orderAmountInvalid
+                    : null,
+                onChanged: (v) =>
+                    bloc.add(OrderEditorTermsChanged(discount: v)),
+              ),
+            ),
+            Space.gapSm,
+            Expanded(
+              flex: 2,
+              child: TextField(
+                controller: _tax,
+                textInputAction: TextInputAction.next,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                style: context.text.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+                onChanged: (t) => bloc.add(
+                  OrderEditorTermsChanged(
+                    taxPercent: (double.tryParse(t.replaceAll(',', '.')) ?? 0)
+                        .clamp(0, 100),
                   ),
                 ),
-                Space.gapMd,
-                Expanded(
-                  flex: 2,
-                  child: TextField(
-                    controller: _tax,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    onChanged: (t) => bloc.add(
-                      OrderEditorTermsChanged(
-                        taxPercent:
-                            (double.tryParse(t.replaceAll(',', '.')) ?? 0)
-                                .clamp(0, 100),
+                decoration: InputDecoration(
+                  labelText: l10n.orderTax,
+                  hintText: '0',
+                  suffixIcon: Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 16),
+                    child: Text(
+                      '%',
+                      style: context.text.bodyLarge?.copyWith(
+                        color: context.colors.primary,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    decoration: InputDecoration(
-                      labelText: l10n.orderTax,
-                      suffixText: '%',
-                    ),
                   ),
+                  suffixIconConstraints: const BoxConstraints(),
                 ),
-              ],
+              ),
             ),
-            if (draft.isNew) ...[
-              Space.gapMd,
+          ],
+        ),
+        if (draft.isNew)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
               MoneyField(
                 label: l10n.orderAdvance,
                 value: draft.advance,
+                large: true,
                 helperText: l10n.orderAdvanceHint,
+                textInputAction: TextInputAction.next,
                 onChanged: (v) => bloc.add(OrderEditorTermsChanged(advance: v)),
               ),
               AnimatedSize(
@@ -749,21 +856,20 @@ class _MoneySectionState extends State<_MoneySection> {
                     : const SizedBox(width: double.infinity),
               ),
             ],
-            Space.gapMd,
-            TextField(
-              controller: _notes,
-              minLines: 2,
-              maxLines: 5,
-              onChanged: (t) => bloc.add(OrderEditorTermsChanged(notes: t)),
-              decoration: InputDecoration(
-                labelText: l10n.orderNotes,
-                hintText: l10n.orderNotesHint,
-                alignLabelWithHint: true,
-              ),
-            ),
-          ],
+          ),
+        TextField(
+          controller: _notes,
+          minLines: 2,
+          maxLines: 5,
+          textCapitalization: TextCapitalization.sentences,
+          onChanged: (t) => bloc.add(OrderEditorTermsChanged(notes: t)),
+          decoration: InputDecoration(
+            labelText: l10n.orderNotes,
+            hintText: l10n.orderNotesHint,
+            alignLabelWithHint: true,
+          ),
         ),
-      ),
+      ],
     );
   }
 }

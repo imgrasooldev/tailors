@@ -896,6 +896,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importColNotes => 'Notes';
 
   @override
+  String get businessShopSectionHint => 'Printed on invoices and messages';
+
+  @override
+  String get businessContactSectionHint =>
+      'Customers see these on every invoice';
+
+  @override
+  String get businessRegionSectionHint => 'Money and measurement format';
+
+  @override
+  String get businessOrdersSectionHint => 'Numbers, delivery time and charges';
+
+  @override
+  String get businessInvoiceSectionHint =>
+      'Shown at the bottom of every invoice';
+
+  @override
+  String get businessCountry => 'Country';
+
+  @override
+  String get businessUnit => 'Measure in';
+
+  @override
+  String get garmentDetailsHint => 'How it appears when booking an order';
+
+  @override
+  String get garmentPricingHint => 'Your standard rate for this garment';
+
+  @override
+  String get garmentFieldsHint => 'What you measure for this garment';
+
+  @override
+  String get garmentStylesHint => 'Design choices offered on each piece';
+
+  @override
+  String get garmentNameHint => 'e.g. Sherwani';
+
+  @override
   String get navHome => 'Home';
 
   @override
@@ -1474,6 +1512,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get customerSectionContactHint =>
+      'For calls, WhatsApp updates and reminders';
+
+  @override
+  String get customerSectionPersonalHint =>
+      'Helps you greet them and remember what they like';
+
+  @override
+  String get customerNotesSectionHint => 'Only you can see these';
+
+  @override
+  String get customerPhoneHint => '0300 1234567';
+
+  @override
+  String get customerNameHint => 'e.g. Muhammad Usman';
+
+  @override
   String get dashboardNewOrder => 'New order';
 
   @override
@@ -1789,6 +1844,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get measurePrevious => 'Previous';
 
   @override
+  String get measureFitHint => 'How the customer likes it to sit';
+
+  @override
+  String measureRegionCount(int filled, int total) {
+    return '$filled of $total';
+  }
+
+  @override
   String get onboardingDiaryTitle => 'Your tailor diary, digital';
 
   @override
@@ -1864,6 +1927,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupSubmit => 'Open my shop';
+
+  @override
+  String get setupShopSectionHint => 'Printed on your invoices';
+
+  @override
+  String get setupContactSectionHint => 'So customers can reach you';
+
+  @override
+  String get setupRegionSectionHint => 'Money and measurement format';
+
+  @override
+  String get setupCountry => 'Country';
 
   @override
   String get ordersTitle => 'Orders';
@@ -2536,6 +2611,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Express charge added automatically. Edit it if needed.';
 
   @override
+  String get orderStepCustomerHint => 'Who is this order for?';
+
+  @override
+  String get orderStepPiecesHint => 'Each piece keeps its own sizes and style';
+
+  @override
+  String get orderStepDatesHint => 'Promised delivery, fitting and rush';
+
+  @override
+  String get orderStepPaymentHint =>
+      'Discount, advance and a note for the bill';
+
+  @override
+  String get orderBillSummary => 'Bill summary';
+
+  @override
+  String get orderDueQuick => 'Ready in';
+
+  @override
+  String get orderPiecePriceSection => 'Price & quantity';
+
+  @override
   String get workersTitle => 'Karigars';
 
   @override
@@ -2832,6 +2929,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get workerPerPiece => '/ pc';
+
+  @override
+  String get workerEntryFullBalance => 'Full balance';
+
+  @override
   String get workshopTitle => 'Workshop';
 
   @override
@@ -2926,4 +3029,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workshopFilterUnassigned => 'Unassigned';
+
+  @override
+  String get workshopPerPiece => '/ pc';
 }

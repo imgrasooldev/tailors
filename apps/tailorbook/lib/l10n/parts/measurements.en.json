@@ -11,39 +11,88 @@
   "measureChooseGarment": "Choose garment",
   "measureChange": "Change",
   "measureProgress": "{filled} of {total} filled",
-  "@measureProgress": { "placeholders": { "filled": { "type": "int" }, "total": { "type": "int" } } },
+  "@measureProgress": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "measureLastTaken": "Last taken {date}",
-  "@measureLastTaken": { "placeholders": { "date": { "type": "String" } } },
+  "@measureLastTaken": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "measureChangedCount": "{count, plural, =1{1 value changed} other{{count} values changed}}",
-  "@measureChangedCount": { "placeholders": { "count": { "type": "int" } } },
+  "@measureChangedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "measureCopyPrevious": "Copy last",
   "measureLast": "Last {value}",
-  "@measureLast": { "placeholders": { "value": { "type": "String" } } },
+  "@measureLast": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "measureTooLarge": "Too large (max {max})",
-  "@measureTooLarge": { "placeholders": { "max": { "type": "String" } } },
+  "@measureTooLarge": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "measureNeedOne": "Enter at least one measurement.",
   "measureNotesHint": "Posture, left/right difference, fitting notes…",
   "measureFit": "Fit",
   "measureStepDown": "Minus one",
   "measureStepUp": "Plus one",
   "measureSetFraction": "Set fraction {fraction}",
-  "@measureSetFraction": { "placeholders": { "fraction": { "type": "String" } } },
-
+  "@measureSetFraction": {
+    "placeholders": {
+      "fraction": {
+        "type": "String"
+      }
+    }
+  },
   "measureNewVersion": "New measurements",
   "measureHistoryEmpty": "No measurements saved for this garment.",
   "measureCompareHint": "Tap two versions to compare them.",
   "measureVersions": "{count, plural, =1{1 version} other{{count} versions}}",
-  "@measureVersions": { "placeholders": { "count": { "type": "int" } } },
+  "@measureVersions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "measureCompare": "Compare",
   "measureNoChanges": "No changes",
   "measureCurrent": "Current",
   "measureFieldCount": "{count, plural, =1{1 measurement} other{{count} measurements}}",
-  "@measureFieldCount": { "placeholders": { "count": { "type": "int" } } },
+  "@measureFieldCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "measureSelectToCompare": "Select to compare",
   "measureStartFromThis": "Start new from this",
   "measureDeleteTitle": "Delete this version?",
   "measureDeleteMessage": "Orders already booked keep their own copy of these sizes.",
-
   "measureShareTitle": "Share measurements",
   "measureShareWhatsApp": "Send on WhatsApp",
   "measureShareWhatsAppHint": "Opens a chat with the customer, ready to send",
@@ -55,12 +104,30 @@
   "measurePaperA5": "A5",
   "measurePaperThermal": "Thermal 80 mm",
   "measureShareHeading": "{garment} measurements",
-  "@measureShareHeading": { "placeholders": { "garment": { "type": "String" } } },
+  "@measureShareHeading": {
+    "placeholders": {
+      "garment": {
+        "type": "String"
+      }
+    }
+  },
   "measureSheetTitle": "Measurements",
   "measureSheetCustomer": "Customer",
   "measureSheetPhone": "Phone",
   "measureSheetGarment": "Garment",
   "measureField": "Measurement",
   "measureValue": "Value",
-  "measurePrevious": "Previous"
+  "measurePrevious": "Previous",
+  "measureFitHint": "How the customer likes it to sit",
+  "measureRegionCount": "{filled} of {total}",
+  "@measureRegionCount": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

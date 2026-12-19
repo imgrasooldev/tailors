@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/domain/entities/payment.dart';
 import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../l10n/l10n.dart';
 
 /// Add or edit one expense. Returns the draft, or null when dismissed.
@@ -95,18 +96,28 @@ class _ExpenseFormState extends State<_ExpenseForm> {
             controller: _amount,
             autofocus: widget.expense == null,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            style: context.text.headlineSmall,
+            style: context.text.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+            textInputAction: TextInputAction.next,
             onChanged: (_) {
               if (_showError) setState(() => _showError = false);
             },
             decoration: InputDecoration(
               labelText: l10n.expenseAmount,
+              prefixIcon: const Icon(Icons.payments_outlined),
               prefixText: '${shop.profile.currencySymbol} ',
               errorText: _showError ? l10n.expenseAmountRequired : null,
             ),
           ),
           Space.gapMd,
-          Text(l10n.expenseCategory, style: context.text.bodyMedium),
+          Text(
+            l10n.expenseCategory,
+            style: context.text.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
           Space.gapSm,
           Wrap(
             spacing: Space.sm,
@@ -122,13 +133,13 @@ class _ExpenseFormState extends State<_ExpenseForm> {
             ],
           ),
           Space.gapMd,
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.event_outlined),
-            title: Text(l10n.expenseDate),
-            trailing: Text(
-              shop.date(_date.toUtc()),
-              style: context.text.titleSmall,
+          FormPickerRow(
+            icon: Icons.event_outlined,
+            label: l10n.expenseDate,
+            value: shop.date(_date.toUtc()),
+            trailing: Icon(
+              Icons.edit_calendar_outlined,
+              color: context.colors.onSurfaceVariant,
             ),
             onTap: () async {
               final picked = await showDatePicker(
@@ -140,11 +151,15 @@ class _ExpenseFormState extends State<_ExpenseForm> {
               if (picked != null) setState(() => _date = picked);
             },
           ),
+          Space.gapMd,
           TextField(
             controller: _note,
             textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _submit(),
             decoration: InputDecoration(
               labelText: '${l10n.commonNotes} (${l10n.commonOptional})',
+              prefixIcon: const Icon(Icons.notes),
             ),
           ),
           Space.gapLg,

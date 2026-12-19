@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/domain/entities/worker.dart';
 import '../../../../core/presentation/format/money_format.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
 import '../widgets/worker_labels.dart';
@@ -146,6 +147,10 @@ class _WorkerEntrySheetState extends State<WorkerEntrySheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final shop = context.shop;
+    final amountStyle = context.text.headlineSmall?.copyWith(
+      fontWeight: FontWeight.w700,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
     return Padding(
       padding: EdgeInsets.fromLTRB(
         Space.md,
@@ -158,7 +163,31 @@ class _WorkerEntrySheetState extends State<WorkerEntrySheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.workerPay, style: context.text.titleLarge),
+            Row(
+              children: [
+                FormIconBadge(entryIcon(_kind), size: 44),
+                Space.gapMd,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.workerPay,
+                        style: context.text.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        l10n.workerEntryBalanceHint(shop.money(widget.balance)),
+                        style: context.text.bodyMedium?.copyWith(
+                          color: context.colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
             Space.gapMd,
             SegmentedButton<WorkerEntryKind>(
               showSelectedIcon: false,
@@ -187,6 +216,7 @@ class _WorkerEntrySheetState extends State<WorkerEntrySheet> {
               key: const ValueKey('entry-amount'),
               controller: _amount,
               autofocus: true,
+              textInputAction: TextInputAction.next,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
@@ -196,29 +226,68 @@ class _WorkerEntrySheetState extends State<WorkerEntrySheet> {
               onChanged: (_) {
                 if (_amountError != null) setState(() => _amountError = null);
               },
-              style: context.text.headlineSmall,
+              style: amountStyle,
               decoration: InputDecoration(
                 labelText: l10n.workerEntryAmount,
-                prefixText: '${shop.profile.currencySymbol} ',
-                errorText: _amountError,
-                helperText: l10n.workerEntryBalanceHint(
-                  shop.money(widget.balance),
+                hintText: '0',
+                hintStyle: amountStyle?.copyWith(
+                  color: context.colors.onSurfaceVariant.withValues(
+                    alpha: 0.45,
+                  ),
                 ),
+                prefixIcon: Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 16, end: 10),
+                  child: Text(
+                    shop.profile.currencySymbol,
+                    style: context.text.titleMedium?.copyWith(
+                      color: context.colors.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                prefixIconConstraints: const BoxConstraints(),
+                errorText: _amountError,
               ),
             ),
-            Space.gapSm,
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.event_outlined),
-              title: Text(l10n.workerEntryDate),
-              subtitle: Text(shop.weekdayDate(_at)),
-              trailing: const Icon(Icons.edit_calendar_outlined),
+            if (_kind == WorkerEntryKind.payout && widget.balance > 0) ...[
+              Space.gapSm,
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: ActionChip(
+                  avatar: const Icon(Icons.done_all, size: 18),
+                  label: Text(
+                    '${l10n.workerEntryFullBalance} · '
+                    '${shop.money(widget.balance)}',
+                  ),
+                  onPressed: () => setState(() {
+                    _amount.text = _format.toInput(widget.balance);
+                    _amountError = null;
+                  }),
+                ),
+              ),
+            ],
+            Space.gapMd,
+            FormPickerRow(
+              icon: Icons.event_outlined,
+              label: l10n.workerEntryDate,
+              value: shop.weekdayDate(_at),
+              trailing: Icon(
+                Icons.edit_calendar_outlined,
+                color: context.colors.onSurfaceVariant,
+              ),
               onTap: _pickDate,
             ),
+            Space.gapMd,
             TextField(
               controller: _note,
               textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(labelText: l10n.workerEntryNote),
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _save(),
+              decoration: InputDecoration(
+                labelText: l10n.workerEntryNote,
+                hintText: l10n.commonOptional,
+                prefixIcon: const Icon(Icons.sticky_note_2_outlined),
+              ),
             ),
             Space.gapLg,
             AppButton(

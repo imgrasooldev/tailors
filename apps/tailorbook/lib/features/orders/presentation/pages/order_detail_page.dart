@@ -14,6 +14,7 @@ import '../../../../core/presentation/routes.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
 import '../../../../core/presentation/theme/tailor_theme.dart';
 import '../../../../core/presentation/util/contact_launcher.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
@@ -485,13 +486,30 @@ class _RackSheetState extends State<_RackSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.orderRackTitle, style: context.text.titleLarge),
-          Space.gapXs,
-          Text(
-            l10n.orderRackHelp,
-            style: context.text.bodyMedium?.copyWith(
-              color: context.colors.onSurfaceVariant,
-            ),
+          Row(
+            children: [
+              const FormIconBadge(Icons.shelves, size: 44),
+              Space.gapMd,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.orderRackTitle,
+                      style: context.text.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      l10n.orderRackHelp,
+                      style: context.text.bodyMedium?.copyWith(
+                        color: context.colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
           Space.gapMd,
           TextField(
@@ -509,14 +527,24 @@ class _RackSheetState extends State<_RackSheet> {
           ),
           if (widget.recent.isNotEmpty) ...[
             Space.gapMd,
-            Text(l10n.orderRackRecent, style: context.text.labelLarge),
+            Text(
+              l10n.orderRackRecent,
+              style: context.text.labelLarge?.copyWith(
+                color: context.colors.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             Space.gapSm,
             Wrap(
               spacing: Space.sm,
               runSpacing: Space.sm,
               children: [
                 for (final rack in widget.recent)
-                  ActionChip(label: Text(rack), onPressed: () => _save(rack)),
+                  ActionChip(
+                    avatar: const Icon(Icons.history, size: 18),
+                    label: Text(rack),
+                    onPressed: () => _save(rack),
+                  ),
               ],
             ),
           ],

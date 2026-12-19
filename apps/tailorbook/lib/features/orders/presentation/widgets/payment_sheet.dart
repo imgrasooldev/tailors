@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/domain/entities/payment.dart';
 import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
+import '../../../../core/presentation/theme/tailor_theme.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import 'money_field.dart';
 
@@ -84,30 +86,76 @@ class _PaymentSheetState extends State<_PaymentSheet> {
     final l10n = context.l10n;
     final shop = context.shop;
     final isRefund = _kind == PaymentKind.refund;
+    final c = context.colors;
+    Widget label(String text) => Text(
+      text,
+      style: context.text.labelLarge?.copyWith(
+        color: c.onSurfaceVariant,
+        fontWeight: FontWeight.w600,
+      ),
+    );
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.md, Space.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            isRefund ? l10n.paymentRefundTitle : l10n.paymentReceiveTitle,
-            style: context.text.titleLarge,
-          ),
-          if (widget.balance > 0 && !isRefund) ...[
-            Space.gapXs,
-            Text(
-              l10n.paymentBalanceHint(shop.money(widget.balance)),
-              style: context.text.bodyMedium?.copyWith(
-                color: context.colors.onSurfaceVariant,
+          Row(
+            children: [
+              FormIconBadge(
+                isRefund ? Icons.undo : Icons.payments_outlined,
+                size: 44,
+                color: isRefund ? c.error : context.palette.success,
               ),
-            ),
-          ],
+              Space.gapMd,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isRefund
+                          ? l10n.paymentRefundTitle
+                          : l10n.paymentReceiveTitle,
+                      style: context.text.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (widget.balance > 0 && !isRefund)
+                      Text(
+                        l10n.paymentBalanceHint(shop.money(widget.balance)),
+                        style: context.text.bodyMedium?.copyWith(
+                          color: c.onSurfaceVariant,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Space.gapMd,
+          SegmentedButton<PaymentKind>(
+            segments: [
+              for (final k in [PaymentKind.payment, PaymentKind.refund])
+                ButtonSegment(
+                  value: k,
+                  label: Text(l10n.paymentKind(k)),
+                  icon: Icon(
+                    k == PaymentKind.refund ? Icons.undo : Icons.south_west,
+                  ),
+                ),
+            ],
+            selected: {
+              if (_kind == PaymentKind.advance) PaymentKind.payment else _kind,
+            },
+            onSelectionChanged: (s) => setState(() => _kind = s.first),
+          ),
           Space.gapMd,
           MoneyField(
             label: l10n.paymentAmount,
             value: _amount,
             autofocus: true,
+            large: true,
+            textInputAction: TextInputAction.next,
             errorText: _showError ? l10n.paymentAmountRequired : null,
             onChanged: (v) => setState(() {
               _amount = v;
@@ -118,9 +166,13 @@ class _PaymentSheetState extends State<_PaymentSheet> {
             Space.gapSm,
             Wrap(
               spacing: Space.sm,
+              runSpacing: Space.xs,
               children: [
                 ActionChip(
-                  label: Text(l10n.paymentFull),
+                  avatar: const Icon(Icons.done_all, size: 18),
+                  label: Text(
+                    '${l10n.paymentFull} · ${shop.money(widget.balance)}',
+                  ),
                   onPressed: () => setState(() => _amount = widget.balance),
                 ),
                 ActionChip(
@@ -132,7 +184,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
             ),
           ],
           Space.gapMd,
-          Text(l10n.paymentMethod, style: context.text.labelLarge),
+          label(l10n.paymentMethod),
           Space.gapXs,
           Wrap(
             spacing: Space.sm,
@@ -148,22 +200,15 @@ class _PaymentSheetState extends State<_PaymentSheet> {
             ],
           ),
           Space.gapMd,
-          SegmentedButton<PaymentKind>(
-            segments: [
-              for (final k in [PaymentKind.payment, PaymentKind.refund])
-                ButtonSegment(value: k, label: Text(l10n.paymentKind(k))),
-            ],
-            selected: {
-              if (_kind == PaymentKind.advance) PaymentKind.payment else _kind,
-            },
-            onSelectionChanged: (s) => setState(() => _kind = s.first),
-          ),
-          Space.gapMd,
           TextField(
             controller: _note,
+            textInputAction: TextInputAction.done,
+            textCapitalization: TextCapitalization.sentences,
+            onSubmitted: (_) => _submit(),
             decoration: InputDecoration(
               labelText: l10n.paymentNote,
               hintText: l10n.commonOptional,
+              prefixIcon: const Icon(Icons.sticky_note_2_outlined),
             ),
           ),
           Space.gapLg,

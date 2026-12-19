@@ -163,5 +163,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "workerPerPiece": "/ pc",
+  "workerEntryFullBalance": "Full balance"
 }

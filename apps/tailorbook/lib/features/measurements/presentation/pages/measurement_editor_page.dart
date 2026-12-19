@@ -12,8 +12,9 @@ import '../../../../core/presentation/format/measure_format.dart';
 import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/routes.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
+import '../../../../core/presentation/theme/tailor_theme.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../core/presentation/widgets/garment_picker.dart';
-import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
 import '../editor/measurement_editor_bloc.dart';
@@ -299,19 +300,36 @@ class _EditorState extends State<_Editor> {
                     ),
                   ],
                   Space.gapMd,
-                  SegmentedButton<FitPreference>(
-                    showSelectedIcon: false,
-                    segments: [
-                      for (final fit in FitPreference.values)
-                        ButtonSegment(value: fit, label: Text(l10n.fit(fit))),
+                  FormSection(
+                    icon: Icons.accessibility_new,
+                    title: l10n.measureFit,
+                    subtitle: l10n.measureFitHint,
+                    children: [
+                      SegmentedButton<FitPreference>(
+                        showSelectedIcon: false,
+                        segments: [
+                          for (final fit in FitPreference.values)
+                            ButtonSegment(
+                              value: fit,
+                              label: Text(l10n.fit(fit)),
+                            ),
+                        ],
+                        selected: {live.fit},
+                        onSelectionChanged: (s) =>
+                            _bloc.add(MeasurementEditorFitChanged(s.first)),
+                      ),
                     ],
-                    selected: {live.fit},
-                    onSelectionChanged: (s) =>
-                        _bloc.add(MeasurementEditorFitChanged(s.first)),
                   ),
                   for (final MapEntry(key: region, value: entries)
                       in groups.entries) ...[
-                    SectionHeader(l10n.region(region)),
+                    _RegionHeader(
+                      icon: _regionIcon(region),
+                      title: l10n.region(region),
+                      filled: entries
+                          .where((e) => live.values[e.$2.key] != null)
+                          .length,
+                      total: entries.length,
+                    ),
                     LayoutBuilder(
                       builder: (context, constraints) {
                         final columns = constraints.maxWidth >= 560 ? 3 : 2;
@@ -346,17 +364,23 @@ class _EditorState extends State<_Editor> {
                       },
                     ),
                   ],
-                  SectionHeader(l10n.commonNotes),
-                  TextField(
-                    controller: _notes,
-                    minLines: 2,
-                    maxLines: 6,
-                    textCapitalization: TextCapitalization.sentences,
-                    onChanged: (v) =>
-                        _bloc.add(MeasurementEditorNotesChanged(v)),
-                    decoration: InputDecoration(
-                      hintText: l10n.measureNotesHint,
-                    ),
+                  Space.gapLg,
+                  FormSection(
+                    icon: Icons.sticky_note_2_outlined,
+                    title: l10n.commonNotes,
+                    children: [
+                      TextField(
+                        controller: _notes,
+                        minLines: 2,
+                        maxLines: 6,
+                        textCapitalization: TextCapitalization.sentences,
+                        onChanged: (v) =>
+                            _bloc.add(MeasurementEditorNotesChanged(v)),
+                        decoration: InputDecoration(
+                          hintText: l10n.measureNotesHint,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -523,6 +547,81 @@ class _PreviousBanner extends StatelessWidget {
               label: Text(l10n.measureCopyPrevious),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+IconData _regionIcon(BodyRegion region) => switch (region) {
+  BodyRegion.neck => Icons.face_outlined,
+  BodyRegion.torso => Icons.checkroom_outlined,
+  BodyRegion.arm => Icons.back_hand_outlined,
+  BodyRegion.waist => Icons.straighten,
+  BodyRegion.leg => Icons.directions_walk,
+  BodyRegion.length => Icons.height,
+  BodyRegion.other => Icons.more_horiz,
+};
+
+class _RegionHeader extends StatelessWidget {
+  const new({
+    required this.icon,
+    required this.title,
+    required this.filled,
+    required this.total,
+  });
+
+  final IconData icon;
+  final String title;
+  final int filled;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: Space.lg, bottom: Space.sm),
+    child: Row(
+      children: [
+        FormIconBadge(icon, size: 30),
+        const SizedBox(width: Space.sm + Space.xxs),
+        Expanded(
+          child: Text(
+            title,
+            style: context.text.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        _RegionCount(filled: filled, total: total),
+      ],
+    ),
+  );
+}
+
+class _RegionCount extends StatelessWidget {
+  const new({required this.filled, required this.total});
+
+  final int filled;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = filled == total;
+    final tone = done
+        ? context.palette.success
+        : context.colors.onSurfaceVariant;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: tone.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(99),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        child: Text(
+          context.l10n.measureRegionCount(filled, total),
+          style: context.text.labelMedium?.copyWith(
+            color: tone,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
     );

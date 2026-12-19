@@ -8,6 +8,7 @@ import '../../../../core/domain/catalog/measurement_fields.dart';
 import '../../../../core/domain/catalog/style_options.dart';
 import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
 import '../widgets/form_group.dart';
@@ -146,13 +147,17 @@ class _EditorBodyState extends State<_EditorBody> {
               FormGroup(
                 title: l10n.garmentDetails,
                 icon: Icons.design_services_outlined,
+                subtitle: l10n.garmentDetailsHint,
                 children: [
                   TextField(
                     controller: _name,
                     textCapitalization: TextCapitalization.words,
+                    textInputAction: TextInputAction.next,
                     onChanged: cubit.nameChanged,
                     decoration: InputDecoration(
                       labelText: l10n.garmentName,
+                      hintText: l10n.garmentNameHint,
+                      prefixIcon: const Icon(Icons.checkroom_outlined),
                       errorText: state.fieldErrors['name'] == null
                           ? null
                           : l10n.garmentNameRequired,
@@ -162,7 +167,9 @@ class _EditorBodyState extends State<_EditorBody> {
                     initialValue: state.category,
                     decoration: InputDecoration(
                       labelText: l10n.garmentCategory,
+                      prefixIcon: const Icon(Icons.category_outlined),
                     ),
+                    borderRadius: Corners.mdBorder,
                     items: [
                       for (final c in GarmentCategory.values)
                         DropdownMenuItem(
@@ -183,7 +190,13 @@ class _EditorBodyState extends State<_EditorBody> {
                     showSelectedIcon: false,
                     segments: [
                       for (final a in Audience.values)
-                        ButtonSegment(value: a, label: Text(l10n.audience(a))),
+                        ButtonSegment(
+                          value: a,
+                          label: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(l10n.audience(a), maxLines: 1),
+                          ),
+                        ),
                     ],
                     selected: {state.audience},
                     onSelectionChanged: (s) => cubit.audienceChanged(s.single),
@@ -191,17 +204,17 @@ class _EditorBodyState extends State<_EditorBody> {
                 ],
               )
             else
-              Card(
-                child: ListTile(
-                  leading: Icon(TailorIcons.category(state.category)),
-                  title: Text(l10n.category(state.category)),
-                  subtitle: Text(l10n.garmentBuiltInHint),
-                ),
+              FormSection(
+                icon: TailorIcons.category(state.category),
+                title: l10n.category(state.category),
+                subtitle: l10n.garmentBuiltInHint,
+                children: const [],
               ),
             if (!state.isCustom) Space.gapMd,
             FormGroup(
               title: l10n.garmentPricing,
               icon: Icons.sell_outlined,
+              subtitle: l10n.garmentPricingHint,
               children: [
                 TextField(
                   controller: _price,
@@ -212,13 +225,14 @@ class _EditorBodyState extends State<_EditorBody> {
                       cubit.priceChanged(shop.moneyFormat.parse(v) ?? 0),
                   decoration: InputDecoration(
                     labelText: l10n.garmentPrice,
+                    prefixIcon: const Icon(Icons.payments_outlined),
                     prefixText: '${shop.profile.currencySymbol} ',
                     helperText: l10n.garmentPriceHint,
                   ),
                 ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.garmentShowWhenOrdering),
+                FormSwitchRow(
+                  icon: Icons.visibility_outlined,
+                  title: l10n.garmentShowWhenOrdering,
                   value: !state.hidden,
                   onChanged: (v) => cubit.hiddenChanged(hidden: !v),
                 ),
@@ -227,6 +241,7 @@ class _EditorBodyState extends State<_EditorBody> {
             FormGroup(
               title: l10n.garmentFieldsTitle(state.allFieldKeys.length),
               icon: Icons.straighten,
+              subtitle: l10n.garmentFieldsHint,
               children: [
                 if (state.fieldErrors['fields'] != null)
                   Text(
@@ -260,6 +275,7 @@ class _EditorBodyState extends State<_EditorBody> {
             FormGroup(
               title: l10n.garmentStylesTitle,
               icon: Icons.style_outlined,
+              subtitle: l10n.garmentStylesHint,
               children: [
                 if (!state.isCustom && state.styleKeys.isEmpty)
                   Text(l10n.commonNone),
@@ -363,7 +379,7 @@ class _FieldPickerState extends State<_FieldPicker> {
           Text(l10n.garmentAddField, style: context.text.titleLarge),
           Space.gapMd,
           if (_creating)
-            Card(
+            FieldShell(
               child: Padding(
                 padding: const EdgeInsets.all(Space.md),
                 child: Column(

@@ -6,6 +6,7 @@ import '../../../../core/domain/entities/order.dart';
 import '../../../../core/domain/entities/worker.dart';
 import '../../../../core/presentation/format/money_format.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 
@@ -78,6 +79,22 @@ class _AssignWorkerSheetState extends State<AssignWorkerSheet> {
 
   int get _rateValue => _format.parse(_rate.text) ?? 0;
 
+  Widget _subtitle(BuildContext context) => Text(
+    [
+      if (_item.quantity > 1)
+        '${_item.garmentName} ×${_item.quantity}'
+      else
+        _item.garmentName,
+      widget.card.orderNumber,
+      widget.card.customerName,
+    ].join(' · '),
+    maxLines: 1,
+    overflow: TextOverflow.ellipsis,
+    style: context.text.bodyMedium?.copyWith(
+      color: context.colors.onSurfaceVariant,
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -94,24 +111,25 @@ class _AssignWorkerSheetState extends State<AssignWorkerSheet> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.workshopAssignTitle,
-                    style: context.text.titleLarge,
-                  ),
-                  Text(
-                    [
-                      if (_item.quantity > 1)
-                        '${_item.garmentName} ×${_item.quantity}'
-                      else
-                        _item.garmentName,
-                      widget.card.orderNumber,
-                      widget.card.customerName,
-                    ].join(' · '),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.text.bodyMedium?.copyWith(
-                      color: context.colors.onSurfaceVariant,
-                    ),
+                  Row(
+                    children: [
+                      const FormIconBadge(Icons.engineering_outlined, size: 44),
+                      Space.gapMd,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.workshopAssignTitle,
+                              style: context.text.titleLarge?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            _subtitle(context),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -126,12 +144,20 @@ class _AssignWorkerSheetState extends State<AssignWorkerSheet> {
                 ),
               ),
             for (final worker in widget.workers)
-              _WorkerTile(
-                worker: worker,
-                isCurrent: worker.id == _item.workerId,
-                isSelected: worker.id == selected?.id,
-                rate: worker.rateFor(_item.garmentKey),
-                onTap: () => _pick(worker),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.md,
+                  Space.xs,
+                  Space.md,
+                  Space.xs,
+                ),
+                child: _WorkerTile(
+                  worker: worker,
+                  isCurrent: worker.id == _item.workerId,
+                  isSelected: worker.id == selected?.id,
+                  rate: worker.rateFor(_item.garmentKey),
+                  onTap: () => _pick(worker),
+                ),
               ),
             if (selected != null) _rateStep(context, selected),
             const Divider(height: Space.lg),
@@ -177,6 +203,10 @@ class _AssignWorkerSheetState extends State<AssignWorkerSheet> {
             key: const ValueKey('assign-rate'),
             controller: _rate,
             autofocus: rate == 0,
+            textInputAction: TextInputAction.done,
+            style: context.text.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
@@ -184,7 +214,19 @@ class _AssignWorkerSheetState extends State<AssignWorkerSheet> {
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
               labelText: l10n.workshopAssignRate,
-              prefixText: '${shop.profile.currencySymbol} ',
+              hintText: '0',
+              prefixIcon: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 16, end: 10),
+                child: Text(
+                  shop.profile.currencySymbol,
+                  style: context.text.titleMedium?.copyWith(
+                    color: context.colors.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              prefixIconConstraints: const BoxConstraints(),
+              suffixText: l10n.workshopPerPiece,
               helperText: l10n.workshopAssignTotal(
                 _item.quantity,
                 shop.money(rate),
@@ -225,23 +267,59 @@ class _WorkerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shop = context.shop;
-    return ListTile(
+    final c = context.colors;
+    final details = [
+      if (worker.skill.isNotEmpty) worker.skill,
+      if (rate > 0) shop.money(rate),
+    ].join(' · ');
+    return FieldShell(
       selected: isSelected,
-      selectedTileColor: context.colors.primaryContainer.withValues(alpha: 0.4),
-      leading: CustomerAvatar(name: worker.name, radius: 20),
-      title: Text(worker.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text(
-        [
-          if (worker.skill.isNotEmpty) worker.skill,
-          if (rate > 0) shop.money(rate),
-        ].join(' · '),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-      trailing: isCurrent
-          ? Icon(Icons.check_circle, color: context.colors.primary)
-          : null,
       onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(Space.sm + Space.xxs),
+        child: Row(
+          children: [
+            CustomerAvatar(name: worker.name, radius: 20),
+            Space.gapMd,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    worker.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (details.isNotEmpty)
+                    Text(
+                      details,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.bodySmall?.copyWith(
+                        color: c.onSurfaceVariant,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (isCurrent)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: Space.xs),
+                child: Icon(Icons.check_circle, color: c.primary),
+              )
+            else
+              Icon(
+                isSelected
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_unchecked,
+                color: isSelected ? c.primary : c.outline,
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -12,6 +12,7 @@ import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/routes.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
 import '../../../../core/presentation/theme/tailor_theme.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
@@ -193,7 +194,6 @@ class _FormState extends State<_Form> {
     final draft = context.select<CustomerEditorCubit, CustomerDraft>(
       (c) => c.state.draft,
     );
-    const fieldGap = SizedBox(height: Space.sm + Space.xs);
 
     return Center(
       child: ConstrainedBox(
@@ -217,177 +217,190 @@ class _FormState extends State<_Form> {
               ),
               Space.gapMd,
             ],
-            _Section(title: l10n.customerSectionContact),
-            TextField(
-              controller: _name,
-              autofocus: state.isNew,
-              textCapitalization: TextCapitalization.words,
-              textInputAction: TextInputAction.next,
-              onChanged: (v) => _cubit.update((d) => d.copyWith(name: v)),
-              decoration: InputDecoration(
-                labelText: l10n.customerName,
-                prefixIcon: const Icon(Icons.person_outline),
-                errorText: _error('name'),
-              ),
-            ),
-            if (state.isFamilyMember) ...[
-              fieldGap,
-              TextField(
-                controller: _relation,
-                textCapitalization: TextCapitalization.sentences,
-                textInputAction: TextInputAction.next,
-                onChanged: (v) => _cubit.update((d) => d.copyWith(relation: v)),
-                decoration: InputDecoration(
-                  labelText: l10n.customerRelation,
-                  hintText: l10n.customerRelationHint,
-                  prefixIcon: const Icon(Icons.family_restroom),
-                ),
-              ),
-            ],
-            fieldGap,
-            TextField(
-              controller: _phone,
-              keyboardType: TextInputType.phone,
-              textInputAction: TextInputAction.next,
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[0-9+ ()\-]')),
-              ],
-              onChanged: _phoneChanged,
-              decoration: InputDecoration(
-                labelText: l10n.customerPhone,
-                prefixIcon: const Icon(Icons.phone_outlined),
-                errorText: _error('phone'),
-              ),
-            ),
-            if (state.duplicates.isNotEmpty) _DuplicateWarning(state: state),
-            SwitchListTile(
-              contentPadding: const EdgeInsetsDirectional.only(start: Space.xs),
-              value: _sameWhatsApp,
-              title: Text(l10n.customerWhatsAppSame),
-              secondary: const Icon(Icons.chat_outlined),
-              onChanged: (value) {
-                setState(() => _sameWhatsApp = value);
-                if (value) {
-                  _whatsapp.text = _phone.text;
-                  _cubit.update((d) => d.copyWith(whatsapp: _phone.text));
-                }
-              },
-            ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 200),
-              child: _sameWhatsApp
-                  ? const SizedBox(width: double.infinity)
-                  : Padding(
-                      padding: const EdgeInsets.only(bottom: Space.sm),
-                      child: TextField(
-                        controller: _whatsapp,
-                        keyboardType: TextInputType.phone,
-                        textInputAction: TextInputAction.next,
-                        onChanged: (v) =>
-                            _cubit.update((d) => d.copyWith(whatsapp: v)),
-                        decoration: InputDecoration(
-                          labelText: l10n.customerWhatsApp,
-                          prefixIcon: const Icon(Icons.chat_outlined),
-                          errorText: _error('whatsapp'),
-                        ),
-                      ),
-                    ),
-            ),
-            TextField(
-              controller: _email,
-              keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.next,
-              onChanged: (v) => _cubit.update((d) => d.copyWith(email: v)),
-              decoration: InputDecoration(
-                labelText: '${l10n.customerEmail} (${l10n.commonOptional})',
-                prefixIcon: const Icon(Icons.alternate_email),
-                errorText: _error('email'),
-              ),
-            ),
-            fieldGap,
-            TextField(
-              controller: _address,
-              textCapitalization: TextCapitalization.sentences,
-              minLines: 1,
-              maxLines: 3,
-              onChanged: (v) => _cubit.update((d) => d.copyWith(address: v)),
-              decoration: InputDecoration(
-                labelText: '${l10n.customerAddress} (${l10n.commonOptional})',
-                prefixIcon: const Icon(Icons.location_on_outlined),
-              ),
-            ),
-            _Section(title: l10n.customerSectionPersonal),
-            SegmentedButton<Gender>(
-              showSelectedIcon: false,
-              segments: [
-                for (final g in [Gender.male, Gender.female, Gender.other])
-                  ButtonSegment(
-                    value: g,
-                    label: Text(l10n.gender(g)),
-                    icon: Icon(switch (g) {
-                      Gender.male => Icons.man,
-                      Gender.female => Icons.woman,
-                      _ => Icons.person_outline,
-                    }),
+            FormSection(
+              icon: Icons.contact_phone_outlined,
+              title: l10n.customerSectionContact,
+              subtitle: l10n.customerSectionContactHint,
+              children: [
+                TextField(
+                  controller: _name,
+                  autofocus: state.isNew,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.name],
+                  maxLength: 120,
+                  buildCounter: _noCounter,
+                  onChanged: (v) => _cubit.update((d) => d.copyWith(name: v)),
+                  decoration: InputDecoration(
+                    labelText: l10n.customerName,
+                    hintText: l10n.customerNameHint,
+                    prefixIcon: const Icon(Icons.person_outline),
+                    errorText: _error('name'),
                   ),
-              ],
-              emptySelectionAllowed: true,
-              selected: {if (draft.gender != Gender.unspecified) draft.gender},
-              onSelectionChanged: (s) => _cubit.update(
-                (d) => d.copyWith(
-                  gender: s.isEmpty ? Gender.unspecified : s.first,
                 ),
-              ),
-            ),
-            Space.gapSm,
-            Card(
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.cake_outlined),
-                    title: Text(l10n.customerBirthday),
-                    subtitle: Text(
-                      draft.birthday == null
-                          ? l10n.customerBirthdayNotSet
-                          : context.shop.date(draft.birthday!),
-                    ),
-                    trailing: draft.birthday == null
-                        ? const Icon(Icons.edit_calendar_outlined)
-                        : IconButton(
-                            tooltip: l10n.actionClear,
-                            icon: const Icon(Icons.close),
-                            onPressed: () => _cubit.update(
-                              (d) => d.copyWith(clearBirthday: true),
-                            ),
-                          ),
-                    onTap: _pickBirthday,
-                  ),
-                  const Divider(height: 1),
-                  SwitchListTile(
-                    secondary: Icon(
-                      Icons.star_rounded,
-                      color: draft.isVip ? context.colors.tertiary : null,
-                    ),
-                    title: Text(l10n.customerVip),
-                    subtitle: Text(l10n.customerVipHint),
-                    value: draft.isVip,
+                if (state.isFamilyMember)
+                  TextField(
+                    controller: _relation,
+                    textCapitalization: TextCapitalization.sentences,
+                    textInputAction: TextInputAction.next,
                     onChanged: (v) =>
-                        _cubit.update((d) => d.copyWith(isVip: v)),
+                        _cubit.update((d) => d.copyWith(relation: v)),
+                    decoration: InputDecoration(
+                      labelText: l10n.customerRelation,
+                      hintText: l10n.customerRelationHint,
+                      prefixIcon: const Icon(Icons.family_restroom),
+                    ),
                   ),
-                ],
-              ),
+                TextField(
+                  controller: _phone,
+                  keyboardType: TextInputType.phone,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.telephoneNumber],
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9+ ()\-]')),
+                  ],
+                  onChanged: _phoneChanged,
+                  decoration: InputDecoration(
+                    labelText: l10n.customerPhone,
+                    hintText: l10n.customerPhoneHint,
+                    prefixIcon: const Icon(Icons.phone_outlined),
+                    errorText: _error('phone'),
+                  ),
+                ),
+                if (state.duplicates.isNotEmpty)
+                  _DuplicateWarning(state: state),
+                FormSwitchRow(
+                  icon: Icons.chat_outlined,
+                  title: l10n.customerWhatsAppSame,
+                  value: _sameWhatsApp,
+                  onChanged: (value) {
+                    setState(() => _sameWhatsApp = value);
+                    if (value) {
+                      _whatsapp.text = _phone.text;
+                      _cubit.update((d) => d.copyWith(whatsapp: _phone.text));
+                    }
+                  },
+                ),
+                if (!_sameWhatsApp)
+                  TextField(
+                    controller: _whatsapp,
+                    keyboardType: TextInputType.phone,
+                    textInputAction: TextInputAction.next,
+                    onChanged: (v) =>
+                        _cubit.update((d) => d.copyWith(whatsapp: v)),
+                    decoration: InputDecoration(
+                      labelText: l10n.customerWhatsApp,
+                      hintText: l10n.customerPhoneHint,
+                      prefixIcon: const Icon(Icons.chat_outlined),
+                      errorText: _error('whatsapp'),
+                    ),
+                  ),
+                TextField(
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.email],
+                  onChanged: (v) => _cubit.update((d) => d.copyWith(email: v)),
+                  decoration: InputDecoration(
+                    labelText: '${l10n.customerEmail} (${l10n.commonOptional})',
+                    prefixIcon: const Icon(Icons.alternate_email),
+                    errorText: _error('email'),
+                  ),
+                ),
+                TextField(
+                  controller: _address,
+                  textCapitalization: TextCapitalization.sentences,
+                  autofillHints: const [AutofillHints.fullStreetAddress],
+                  minLines: 1,
+                  maxLines: 3,
+                  onChanged: (v) =>
+                      _cubit.update((d) => d.copyWith(address: v)),
+                  decoration: InputDecoration(
+                    labelText:
+                        '${l10n.customerAddress} (${l10n.commonOptional})',
+                    prefixIcon: const Icon(Icons.location_on_outlined),
+                  ),
+                ),
+              ],
             ),
-            _Section(title: l10n.commonNotes),
-            TextField(
-              controller: _notes,
-              minLines: 3,
-              maxLines: 8,
-              textCapitalization: TextCapitalization.sentences,
-              onChanged: (v) => _cubit.update((d) => d.copyWith(notes: v)),
-              decoration: InputDecoration(
-                hintText: l10n.customerNotesHint,
-                alignLabelWithHint: true,
-              ),
+            Space.gapMd,
+            FormSection(
+              icon: Icons.badge_outlined,
+              title: l10n.customerSectionPersonal,
+              subtitle: l10n.customerSectionPersonalHint,
+              children: [
+                SegmentedButton<Gender>(
+                  showSelectedIcon: false,
+                  segments: [
+                    for (final g in [Gender.male, Gender.female, Gender.other])
+                      ButtonSegment(
+                        value: g,
+                        label: _OneLine(l10n.gender(g)),
+                        icon: Icon(switch (g) {
+                          Gender.male => Icons.man,
+                          Gender.female => Icons.woman,
+                          _ => Icons.person_outline,
+                        }),
+                      ),
+                  ],
+                  emptySelectionAllowed: true,
+                  selected: {
+                    if (draft.gender != Gender.unspecified) draft.gender,
+                  },
+                  onSelectionChanged: (s) => _cubit.update(
+                    (d) => d.copyWith(
+                      gender: s.isEmpty ? Gender.unspecified : s.first,
+                    ),
+                  ),
+                ),
+                FormPickerRow(
+                  icon: Icons.cake_outlined,
+                  label: l10n.customerBirthday,
+                  value: draft.birthday == null
+                      ? l10n.customerBirthdayNotSet
+                      : context.shop.date(draft.birthday!),
+                  placeholder: draft.birthday == null,
+                  onTap: _pickBirthday,
+                  trailing: draft.birthday == null
+                      ? Icon(
+                          Icons.edit_calendar_outlined,
+                          color: context.colors.onSurfaceVariant,
+                        )
+                      : IconButton(
+                          tooltip: l10n.actionClear,
+                          icon: const Icon(Icons.close),
+                          onPressed: () => _cubit.update(
+                            (d) => d.copyWith(clearBirthday: true),
+                          ),
+                        ),
+                ),
+                FormSwitchRow(
+                  icon: Icons.star_rounded,
+                  title: l10n.customerVip,
+                  subtitle: l10n.customerVipHint,
+                  value: draft.isVip,
+                  onChanged: (v) => _cubit.update((d) => d.copyWith(isVip: v)),
+                ),
+              ],
+            ),
+            Space.gapMd,
+            FormSection(
+              icon: Icons.sticky_note_2_outlined,
+              title: l10n.commonNotes,
+              subtitle: l10n.customerNotesSectionHint,
+              children: [
+                TextField(
+                  controller: _notes,
+                  minLines: 3,
+                  maxLines: 8,
+                  textCapitalization: TextCapitalization.sentences,
+                  onChanged: (v) => _cubit.update((d) => d.copyWith(notes: v)),
+                  decoration: InputDecoration(
+                    hintText: l10n.customerNotesHint,
+                    alignLabelWithHint: true,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -407,7 +420,7 @@ class _DuplicateWarning extends StatelessWidget {
     final palette = context.palette;
     final other = state.duplicates.first;
     return Padding(
-      padding: const EdgeInsets.only(top: Space.sm),
+      padding: EdgeInsets.zero,
       child: Card(
         color: palette.warningContainer,
         child: ListTile(
@@ -430,26 +443,20 @@ class _DuplicateWarning extends StatelessWidget {
   }
 }
 
-class _Section extends StatelessWidget {
-  const new({required this.title});
+Widget? _noCounter(
+  BuildContext context, {
+  required int currentLength,
+  required bool isFocused,
+  required int? maxLength,
+}) => null;
 
-  final String title;
+/// Segment label that shrinks instead of wrapping on narrow phones.
+class _OneLine extends StatelessWidget {
+  const new(this.text);
+
+  final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.fromSTEB(
-      Space.xs,
-      Space.lg,
-      0,
-      Space.sm,
-    ),
-    child: Text(
-      title.toUpperCase(),
-      style: context.text.labelMedium?.copyWith(
-        color: context.colors.primary,
-        letterSpacing: 0.8,
-        fontWeight: FontWeight.w700,
-      ),
-    ),
-  );
+  Widget build(BuildContext context) =>
+      FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
 }

@@ -195,5 +195,17 @@
   "importColPhone": "Phone",
   "importColWhatsApp": "WhatsApp",
   "importColAddress": "Address",
-  "importColNotes": "Notes"
+  "importColNotes": "Notes",
+  "businessShopSectionHint": "Printed on invoices and messages",
+  "businessContactSectionHint": "Customers see these on every invoice",
+  "businessRegionSectionHint": "Money and measurement format",
+  "businessOrdersSectionHint": "Numbers, delivery time and charges",
+  "businessInvoiceSectionHint": "Shown at the bottom of every invoice",
+  "businessCountry": "Country",
+  "businessUnit": "Measure in",
+  "garmentDetailsHint": "How it appears when booking an order",
+  "garmentPricingHint": "Your standard rate for this garment",
+  "garmentFieldsHint": "What you measure for this garment",
+  "garmentStylesHint": "Design choices offered on each piece",
+  "garmentNameHint": "e.g. Sherwani"
 }

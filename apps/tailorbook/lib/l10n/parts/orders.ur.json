@@ -173,5 +173,12 @@
   "orderRackSaved": "ریک محفوظ ہو گیا",
   "orderKarigar": "کاریگر: {name}",
   "orderExpressAuto": "ایکسپریس +{percent}%",
-  "orderExpressAutoHint": "ایکسپریس چارج خود بخود لگ گیا۔ چاہیں تو بدل دیں۔"
+  "orderExpressAutoHint": "ایکسپریس چارج خود بخود لگ گیا۔ چاہیں تو بدل دیں۔",
+  "orderStepCustomerHint": "یہ آرڈر کس کا ہے؟",
+  "orderStepPiecesHint": "ہر پیس کا اپنا ناپ اور ڈیزائن",
+  "orderStepDatesHint": "ڈیلیوری، ٹرائل اور جلدی کا کام",
+  "orderStepPaymentHint": "رعایت، ایڈوانس اور بل کے لیے نوٹ",
+  "orderBillSummary": "بل کا خلاصہ",
+  "orderDueQuick": "تیار ہو گا",
+  "orderPiecePriceSection": "قیمت اور تعداد"
 }

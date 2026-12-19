@@ -52,30 +52,50 @@ class MeasurementFieldTile extends StatelessWidget {
     final delta = prev != null && now != null ? now - prev : null;
     final changed = delta != null && delta.abs() >= 0.01;
 
+    final light = Theme.of(context).brightness == Brightness.light;
     return Semantics(
       label: label,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        decoration: BoxDecoration(
-          color: now != null
-              ? colors.primaryContainer.withValues(alpha: 0.35)
-              : colors.surfaceContainerLow,
-          borderRadius: Corners.mdBorder,
-          border: Border.all(
-            color: error != null
-                ? colors.error
-                : changed
-                ? context.palette.warning
-                : colors.outlineVariant.withValues(alpha: 0.6),
-            width: changed || error != null ? 1.4 : 1,
-          ),
-        ),
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          Space.sm + Space.xs,
-          Space.sm,
-          Space.sm,
-          Space.sm,
-        ),
+      child: ListenableBuilder(
+        listenable: focusNode,
+        builder: (context, child) {
+          final focused = focusNode.hasFocus;
+          final ring = error != null
+              ? colors.error
+              : focused
+              ? colors.primary
+              : changed
+              ? context.palette.warning
+              : colors.outlineVariant.withValues(alpha: light ? 0.9 : 0.6);
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            decoration: BoxDecoration(
+              color: light
+                  ? colors.surfaceContainerLowest
+                  : colors.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: ring,
+                width: focused || changed || error != null ? 2 : 1,
+              ),
+              boxShadow: focused
+                  ? [
+                      BoxShadow(
+                        color: colors.primary.withValues(alpha: 0.12),
+                        blurRadius: 10,
+                        offset: const Offset(0, 3),
+                      ),
+                    ]
+                  : null,
+            ),
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              Space.sm + Space.xs,
+              Space.sm,
+              Space.sm,
+              Space.xs + Space.xxs,
+            ),
+            child: child,
+          );
+        },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -83,13 +103,29 @@ class MeasurementFieldTile extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.text.labelLarge,
+                  child: ListenableBuilder(
+                    listenable: focusNode,
+                    builder: (context, _) => Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.labelLarge?.copyWith(
+                        color: focusNode.hasFocus
+                            ? colors.primary
+                            : colors.onSurfaceVariant,
+                      ),
+                    ),
                   ),
                 ),
+                if (now != null && error == null)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: Space.xxs),
+                    child: Icon(
+                      Icons.check_circle,
+                      size: 16,
+                      color: context.palette.success,
+                    ),
+                  ),
                 if (hint != null)
                   Tooltip(
                     message: hint,
@@ -118,13 +154,23 @@ class MeasurementFieldTile extends StatelessWidget {
               onSubmitted: (_) => onSubmitted(),
               style: context.text.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w700,
+                color: colors.onSurface,
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
               decoration: InputDecoration(
                 isDense: true,
                 filled: false,
                 border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                focusedErrorBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(vertical: Space.xs),
                 hintText: '—',
+                hintStyle: context.text.headlineSmall?.copyWith(
+                  color: colors.outlineVariant,
+                ),
                 suffixText: format.suffix.trim(),
                 suffixStyle: context.text.labelLarge?.copyWith(
                   color: colors.onSurfaceVariant,

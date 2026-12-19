@@ -83,5 +83,7 @@
   "workerSlipBalance": "موجودہ بقایا",
   "workerSlipFooter": "آپ کی محنت کا شکریہ۔",
   "workerSlipFailed": "پرچی نہیں بن سکی",
-  "workerPieces": "{count, plural, =1{1 پیس} other{{count} پیس}}"
+  "workerPieces": "{count, plural, =1{1 پیس} other{{count} پیس}}",
+  "workerPerPiece": "فی پیس",
+  "workerEntryFullBalance": "پورا بقایا"
 }

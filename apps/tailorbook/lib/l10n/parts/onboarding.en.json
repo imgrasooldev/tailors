@@ -22,5 +22,9 @@
   "setupRegionSection": "Country and units",
   "setupCountrySearch": "Search country or currency",
   "setupUnit": "Measure in",
-  "setupSubmit": "Open my shop"
+  "setupSubmit": "Open my shop",
+  "setupShopSectionHint": "Printed on your invoices",
+  "setupContactSectionHint": "So customers can reach you",
+  "setupRegionSectionHint": "Money and measurement format",
+  "setupCountry": "Country"
 }

@@ -365,6 +365,18 @@
   "importColWhatsApp": "WhatsApp",
   "importColAddress": "Address",
   "importColNotes": "Notes",
+  "businessShopSectionHint": "Printed on invoices and messages",
+  "businessContactSectionHint": "Customers see these on every invoice",
+  "businessRegionSectionHint": "Money and measurement format",
+  "businessOrdersSectionHint": "Numbers, delivery time and charges",
+  "businessInvoiceSectionHint": "Shown at the bottom of every invoice",
+  "businessCountry": "Country",
+  "businessUnit": "Measure in",
+  "garmentDetailsHint": "How it appears when booking an order",
+  "garmentPricingHint": "Your standard rate for this garment",
+  "garmentFieldsHint": "What you measure for this garment",
+  "garmentStylesHint": "Design choices offered on each piece",
+  "garmentNameHint": "e.g. Sherwani",
   "navHome": "Home",
   "navCustomers": "Customers",
   "navOrders": "Orders",
@@ -630,6 +642,11 @@
       }
     }
   },
+  "customerSectionContactHint": "For calls, WhatsApp updates and reminders",
+  "customerSectionPersonalHint": "Helps you greet them and remember what they like",
+  "customerNotesSectionHint": "Only you can see these",
+  "customerPhoneHint": "0300 1234567",
+  "customerNameHint": "e.g. Muhammad Usman",
   "dashboardNewOrder": "New order",
   "dashboardAtAGlance": "At a glance",
   "dashboardDueSoon": "Due soon",
@@ -802,6 +819,18 @@
   "measureField": "Measurement",
   "measureValue": "Value",
   "measurePrevious": "Previous",
+  "measureFitHint": "How the customer likes it to sit",
+  "measureRegionCount": "{filled} of {total}",
+  "@measureRegionCount": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingDiaryTitle": "Your tailor diary, digital",
   "onboardingDiaryBody": "Customers, measurements, orders and payments in one place — find any customer's size in seconds.",
   "onboardingGarmentsTitle": "Every garment, every style",
@@ -826,6 +855,10 @@
   "setupCountrySearch": "Search country or currency",
   "setupUnit": "Measure in",
   "setupSubmit": "Open my shop",
+  "setupShopSectionHint": "Printed on your invoices",
+  "setupContactSectionHint": "So customers can reach you",
+  "setupRegionSectionHint": "Money and measurement format",
+  "setupCountry": "Country",
   "ordersTitle": "Orders",
   "ordersSearchHint": "Search name, phone or order no.",
   "ordersFilterActive": "Active",
@@ -1280,6 +1313,13 @@
     }
   },
   "orderExpressAutoHint": "Express charge added automatically. Edit it if needed.",
+  "orderStepCustomerHint": "Who is this order for?",
+  "orderStepPiecesHint": "Each piece keeps its own sizes and style",
+  "orderStepDatesHint": "Promised delivery, fitting and rush",
+  "orderStepPaymentHint": "Discount, advance and a note for the bill",
+  "orderBillSummary": "Bill summary",
+  "orderDueQuick": "Ready in",
+  "orderPiecePriceSection": "Price & quantity",
   "workersTitle": "Karigars",
   "workersSectionTitle": "Team",
   "workersMoreTitle": "Karigars & wages",
@@ -1445,6 +1485,8 @@
       }
     }
   },
+  "workerPerPiece": "/ pc",
+  "workerEntryFullBalance": "Full balance",
   "workshopTitle": "Workshop",
   "workshopInWorkshop": "In workshop",
   "workshopDueToday": "Due today",
@@ -1523,5 +1565,6 @@
   },
   "workshopAssignEmpty": "No karigars yet. Add one to track piece-rate wages.",
   "workshopFilterAll": "All",
-  "workshopFilterUnassigned": "Unassigned"
+  "workshopFilterUnassigned": "Unassigned",
+  "workshopPerPiece": "/ pc"
 }

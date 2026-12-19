@@ -6,11 +6,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/domain/entities/worker.dart';
 import '../../../../core/presentation/format/money_format.dart';
+import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/routes.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
-import '../widgets/worker_widgets.dart';
 import 'worker_editor_cubit.dart';
 
 class WorkerEditorPage extends StatelessWidget {
@@ -140,10 +141,16 @@ class _FormState extends State<_Form> {
       (c) => c.state.draft.isActive,
     );
     final garments = shop.catalog.visible;
+    final filled = widget.state.draft.rates.values.where((r) => r > 0).length;
     return ListView(
-      padding: Space.screen,
+      padding: const EdgeInsets.fromLTRB(
+        Space.md,
+        Space.sm,
+        Space.md,
+        Space.xxl,
+      ),
       children: [
-        WorkerSection(
+        FormSection(
           title: l10n.workerDetailsTitle,
           icon: Icons.badge_outlined,
           children: [
@@ -159,7 +166,6 @@ class _FormState extends State<_Form> {
                 errorText: _error('name'),
               ),
             ),
-            Space.gapMd,
             TextField(
               controller: _phone,
               keyboardType: TextInputType.phone,
@@ -170,10 +176,10 @@ class _FormState extends State<_Form> {
               onChanged: _cubit.phoneChanged,
               decoration: InputDecoration(
                 labelText: l10n.workerPhone,
+                hintText: '03xx xxxxxxx',
                 prefixIcon: const Icon(Icons.phone_outlined),
               ),
             ),
-            Space.gapMd,
             TextField(
               controller: _skill,
               textCapitalization: TextCapitalization.sentences,
@@ -185,78 +191,66 @@ class _FormState extends State<_Form> {
                 prefixIcon: const Icon(Icons.content_cut),
               ),
             ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.workerActive),
-              subtitle: Text(l10n.workerActiveHint),
+            FormSwitchRow(
+              icon: Icons.verified_user_outlined,
+              title: l10n.workerActive,
+              subtitle: l10n.workerActiveHint,
               value: active,
               onChanged: (v) => _cubit.activeChanged(active: v),
             ),
           ],
         ),
-        WorkerSection(
+        Space.gapMd,
+        FormSection(
           title: l10n.workerRatesTitle,
           icon: Icons.sell_outlined,
-          children: [
-            Text(
-              l10n.workerRatesHint,
-              style: context.text.bodySmall?.copyWith(
-                color: context.colors.onSurfaceVariant,
-              ),
-            ),
-            if (_error('rates') case final error?)
-              Padding(
-                padding: const EdgeInsets.only(top: Space.xs),
-                child: Text(
-                  error,
-                  style: context.text.bodySmall?.copyWith(
-                    color: context.colors.error,
+          subtitle: l10n.workerRatesHint,
+          trailing: filled == 0
+              ? null
+              : Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: context.colors.primaryContainer,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                  child: Text(
+                    '$filled',
+                    style: context.text.labelLarge?.copyWith(
+                      color: context.colors.onPrimaryContainer,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
-              ),
-            for (final garment in garments)
-              Padding(
-                padding: const EdgeInsets.only(top: Space.sm),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        garment.name.resolve(shop.language),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.text.bodyLarge,
-                      ),
-                    ),
-                    Space.gapSm,
-                    SizedBox(
-                      width: 128,
-                      child: TextField(
-                        key: ValueKey('rate-${garment.key}'),
-                        controller: _rate(garment.key, shop.moneyFormat),
-                        textAlign: TextAlign.end,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
-                        ],
-                        onChanged: (v) => _cubit.rateChanged(
-                          garment.key,
-                          shop.moneyFormat.parse(v),
-                        ),
-                        decoration: InputDecoration(
-                          isDense: true,
-                          prefixText: '${shop.profile.currencySymbol} ',
-                          hintText: '0',
-                        ),
-                      ),
-                    ),
-                  ],
+          gap: Space.sm,
+          children: [
+            if (_error('rates') case final error?)
+              Text(
+                error,
+                style: context.text.bodySmall?.copyWith(
+                  color: context.colors.error,
+                  fontWeight: FontWeight.w500,
                 ),
+              ),
+            for (final (index, garment) in garments.indexed)
+              _RateRow(
+                key: ValueKey('rate-row-${garment.key}'),
+                fieldKey: ValueKey('rate-${garment.key}'),
+                icon: TailorIcons.category(garment.category),
+                name: garment.name.resolve(shop.language),
+                symbol: shop.profile.currencySymbol,
+                perPiece: l10n.workerPerPiece,
+                controller: _rate(garment.key, shop.moneyFormat),
+                last: index == garments.length - 1,
+                onChanged: (v) =>
+                    _cubit.rateChanged(garment.key, shop.moneyFormat.parse(v)),
               ),
           ],
         ),
-        WorkerSection(
+        Space.gapMd,
+        FormSection(
           title: l10n.workerNotes,
           icon: Icons.notes_outlined,
           children: [
@@ -266,8 +260,110 @@ class _FormState extends State<_Form> {
               maxLines: 5,
               textCapitalization: TextCapitalization.sentences,
               onChanged: _cubit.notesChanged,
+              decoration: InputDecoration(
+                labelText: l10n.workerNotes,
+                alignLabelWithHint: true,
+              ),
             ),
           ],
+        ),
+      ],
+    );
+  }
+}
+
+/// One garment's piece rate: garment on the left, a compact money box on
+/// the right ("Rs 600 / pc"). Empty means "doesn't make this garment".
+class _RateRow extends StatelessWidget {
+  const new({
+    required this.fieldKey,
+    required this.icon,
+    required this.name,
+    required this.symbol,
+    required this.perPiece,
+    required this.controller,
+    required this.onChanged,
+    required this.last,
+    super.key,
+  });
+
+  final Key fieldKey;
+  final IconData icon;
+  final String name;
+  final String symbol;
+  final String perPiece;
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+  final bool last;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final amount = context.text.titleMedium?.copyWith(
+      fontWeight: FontWeight.w700,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+    return Row(
+      children: [
+        FormIconBadge(icon, size: 32),
+        Space.gapSm,
+        Expanded(
+          child: Text(
+            name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: context.text.bodyLarge?.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+        Space.gapSm,
+        SizedBox(
+          width: 128,
+          child: TextField(
+            key: fieldKey,
+            controller: controller,
+            textAlign: TextAlign.end,
+            style: amount,
+            textInputAction: last ? TextInputAction.done : TextInputAction.next,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp('[0-9.,]')),
+            ],
+            onChanged: onChanged,
+            decoration: InputDecoration(
+              isDense: true,
+              hintText: '—',
+              hintStyle: amount?.copyWith(
+                color: c.onSurfaceVariant.withValues(alpha: 0.45),
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 4,
+                vertical: 12,
+              ),
+              prefixIcon: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 10, end: 2),
+                child: Text(
+                  symbol,
+                  style: context.text.bodyMedium?.copyWith(
+                    color: c.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              prefixIconConstraints: const BoxConstraints(),
+              suffixIcon: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 2, end: 10),
+                child: Text(
+                  perPiece,
+                  style: context.text.bodySmall?.copyWith(
+                    color: c.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              suffixIconConstraints: const BoxConstraints(),
+            ),
+          ),
         ),
       ],
     );

@@ -1,6 +1,8 @@
 import 'package:kit_ui/kit_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'field_border.dart';
+
 /// TailorBook's look: deep "ink navy" with a warm brass accent — the colours
 /// of a tailor's chalk, thread and measuring tape — on calm, roomy surfaces.
 ///
@@ -119,9 +121,87 @@ abstract final class TailorTheme {
         color: colors.outlineVariant.withValues(alpha: 0.6),
         space: 1,
       ),
+      inputDecorationTheme: _fields(colors, text, brightness),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: colors.primary,
+        selectionColor: colors.primary.withValues(alpha: 0.25),
+        selectionHandleColor: colors.primary,
+      ),
       listTileTheme: kit.listTileTheme.copyWith(
         shape: const RoundedRectangleBorder(borderRadius: Corners.mdBorder),
       ),
+    );
+  }
+
+  /// Text fields: a bright, softly bordered box with the label inside it.
+  /// Focus turns the ring, label and icon to the brand colour; errors turn
+  /// them red. Works on the page background and inside cards alike.
+  static InputDecorationTheme _fields(
+    ColorScheme colors,
+    TextTheme text,
+    Brightness brightness,
+  ) {
+    final light = brightness == Brightness.light;
+    final rest = colors.outlineVariant.withValues(alpha: light ? 0.9 : 0.6);
+    Color tint(Set<WidgetState> s, {required Color idle}) {
+      if (s.contains(WidgetState.disabled)) {
+        return colors.onSurface.withValues(alpha: 0.38);
+      }
+      if (s.contains(WidgetState.error)) return colors.error;
+      if (s.contains(WidgetState.focused)) return colors.primary;
+      return idle;
+    }
+
+    return InputDecorationTheme(
+      filled: true,
+      fillColor: WidgetStateColor.resolveWith(
+        (s) => s.contains(WidgetState.disabled)
+            ? colors.onSurface.withValues(alpha: 0.04)
+            : light
+            ? colors.surfaceContainerLowest
+            : colors.surfaceContainerHigh,
+      ),
+      hoverColor: colors.primary.withValues(alpha: 0.04),
+      contentPadding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      border: FieldBorder(borderSide: BorderSide(color: rest)),
+      enabledBorder: FieldBorder(borderSide: BorderSide(color: rest)),
+      focusedBorder: FieldBorder(
+        borderSide: BorderSide(color: colors.primary, width: 2),
+      ),
+      errorBorder: FieldBorder(borderSide: BorderSide(color: colors.error)),
+      focusedErrorBorder: FieldBorder(
+        borderSide: BorderSide(color: colors.error, width: 2),
+      ),
+      disabledBorder: FieldBorder(
+        borderSide: BorderSide(color: rest.withValues(alpha: 0.4)),
+      ),
+      labelStyle: WidgetStateTextStyle.resolveWith(
+        (s) => (text.bodyLarge ?? const TextStyle()).copyWith(
+          color: tint(s, idle: colors.onSurfaceVariant),
+        ),
+      ),
+      floatingLabelStyle: WidgetStateTextStyle.resolveWith(
+        (s) => (text.bodyMedium ?? const TextStyle()).copyWith(
+          fontWeight: FontWeight.w600,
+          color: tint(s, idle: colors.onSurfaceVariant),
+        ),
+      ),
+      hintStyle: text.bodyLarge?.copyWith(
+        color: colors.onSurfaceVariant.withValues(alpha: 0.6),
+      ),
+      helperStyle: text.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+      errorStyle: text.bodySmall?.copyWith(
+        color: colors.error,
+        fontWeight: FontWeight.w500,
+      ),
+      prefixIconColor: WidgetStateColor.resolveWith(
+        (s) => tint(s, idle: colors.onSurfaceVariant),
+      ),
+      suffixIconColor: WidgetStateColor.resolveWith(
+        (s) => tint(s, idle: colors.onSurfaceVariant),
+      ),
+      prefixStyle: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+      suffixStyle: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
     );
   }
 }

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/domain/entities/business_profile.dart';
 import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/presentation/failure_message.dart';
 import '../widgets/country_sheet.dart';
@@ -139,13 +140,16 @@ class _ProfileFormState extends State<_ProfileForm> {
             FormGroup(
               title: l10n.setupShopSection,
               icon: Icons.storefront_outlined,
+              subtitle: l10n.businessShopSectionHint,
               children: [
                 TextField(
                   controller: _name,
                   textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
                   onChanged: (v) => cubit.update((p) => p.copyWith(name: v)),
                   decoration: InputDecoration(
                     labelText: l10n.setupShopName,
+                    prefixIcon: const Icon(Icons.storefront_outlined),
                     errorText: errors['name'] == null
                         ? null
                         : l10n.setupNameRequired,
@@ -154,19 +158,27 @@ class _ProfileFormState extends State<_ProfileForm> {
                 TextField(
                   controller: _owner,
                   textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.name],
                   onChanged: (v) =>
                       cubit.update((p) => p.copyWith(ownerName: v)),
-                  decoration: InputDecoration(labelText: l10n.setupOwnerName),
+                  decoration: InputDecoration(
+                    labelText: l10n.setupOwnerName,
+                    prefixIcon: const Icon(Icons.person_outline),
+                  ),
                 ),
               ],
             ),
             FormGroup(
               title: l10n.setupContactSection,
               icon: Icons.contact_phone_outlined,
+              subtitle: l10n.businessContactSectionHint,
               children: [
                 TextField(
                   controller: _phone,
                   keyboardType: TextInputType.phone,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.telephoneNumber],
                   onChanged: (v) => cubit.update((p) => p.copyWith(phone: v)),
                   decoration: InputDecoration(
                     labelText: l10n.setupPhone,
@@ -176,6 +188,7 @@ class _ProfileFormState extends State<_ProfileForm> {
                 TextField(
                   controller: _whatsapp,
                   keyboardType: TextInputType.phone,
+                  textInputAction: TextInputAction.next,
                   onChanged: (v) =>
                       cubit.update((p) => p.copyWith(whatsapp: v)),
                   decoration: InputDecoration(
@@ -185,6 +198,7 @@ class _ProfileFormState extends State<_ProfileForm> {
                 ),
                 TextField(
                   controller: _address,
+                  textCapitalization: TextCapitalization.sentences,
                   minLines: 1,
                   maxLines: 3,
                   onChanged: (v) => cubit.update((p) => p.copyWith(address: v)),
@@ -198,13 +212,13 @@ class _ProfileFormState extends State<_ProfileForm> {
             FormGroup(
               title: l10n.setupRegionSection,
               icon: Icons.public,
+              subtitle: l10n.businessRegionSectionHint,
               children: [
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.flag_outlined),
-                  title: Text(country?.name ?? _p.countryCode),
-                  subtitle: Text(_p.currencyCode),
-                  trailing: const Icon(Icons.expand_more),
+                FormPickerRow(
+                  icon: Icons.flag_outlined,
+                  label: l10n.businessCountry,
+                  value:
+                      '${country?.name ?? _p.countryCode} · ${_p.currencyCode}',
                   onTap: () async {
                     final picked = await showCountrySheet(
                       context,
@@ -219,9 +233,16 @@ class _ProfileFormState extends State<_ProfileForm> {
                       cubit.update((p) => p.copyWith(currencySymbol: v.trim())),
                   decoration: InputDecoration(
                     labelText: l10n.businessCurrencySymbol,
+                    prefixIcon: const Icon(Icons.payments_outlined),
                   ),
                 ),
-                Text(l10n.setupUnit, style: context.text.bodyMedium),
+                Text(
+                  l10n.businessUnit,
+                  style: context.text.bodyMedium?.copyWith(
+                    color: context.colors.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 SegmentedButton<MeasurementUnit>(
                   showSelectedIcon: false,
                   segments: [
@@ -237,13 +258,16 @@ class _ProfileFormState extends State<_ProfileForm> {
             FormGroup(
               title: l10n.businessOrdersSection,
               icon: Icons.receipt_long_outlined,
+              subtitle: l10n.businessOrdersSectionHint,
               children: [
                 TextField(
                   controller: _prefix,
                   onChanged: (v) =>
                       cubit.update((p) => p.copyWith(orderPrefix: v)),
+                  textCapitalization: TextCapitalization.characters,
                   decoration: InputDecoration(
                     labelText: l10n.businessOrderPrefix,
+                    prefixIcon: const Icon(Icons.tag),
                     helperText: l10n.businessNextOrder(
                       '${_p.orderPrefix}${_p.nextOrderNumber}',
                     ),
@@ -252,7 +276,8 @@ class _ProfileFormState extends State<_ProfileForm> {
                         : l10n.businessPrefixRequired,
                   ),
                 ),
-                _Stepper(
+                FormStepperRow(
+                  icon: Icons.event_available_outlined,
                   label: l10n.businessDeliveryDays,
                   value: l10n.businessDays(_p.defaultDeliveryDays),
                   onMinus: _p.defaultDeliveryDays > 0
@@ -286,6 +311,7 @@ class _ProfileFormState extends State<_ProfileForm> {
                   decoration: InputDecoration(
                     labelText: l10n.businessTax,
                     suffixText: '%',
+                    prefixIcon: const Icon(Icons.percent),
                     helperText: l10n.businessTaxHint,
                   ),
                 ),
@@ -313,12 +339,14 @@ class _ProfileFormState extends State<_ProfileForm> {
                     helperMaxLines: 2,
                   ),
                 ),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.notifications_active_outlined),
-                  title: Text(l10n.businessReminderTime),
-                  subtitle: Text(l10n.businessReminderHint),
-                  trailing: Text(hourLabel, style: context.text.titleSmall),
+                FormPickerRow(
+                  icon: Icons.notifications_active_outlined,
+                  label: l10n.businessReminderTime,
+                  value: hourLabel,
+                  trailing: Icon(
+                    Icons.schedule,
+                    color: context.colors.onSurfaceVariant,
+                  ),
                   onTap: () async {
                     final picked = await showTimePicker(
                       context: context,
@@ -336,11 +364,13 @@ class _ProfileFormState extends State<_ProfileForm> {
             FormGroup(
               title: l10n.businessInvoiceSection,
               icon: Icons.description_outlined,
+              subtitle: l10n.businessInvoiceSectionHint,
               children: [
                 TextField(
                   controller: _terms,
                   minLines: 3,
                   maxLines: 6,
+                  textCapitalization: TextCapitalization.sentences,
                   onChanged: (v) =>
                       cubit.update((p) => p.copyWith(invoiceTerms: v)),
                   decoration: InputDecoration(
@@ -356,43 +386,4 @@ class _ProfileFormState extends State<_ProfileForm> {
       ),
     );
   }
-}
-
-class _Stepper extends StatelessWidget {
-  const new({
-    required this.label,
-    required this.value,
-    required this.onMinus,
-    required this.onPlus,
-  });
-
-  final String label;
-  final String value;
-  final VoidCallback? onMinus;
-  final VoidCallback? onPlus;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(child: Text(label, style: context.text.bodyMedium)),
-      IconButton.filledTonal(
-        tooltip: '−',
-        onPressed: onMinus,
-        icon: const Icon(Icons.remove),
-      ),
-      SizedBox(
-        width: 88,
-        child: Text(
-          value,
-          textAlign: TextAlign.center,
-          style: context.text.titleSmall,
-        ),
-      ),
-      IconButton.filledTonal(
-        tooltip: '+',
-        onPressed: onPlus,
-        icon: const Icon(Icons.add),
-      ),
-    ],
-  );
 }

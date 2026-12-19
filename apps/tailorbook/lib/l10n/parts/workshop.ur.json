@@ -23,5 +23,6 @@
   "workshopUnassigned": "{piece} سے کاریگر ہٹا دیا",
   "workshopAssignEmpty": "ابھی کوئی کاریگر نہیں۔ فی پیس اُجرت کے لیے شامل کریں۔",
   "workshopFilterAll": "سب",
-  "workshopFilterUnassigned": "بغیر کاریگر"
+  "workshopFilterUnassigned": "بغیر کاریگر",
+  "workshopPerPiece": "فی پیس"
 }

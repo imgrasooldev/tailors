@@ -1652,6 +1652,78 @@ abstract class AppLocalizations {
   /// **'Notes'**
   String get importColNotes;
 
+  /// No description provided for @businessShopSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed on invoices and messages'**
+  String get businessShopSectionHint;
+
+  /// No description provided for @businessContactSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers see these on every invoice'**
+  String get businessContactSectionHint;
+
+  /// No description provided for @businessRegionSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Money and measurement format'**
+  String get businessRegionSectionHint;
+
+  /// No description provided for @businessOrdersSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers, delivery time and charges'**
+  String get businessOrdersSectionHint;
+
+  /// No description provided for @businessInvoiceSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown at the bottom of every invoice'**
+  String get businessInvoiceSectionHint;
+
+  /// No description provided for @businessCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get businessCountry;
+
+  /// No description provided for @businessUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure in'**
+  String get businessUnit;
+
+  /// No description provided for @garmentDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How it appears when booking an order'**
+  String get garmentDetailsHint;
+
+  /// No description provided for @garmentPricingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your standard rate for this garment'**
+  String get garmentPricingHint;
+
+  /// No description provided for @garmentFieldsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What you measure for this garment'**
+  String get garmentFieldsHint;
+
+  /// No description provided for @garmentStylesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Design choices offered on each piece'**
+  String get garmentStylesHint;
+
+  /// No description provided for @garmentNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Sherwani'**
+  String get garmentNameHint;
+
   /// No description provided for @navHome.
   ///
   /// In en, this message translates to:
@@ -2670,6 +2742,36 @@ abstract class AppLocalizations {
   /// **'Bal {amount}'**
   String customerLedgerBalance(String amount);
 
+  /// No description provided for @customerSectionContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For calls, WhatsApp updates and reminders'**
+  String get customerSectionContactHint;
+
+  /// No description provided for @customerSectionPersonalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps you greet them and remember what they like'**
+  String get customerSectionPersonalHint;
+
+  /// No description provided for @customerNotesSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see these'**
+  String get customerNotesSectionHint;
+
+  /// No description provided for @customerPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0300 1234567'**
+  String get customerPhoneHint;
+
+  /// No description provided for @customerNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Muhammad Usman'**
+  String get customerNameHint;
+
   /// No description provided for @dashboardNewOrder.
   ///
   /// In en, this message translates to:
@@ -3180,6 +3282,18 @@ abstract class AppLocalizations {
   /// **'Previous'**
   String get measurePrevious;
 
+  /// No description provided for @measureFitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How the customer likes it to sit'**
+  String get measureFitHint;
+
+  /// No description provided for @measureRegionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{filled} of {total}'**
+  String measureRegionCount(int filled, int total);
+
   /// No description provided for @onboardingDiaryTitle.
   ///
   /// In en, this message translates to:
@@ -3323,6 +3437,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open my shop'**
   String get setupSubmit;
+
+  /// No description provided for @setupShopSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed on your invoices'**
+  String get setupShopSectionHint;
+
+  /// No description provided for @setupContactSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'So customers can reach you'**
+  String get setupContactSectionHint;
+
+  /// No description provided for @setupRegionSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Money and measurement format'**
+  String get setupRegionSectionHint;
+
+  /// No description provided for @setupCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get setupCountry;
 
   /// No description provided for @ordersTitle.
   ///
@@ -4394,6 +4532,48 @@ abstract class AppLocalizations {
   /// **'Express charge added automatically. Edit it if needed.'**
   String get orderExpressAutoHint;
 
+  /// No description provided for @orderStepCustomerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is this order for?'**
+  String get orderStepCustomerHint;
+
+  /// No description provided for @orderStepPiecesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each piece keeps its own sizes and style'**
+  String get orderStepPiecesHint;
+
+  /// No description provided for @orderStepDatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Promised delivery, fitting and rush'**
+  String get orderStepDatesHint;
+
+  /// No description provided for @orderStepPaymentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount, advance and a note for the bill'**
+  String get orderStepPaymentHint;
+
+  /// No description provided for @orderBillSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill summary'**
+  String get orderBillSummary;
+
+  /// No description provided for @orderDueQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready in'**
+  String get orderDueQuick;
+
+  /// No description provided for @orderPiecePriceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Price & quantity'**
+  String get orderPiecePriceSection;
+
   /// No description provided for @workersTitle.
   ///
   /// In en, this message translates to:
@@ -4904,6 +5084,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 piece} other{{count} pieces}}'**
   String workerPieces(int count);
 
+  /// No description provided for @workerPerPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'/ pc'**
+  String get workerPerPiece;
+
+  /// No description provided for @workerEntryFullBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Full balance'**
+  String get workerEntryFullBalance;
+
   /// No description provided for @workshopTitle.
   ///
   /// In en, this message translates to:
@@ -5053,6 +5245,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unassigned'**
   String get workshopFilterUnassigned;
+
+  /// No description provided for @workshopPerPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'/ pc'**
+  String get workshopPerPiece;
 }
 
 class _AppLocalizationsDelegate

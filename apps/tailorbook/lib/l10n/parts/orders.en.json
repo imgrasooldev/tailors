@@ -452,5 +452,12 @@
       }
     }
   },
-  "orderExpressAutoHint": "Express charge added automatically. Edit it if needed."
+  "orderExpressAutoHint": "Express charge added automatically. Edit it if needed.",
+  "orderStepCustomerHint": "Who is this order for?",
+  "orderStepPiecesHint": "Each piece keeps its own sizes and style",
+  "orderStepDatesHint": "Promised delivery, fitting and rush",
+  "orderStepPaymentHint": "Discount, advance and a note for the bill",
+  "orderBillSummary": "Bill summary",
+  "orderDueQuick": "Ready in",
+  "orderPiecePriceSection": "Price & quantity"
 }

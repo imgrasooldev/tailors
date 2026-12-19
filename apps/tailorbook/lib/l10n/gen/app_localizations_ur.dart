@@ -899,6 +899,42 @@ class AppLocalizationsUr extends AppLocalizations {
   String get importColNotes => 'نوٹس';
 
   @override
+  String get businessShopSectionHint => 'انوائس اور پیغامات پر چھپتا ہے';
+
+  @override
+  String get businessContactSectionHint => 'گاہک یہ ہر انوائس پر دیکھتے ہیں';
+
+  @override
+  String get businessRegionSectionHint => 'رقم اور ناپ کا انداز';
+
+  @override
+  String get businessOrdersSectionHint => 'نمبر، ڈیلیوری کا وقت اور چارجز';
+
+  @override
+  String get businessInvoiceSectionHint => 'ہر انوائس کے نیچے دکھائی دیتا ہے';
+
+  @override
+  String get businessCountry => 'ملک';
+
+  @override
+  String get businessUnit => 'ناپ کی اکائی';
+
+  @override
+  String get garmentDetailsHint => 'آرڈر بُک کرتے وقت ایسے نظر آئے گا';
+
+  @override
+  String get garmentPricingHint => 'اس کپڑے کا آپ کا عام ریٹ';
+
+  @override
+  String get garmentFieldsHint => 'اس کپڑے کے لیے آپ کیا ناپتے ہیں';
+
+  @override
+  String get garmentStylesHint => 'ہر پیس پر ڈیزائن کے انتخاب';
+
+  @override
+  String get garmentNameHint => 'مثلاً شیروانی';
+
+  @override
   String get navHome => 'ہوم';
 
   @override
@@ -1476,6 +1512,23 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get customerSectionContactHint =>
+      'کال، واٹس ایپ اپڈیٹس اور یاد دہانی کے لیے';
+
+  @override
+  String get customerSectionPersonalHint =>
+      'خوش آمدید کہنے اور ان کی پسند یاد رکھنے میں مدد';
+
+  @override
+  String get customerNotesSectionHint => 'یہ صرف آپ دیکھ سکتے ہیں';
+
+  @override
+  String get customerPhoneHint => '0300 1234567';
+
+  @override
+  String get customerNameHint => 'مثلاً محمد عثمان';
+
+  @override
   String get dashboardNewOrder => 'نیا آرڈر';
 
   @override
@@ -1790,6 +1843,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get measurePrevious => 'پچھلا';
 
   @override
+  String get measureFitHint => 'گاہک کو کیسی فٹنگ پسند ہے';
+
+  @override
+  String measureRegionCount(int filled, int total) {
+    return '$filled از $total';
+  }
+
+  @override
   String get onboardingDiaryTitle => 'آپ کی درزی ڈائری، اب ڈیجیٹل';
 
   @override
@@ -1865,6 +1926,18 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get setupSubmit => 'میری دکان کھولیں';
+
+  @override
+  String get setupShopSectionHint => 'آپ کی انوائس پر چھپتا ہے';
+
+  @override
+  String get setupContactSectionHint => 'تاکہ گاہک آپ سے رابطہ کر سکیں';
+
+  @override
+  String get setupRegionSectionHint => 'رقم اور ناپ کا انداز';
+
+  @override
+  String get setupCountry => 'ملک';
 
   @override
   String get ordersTitle => 'آرڈرز';
@@ -2537,6 +2610,27 @@ class AppLocalizationsUr extends AppLocalizations {
       'ایکسپریس چارج خود بخود لگ گیا۔ چاہیں تو بدل دیں۔';
 
   @override
+  String get orderStepCustomerHint => 'یہ آرڈر کس کا ہے؟';
+
+  @override
+  String get orderStepPiecesHint => 'ہر پیس کا اپنا ناپ اور ڈیزائن';
+
+  @override
+  String get orderStepDatesHint => 'ڈیلیوری، ٹرائل اور جلدی کا کام';
+
+  @override
+  String get orderStepPaymentHint => 'رعایت، ایڈوانس اور بل کے لیے نوٹ';
+
+  @override
+  String get orderBillSummary => 'بل کا خلاصہ';
+
+  @override
+  String get orderDueQuick => 'تیار ہو گا';
+
+  @override
+  String get orderPiecePriceSection => 'قیمت اور تعداد';
+
+  @override
   String get workersTitle => 'کاریگر';
 
   @override
@@ -2832,6 +2926,12 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get workerPerPiece => 'فی پیس';
+
+  @override
+  String get workerEntryFullBalance => 'پورا بقایا';
+
+  @override
   String get workshopTitle => 'ورکشاپ';
 
   @override
@@ -2926,4 +3026,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get workshopFilterUnassigned => 'بغیر کاریگر';
+
+  @override
+  String get workshopPerPiece => 'فی پیس';
 }

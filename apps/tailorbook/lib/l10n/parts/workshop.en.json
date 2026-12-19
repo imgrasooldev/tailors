@@ -77,5 +77,6 @@
   },
   "workshopAssignEmpty": "No karigars yet. Add one to track piece-rate wages.",
   "workshopFilterAll": "All",
-  "workshopFilterUnassigned": "Unassigned"
+  "workshopFilterUnassigned": "Unassigned",
+  "workshopPerPiece": "/ pc"
 }

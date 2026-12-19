@@ -66,7 +66,9 @@ class _CustomerPickerState extends State<_CustomerPicker> {
               Expanded(
                 child: Text(
                   l10n.orderPickCustomer,
-                  style: context.text.titleLarge,
+                  style: context.text.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               FilledButton.tonalIcon(
@@ -79,12 +81,14 @@ class _CustomerPickerState extends State<_CustomerPicker> {
         ),
         Padding(
           padding: const EdgeInsets.all(Space.md),
-          child: SearchBar(
-            autoFocus: true,
-            hintText: l10n.orderSearchCustomer,
-            leading: const Icon(Icons.search),
-            elevation: const WidgetStatePropertyAll(0),
+          child: TextField(
+            autofocus: true,
+            textInputAction: TextInputAction.search,
             onChanged: _search,
+            decoration: InputDecoration(
+              hintText: l10n.orderSearchCustomer,
+              prefixIcon: const Icon(Icons.search),
+            ),
           ),
         ),
         Expanded(

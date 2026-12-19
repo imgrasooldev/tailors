@@ -10,7 +10,7 @@ import '../../../../core/domain/entities/order.dart';
 import '../../../../core/presentation/format/measure_format.dart';
 import '../../../../core/presentation/labels.dart';
 import '../../../../core/presentation/shop/shop_context.dart';
-import '../../../../core/presentation/widgets/tailor_widgets.dart';
+import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import 'money_field.dart';
 
@@ -188,91 +188,111 @@ class _PieceEditorPageState extends State<PieceEditorPage> {
               Space.xxl * 2,
             ),
             children: [
-              _QuantityAndPrice(
-                draft: _draft,
-                onChanged: (d) => setState(() => _draft = d),
+              FormSection(
+                icon: Icons.sell_outlined,
+                title: l10n.orderPiecePriceSection,
+                children: [
+                  _QuantityAndPrice(
+                    draft: _draft,
+                    onChanged: (d) => setState(() => _draft = d),
+                  ),
+                ],
               ),
-              SectionHeader(
-                l10n.orderPieceMeasurements,
-                action: widget.takeMeasurements == null
+              Space.gapMd,
+              FormSection(
+                icon: Icons.straighten,
+                title: l10n.orderPieceMeasurements,
+                subtitle: _loadedFrom == null
                     ? null
-                    : l10n.orderPieceTakeNew,
-                onAction: widget.takeMeasurements == null ? null : _takeNew,
+                    : l10n.orderPieceMeasuredOn(shop.date(_loadedFrom!)),
+                trailing: widget.takeMeasurements == null
+                    ? null
+                    : TextButton(
+                        onPressed: _takeNew,
+                        child: Text(l10n.orderPieceTakeNew),
+                      ),
+                children: [
+                  if (_loading) const LinearProgressIndicator(),
+                  _MeasurementGrid(
+                    fields: fields,
+                    controller: _controller,
+                    suffix: _format.suffix.trim(),
+                    language: shop.language,
+                    onChanged: _setMeasurement,
+                  ),
+                  SegmentedButton<FitPreference>(
+                    segments: [
+                      for (final f in FitPreference.values)
+                        ButtonSegment(value: f, label: Text(l10n.fit(f))),
+                    ],
+                    selected: {_draft.fit},
+                    onSelectionChanged: (s) =>
+                        setState(() => _draft = _draft.copyWith(fit: s.first)),
+                  ),
+                ],
               ),
-              if (_loading) const LinearProgressIndicator(),
-              if (_loadedFrom case final at?)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: Space.sm),
-                  child: Text(
-                    l10n.orderPieceMeasuredOn(shop.date(at)),
-                    style: context.text.bodySmall?.copyWith(
-                      color: context.colors.onSurfaceVariant,
+              if (groups.isNotEmpty) ...[
+                Space.gapMd,
+                FormSection(
+                  icon: Icons.design_services_outlined,
+                  title: l10n.orderPieceDesign,
+                  gap: Space.sm + Space.xxs,
+                  children: [
+                    for (final group in groups)
+                      _StyleGroupChips(
+                        group: group,
+                        selected: _draft.styles[group.key],
+                        language: shop.language,
+                        onSelected: (option) => _setStyle(group.key, option),
+                      ),
+                  ],
+                ),
+              ],
+              Space.gapMd,
+              FormSection(
+                icon: Icons.texture,
+                title: l10n.orderPieceFabric,
+                children: [
+                  SegmentedButton<FabricSource>(
+                    segments: [
+                      for (final s in FabricSource.values)
+                        ButtonSegment(
+                          value: s,
+                          label: Text(l10n.fabric(s)),
+                          icon: Icon(
+                            s == FabricSource.customer
+                                ? Icons.person_outline
+                                : Icons.storefront_outlined,
+                          ),
+                        ),
+                    ],
+                    selected: {_draft.fabricSource},
+                    onSelectionChanged: (s) => setState(
+                      () => _draft = _draft.copyWith(fabricSource: s.first),
                     ),
                   ),
-                ),
-              _MeasurementGrid(
-                fields: fields,
-                controller: _controller,
-                suffix: _format.suffix.trim(),
-                language: shop.language,
-                onChanged: _setMeasurement,
-              ),
-              Space.gapMd,
-              SegmentedButton<FitPreference>(
-                segments: [
-                  for (final f in FitPreference.values)
-                    ButtonSegment(value: f, label: Text(l10n.fit(f))),
-                ],
-                selected: {_draft.fit},
-                onSelectionChanged: (s) =>
-                    setState(() => _draft = _draft.copyWith(fit: s.first)),
-              ),
-              if (groups.isNotEmpty) SectionHeader(l10n.orderPieceDesign),
-              for (final group in groups)
-                _StyleGroupChips(
-                  group: group,
-                  selected: _draft.styles[group.key],
-                  language: shop.language,
-                  onSelected: (option) => _setStyle(group.key, option),
-                ),
-              SectionHeader(l10n.orderPieceFabric),
-              SegmentedButton<FabricSource>(
-                segments: [
-                  for (final s in FabricSource.values)
-                    ButtonSegment(
-                      value: s,
-                      label: Text(l10n.fabric(s)),
-                      icon: Icon(
-                        s == FabricSource.customer
-                            ? Icons.person_outline
-                            : Icons.storefront_outlined,
-                      ),
+                  TextField(
+                    controller: _fabricNotes,
+                    textInputAction: TextInputAction.next,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: l10n.orderPieceFabricNotes,
+                      hintText: l10n.orderPieceFabricHint,
+                      prefixIcon: const Icon(Icons.texture),
                     ),
+                  ),
+                  TextField(
+                    controller: _notes,
+                    minLines: 2,
+                    maxLines: 5,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: l10n.orderPieceNotes,
+                      hintText: l10n.orderPieceNotesHint,
+                      alignLabelWithHint: true,
+                    ),
+                  ),
                 ],
-                selected: {_draft.fabricSource},
-                onSelectionChanged: (s) => setState(
-                  () => _draft = _draft.copyWith(fabricSource: s.first),
-                ),
-              ),
-              Space.gapMd,
-              TextField(
-                controller: _fabricNotes,
-                decoration: InputDecoration(
-                  labelText: l10n.orderPieceFabricNotes,
-                  hintText: l10n.orderPieceFabricHint,
-                  prefixIcon: const Icon(Icons.texture),
-                ),
-              ),
-              Space.gapMd,
-              TextField(
-                controller: _notes,
-                minLines: 2,
-                maxLines: 5,
-                decoration: InputDecoration(
-                  labelText: l10n.orderPieceNotes,
-                  hintText: l10n.orderPieceNotesHint,
-                  alignLabelWithHint: true,
-                ),
               ),
             ],
           ),
@@ -330,43 +350,47 @@ class _QuantityAndPrice extends StatelessWidget {
           child: MoneyField(
             label: l10n.orderPiecePrice,
             value: draft.unitPrice,
+            textInputAction: TextInputAction.next,
             onChanged: (v) => onChanged(draft.copyWith(unitPrice: v)),
           ),
         ),
         Space.gapMd,
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: context.colors.surfaceContainerHighest.withValues(
-              alpha: 0.5,
-            ),
-            borderRadius: Corners.smBorder,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconButton(
-                tooltip: l10n.orderQtyLess,
-                icon: const Icon(Icons.remove),
-                onPressed: draft.quantity > 1
-                    ? () => onChanged(
-                        draft.copyWith(quantity: draft.quantity - 1),
-                      )
-                    : null,
-              ),
-              Semantics(
-                label: l10n.orderQty,
-                child: Text(
-                  '${draft.quantity}',
-                  style: context.text.titleLarge,
+        SizedBox(
+          height: 60,
+          child: FieldShell(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: l10n.orderQtyLess,
+                  icon: const Icon(Icons.remove),
+                  onPressed: draft.quantity > 1
+                      ? () => onChanged(
+                          draft.copyWith(quantity: draft.quantity - 1),
+                        )
+                      : null,
                 ),
-              ),
-              IconButton(
-                tooltip: l10n.orderQtyMore,
-                icon: const Icon(Icons.add),
-                onPressed: () =>
-                    onChanged(draft.copyWith(quantity: draft.quantity + 1)),
-              ),
-            ],
+                Semantics(
+                  label: l10n.orderQty,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minWidth: 24),
+                    child: Text(
+                      '${draft.quantity}',
+                      textAlign: TextAlign.center,
+                      style: context.text.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: l10n.orderQtyMore,
+                  icon: Icon(Icons.add, color: context.colors.primary),
+                  onPressed: () =>
+                      onChanged(draft.copyWith(quantity: draft.quantity + 1)),
+                ),
+              ],
+            ),
           ),
         ),
       ],
@@ -441,7 +465,7 @@ class _StyleGroupChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: Space.md),
+    padding: EdgeInsets.zero,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -449,6 +473,7 @@ class _StyleGroupChips extends StatelessWidget {
           group.name.resolve(language),
           style: context.text.labelLarge?.copyWith(
             color: context.colors.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
           ),
         ),
         Space.gapXs,

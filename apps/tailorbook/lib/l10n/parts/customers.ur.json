@@ -108,5 +108,10 @@
   "customerLedger": "کھاتہ",
   "customerLedgerLess": "کم دکھائیں",
   "customerLedgerOrder": "آرڈر {number}",
-  "customerLedgerBalance": "باقی {amount}"
+  "customerLedgerBalance": "باقی {amount}",
+  "customerSectionContactHint": "کال، واٹس ایپ اپڈیٹس اور یاد دہانی کے لیے",
+  "customerSectionPersonalHint": "خوش آمدید کہنے اور ان کی پسند یاد رکھنے میں مدد",
+  "customerNotesSectionHint": "یہ صرف آپ دیکھ سکتے ہیں",
+  "customerPhoneHint": "0300 1234567",
+  "customerNameHint": "مثلاً محمد عثمان"
 }

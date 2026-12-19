@@ -287,6 +287,11 @@ void main() {
     await settle(tester);
     await snap('13b_karigar_work');
     await shot('14_karigar_edit', AppRoutes.workerEdit(ids['worker']!));
+    await shot('15_customer_new', AppRoutes.customerNew);
+    await shot('16_customer_edit', AppRoutes.customerEdit(ids['customer']!));
+    await shot('17_shop_profile', AppRoutes.businessProfile);
+    await shot('18_garment_new', AppRoutes.garmentNew);
+    await shot('19_new_order_blank', AppRoutes.orderNew());
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
