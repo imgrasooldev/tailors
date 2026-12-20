@@ -12,6 +12,7 @@ import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../domain/guide_content.dart';
 import '../guide_cubit.dart';
+import '../widgets/art_plate.dart';
 import '../widgets/guide_widgets.dart';
 
 /// One season trend: palette, the look, which measurements matter, how to
@@ -60,8 +61,24 @@ class TrendPage extends StatelessWidget {
         ],
       ),
       body: ListView(
+        // A new trend opened over the same route starts at the top.
+        key: ValueKey(trend.id),
         padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.md, Space.xxl),
         children: [
+          if (state.flatFor(trend.id) case final flat?) ...[
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 360),
+                child: ArtPlate(
+                  key: const Key('trend-flat'),
+                  image: ArtImage(flat, title: trend.title),
+                  padding: Space.md,
+                  radius: Corners.lg,
+                ),
+              ),
+            ),
+            Space.gapMd,
+          ],
           _Hero(trend: trend),
           if (trend.details.isNotEmpty) ...[
             Space.gapMd,
@@ -133,7 +150,19 @@ class TrendPage extends StatelessWidget {
                     horizontal: Space.md,
                     vertical: Space.xs,
                   ),
-                  leading: FormIconBadge(guideCategoryIcon(lesson.category)),
+                  leading: switch (state.coverFor(lesson.id)) {
+                    final cover? => Container(
+                      width: 52,
+                      height: 40,
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        color: plateColor,
+                        borderRadius: BorderRadius.circular(Corners.sm),
+                      ),
+                      child: ArtSvg(cover),
+                    ),
+                    null => FormIconBadge(guideCategoryIcon(lesson.category)),
+                  },
                   title: Text(
                     lesson.title,
                     style: context.text.titleSmall?.copyWith(

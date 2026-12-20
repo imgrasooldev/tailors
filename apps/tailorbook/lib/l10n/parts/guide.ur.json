@@ -63,5 +63,15 @@
   "guideClassic2": "مقبول",
   "guideClassic3": "ہمیشہ کا پسندیدہ",
   "guideClassicLabel": "روایتی ڈیزائن",
-  "guideDesignsCount": "{count, plural, =1{1 ڈیزائن} other{{count} ڈیزائن}}"
+  "guideDesignsCount": "{count, plural, =1{1 ڈیزائن} other{{count} ڈیزائن}}",
+  "guideArtCounter": "{index} / {total}",
+  "guideShowCustomer": "گاہک کو دکھائیں",
+  "guideDictionaryTitle": "تصویری لغت",
+  "guideDictionaryHint": "گلے، کالر، بازو… گاہک کو دکھا کر ڈیزائن چنوائیں",
+  "guideDictionaryMatches": "{count, plural, =1{1 نتیجہ} other{{count} نتائج}}",
+  "guideItemsCount": "{count, plural, =1{1 ڈیزائن} other{{count} ڈیزائن}}",
+  "guideChartsTitle": "ناپ کے چارٹ",
+  "guideChartsHint": "فیتہ کہاں رکھنا ہے، ایک ایک کر کے",
+  "guidePointsCount": "{count, plural, =1{1 ناپ} other{{count} ناپ}}",
+  "guideChartPoints": "ناپ کی جگہیں"
 }

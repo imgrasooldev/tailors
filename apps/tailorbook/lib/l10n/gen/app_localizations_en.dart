@@ -1885,6 +1885,63 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String guideArtCounter(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get guideShowCustomer => 'Show to customer';
+
+  @override
+  String get guideDictionaryTitle => 'Visual dictionary';
+
+  @override
+  String get guideDictionaryHint =>
+      'Necklines, collars, sleeves… show customers to choose';
+
+  @override
+  String guideDictionaryMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count matches',
+      one: '1 match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String guideItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count styles',
+      one: '1 style',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideChartsTitle => 'Measuring charts';
+
+  @override
+  String get guideChartsHint => 'Where to place the tape, point by point';
+
+  @override
+  String guidePointsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideChartPoints => 'Measuring points';
+
+  @override
   String get measureTitle => 'Measurements';
 
   @override

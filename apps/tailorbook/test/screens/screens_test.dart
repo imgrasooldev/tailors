@@ -301,6 +301,44 @@ void main() {
       final lessons = (guide['lessons'] as List?) ?? const [];
       final trends = (guide['trends'] as List?) ?? const [];
       await shot('20_guide', AppRoutes.guide);
+      Future<void> tab(String label) async {
+        await tester.tap(find.text(label).first);
+        await settle(tester);
+      }
+
+      await tab('Trends');
+      await snap('20b_guide_trends');
+      await tab('Designs');
+      await snap('20c_guide_designs');
+      await tab('Lessons');
+      final dictFile = File('assets/guide/dictionary_en.json');
+      if (dictFile.existsSync()) {
+        final dict = jsonDecode(dictFile.readAsStringSync()) as Map;
+        final groups = (dict['groups'] as List?) ?? const [];
+        final charts = (dict['charts'] as List?) ?? const [];
+        if (groups.isNotEmpty) {
+          final g = find.byKey(
+            Key('dictionary-group-${(groups.first as Map)['id']}'),
+          );
+          if (g.evaluate().isNotEmpty) {
+            await tester.tap(g);
+            await settle(tester);
+            await snap('24_dictionary_group');
+            await tester.pageBack();
+            await settle(tester);
+          }
+        }
+        if (charts.isNotEmpty) {
+          final ch = find.byKey(Key('chart-${(charts.first as Map)['id']}'));
+          if (ch.evaluate().isNotEmpty) {
+            await tester.tap(ch);
+            await settle(tester);
+            await snap('25_measure_chart');
+            await tester.pageBack();
+            await settle(tester);
+          }
+        }
+      }
       if (lessons.isNotEmpty) {
         await shot(
           '21_guide_lesson',

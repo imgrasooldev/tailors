@@ -3354,6 +3354,66 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 design} other{{count} designs}}'**
   String guideDesignsCount(int count);
 
+  /// No description provided for @guideArtCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} / {total}'**
+  String guideArtCounter(int index, int total);
+
+  /// No description provided for @guideShowCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show to customer'**
+  String get guideShowCustomer;
+
+  /// No description provided for @guideDictionaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual dictionary'**
+  String get guideDictionaryTitle;
+
+  /// No description provided for @guideDictionaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Necklines, collars, sleeves… show customers to choose'**
+  String get guideDictionaryHint;
+
+  /// No description provided for @guideDictionaryMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 match} other{{count} matches}}'**
+  String guideDictionaryMatches(int count);
+
+  /// No description provided for @guideItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 style} other{{count} styles}}'**
+  String guideItemsCount(int count);
+
+  /// No description provided for @guideChartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring charts'**
+  String get guideChartsTitle;
+
+  /// No description provided for @guideChartsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to place the tape, point by point'**
+  String get guideChartsHint;
+
+  /// No description provided for @guidePointsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 point} other{{count} points}}'**
+  String guidePointsCount(int count);
+
+  /// No description provided for @guideChartPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring points'**
+  String get guideChartPoints;
+
   /// No description provided for @measureTitle.
   ///
   /// In en, this message translates to:

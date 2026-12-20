@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/presentation/routes.dart';
 import '../../l10n/l10n.dart';
+import 'data/guide_art.dart';
 import 'data/guide_repository.dart';
 import 'presentation/guide_cubit.dart';
 import 'presentation/pages/guide_page.dart';
@@ -26,11 +27,12 @@ class GuideModule extends FeatureModule {
   @override
   void register(GetIt di, AppConfig config) => di
     ..registerLazySingleton(GuideRepository.new)
+    ..registerLazySingleton(GuideArt.new)
     ..registerLazySingleton(
       () => GuideProgress(di()),
       dispose: (p) => p.dispose(),
     )
-    ..registerFactory(() => GuideCubit(di(), di()));
+    ..registerFactory(() => GuideCubit(di(), di(), art: di()));
 
   @override
   List<RouteBase> routes(GetIt di) {

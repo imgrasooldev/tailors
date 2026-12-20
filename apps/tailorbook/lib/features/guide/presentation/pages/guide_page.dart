@@ -9,6 +9,8 @@ import '../../../../l10n/l10n.dart';
 import '../../domain/guide_content.dart';
 import '../guide_cubit.dart';
 import '../widgets/guide_widgets.dart';
+import '../widgets/lookbook.dart';
+import 'dictionary_pages.dart';
 
 /// "Learn": stitching lessons, season trends and saved items.
 class GuidePage extends StatelessWidget {
@@ -280,8 +282,13 @@ class _LessonsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lessons = state.visibleLessons;
+    final searching = state.query.trim().isNotEmpty;
     return SliverList.list(
       children: [
+        if (searching)
+          DictionaryMatches(state: state)
+        else
+          DictionaryShelf(state: state),
         _ProgressCard(
           done: state.doneCount,
           total: state.content.lessons.length,
@@ -289,7 +296,8 @@ class _LessonsTab extends StatelessWidget {
         Space.gapMd,
         _CategoryChips(state: state),
         Space.gapMd,
-        if (lessons.isEmpty)
+        if (lessons.isEmpty &&
+            !(searching && state.dictionaryMatches.isNotEmpty))
           _NoMatch(
             title: context.l10n.guideEmpty,
             hint: context.l10n.guideEmptyHint,
@@ -300,6 +308,7 @@ class _LessonsTab extends StatelessWidget {
               lesson: lesson,
               done: state.done.contains(lesson.id),
               saved: state.saved.contains(lesson.id),
+              cover: state.coverFor(lesson.id),
             ),
             Space.gapSm,
           ],
@@ -427,13 +436,10 @@ class _TrendsTab extends StatelessWidget {
         ),
       );
     }
-    return SliverList.list(
-      children: [
-        for (final trend in trends) ...[
-          TrendCard(trend: trend, saved: state.saved.contains(trend.id)),
-          Space.gapMd,
-        ],
-      ],
+    return LookbookGrid(
+      trends: trends,
+      flatFor: state.flatFor,
+      saved: state.saved,
     );
   }
 }
@@ -447,52 +453,56 @@ class _DesignsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<GuideCubit>();
     final designs = state.visibleDesigns;
-    return SliverList.list(
-      children: [
-        Text(
-          context.l10n.guideDesignsHint,
-          style: context.text.bodyMedium?.copyWith(
-            color: context.colors.onSurfaceVariant,
-          ),
-        ),
-        Space.gapSm,
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              ChoiceChip(
-                label: Text(context.l10n.guideAllCategories),
-                selected: state.audience == null,
-                onSelected: (_) => cubit.selectAudience(null),
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverList.list(
+          children: [
+            Text(
+              context.l10n.guideDesignsHint,
+              style: context.text.bodyMedium?.copyWith(
+                color: context.colors.onSurfaceVariant,
               ),
-              for (final a in [
-                TrendAudience.men,
-                TrendAudience.women,
-                TrendAudience.kids,
-              ]) ...[
-                const SizedBox(width: Space.sm),
-                ChoiceChip(
-                  avatar: Icon(audienceIcon(a), size: 18),
-                  showCheckmark: false,
-                  label: Text(audienceLabel(context, a)),
-                  selected: state.audience == a,
-                  onSelected: (_) => cubit.selectAudience(a),
-                ),
-              ],
-            ],
-          ),
-        ),
-        Space.gapMd,
-        if (designs.isEmpty)
-          _NoMatch(
-            title: context.l10n.guideEmpty,
-            hint: context.l10n.guideEmptyHint,
-          )
-        else
-          for (final design in designs) ...[
-            TrendCard(trend: design, saved: state.saved.contains(design.id)),
+            ),
+            Space.gapSm,
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  ChoiceChip(
+                    label: Text(context.l10n.guideAllCategories),
+                    selected: state.audience == null,
+                    onSelected: (_) => cubit.selectAudience(null),
+                  ),
+                  for (final a in [
+                    TrendAudience.men,
+                    TrendAudience.women,
+                    TrendAudience.kids,
+                  ]) ...[
+                    const SizedBox(width: Space.sm),
+                    ChoiceChip(
+                      avatar: Icon(audienceIcon(a), size: 18),
+                      showCheckmark: false,
+                      label: Text(audienceLabel(context, a)),
+                      selected: state.audience == a,
+                      onSelected: (_) => cubit.selectAudience(a),
+                    ),
+                  ],
+                ],
+              ),
+            ),
             Space.gapMd,
+            if (designs.isEmpty)
+              _NoMatch(
+                title: context.l10n.guideEmpty,
+                hint: context.l10n.guideEmptyHint,
+              ),
           ],
+        ),
+        LookbookGrid(
+          trends: designs,
+          flatFor: state.flatFor,
+          saved: state.saved,
+        ),
       ],
     );
   }
@@ -516,20 +526,28 @@ class _SavedTab extends StatelessWidget {
         ),
       );
     }
-    return SliverList.list(
-      children: [
-        for (final trend in trends) ...[
-          TrendCard(trend: trend, saved: true),
-          Space.gapMd,
-        ],
-        for (final lesson in lessons) ...[
-          LessonCard(
-            lesson: lesson,
-            done: state.done.contains(lesson.id),
-            saved: true,
-          ),
-          Space.gapSm,
-        ],
+    return SliverMainAxisGroup(
+      slivers: [
+        LookbookGrid(
+          trends: trends,
+          flatFor: state.flatFor,
+          saved: state.saved,
+        ),
+        if (trends.isNotEmpty && lessons.isNotEmpty)
+          const SliverToBoxAdapter(child: SizedBox(height: Space.md)),
+        SliverList.list(
+          children: [
+            for (final lesson in lessons) ...[
+              LessonCard(
+                lesson: lesson,
+                done: state.done.contains(lesson.id),
+                saved: true,
+                cover: state.coverFor(lesson.id),
+              ),
+              Space.gapSm,
+            ],
+          ],
+        ),
       ],
     );
   }

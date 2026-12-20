@@ -184,7 +184,12 @@ enum LessonLevel {
 }
 
 class GuideStep extends Equatable {
-  const new({this.title = '', this.body = '', this.tip = ''});
+  const new({
+    this.title = '',
+    this.body = '',
+    this.tip = '',
+    this.imageCaption = '',
+  });
 
   factory fromJson(Object? json) {
     if (json is String) return GuideStep(body: json);
@@ -193,6 +198,7 @@ class GuideStep extends Equatable {
       title: _str(map['title']),
       body: _str(map['body']),
       tip: _str(map['tip']),
+      imageCaption: _str(map['imageCaption']),
     );
   }
 
@@ -200,10 +206,13 @@ class GuideStep extends Equatable {
   final String body;
   final String tip;
 
+  /// Explains the numbers on this step's drawing (`step-<lesson>-<n>.svg`).
+  final String imageCaption;
+
   bool get isEmpty => title.isEmpty && body.isEmpty;
 
   @override
-  List<Object?> get props => [title, body, tip];
+  List<Object?> get props => [title, body, tip, imageCaption];
 }
 
 class GuideLesson extends Equatable {
@@ -219,11 +228,13 @@ class GuideLesson extends Equatable {
     this.steps = const [],
     this.mistakes = const [],
     this.proTips = const [],
+    this.coverCaption = '',
   });
 
   factory fromJson(Object? json) {
     final map = _map(json);
     return GuideLesson(
+      coverCaption: _str(map['coverCaption']),
       id: _str(map['id']),
       title: _str(map['title']),
       category: _str(map['category']),
@@ -253,6 +264,9 @@ class GuideLesson extends Equatable {
   final List<String> mistakes;
   final List<String> proTips;
 
+  /// Explains the numbers on the cover drawing (`lesson-<id>.svg`).
+  final String coverCaption;
+
   /// Case-insensitive match on the visible text.
   bool matches(String query) => _matches(query, [
     title,
@@ -275,6 +289,7 @@ class GuideLesson extends Equatable {
     steps,
     mistakes,
     proTips,
+    coverCaption,
   ];
 }
 
@@ -419,6 +434,172 @@ class GuideTrend extends Equatable {
     colors,
     businessTip,
   ];
+}
+
+// ---------------------------------------------------------------------------
+// Visual dictionary (`assets/guide/dictionary_<lang>.json`).
+
+/// Necklines, collars, sleeves… and measuring charts, as drawings with names.
+class GuideDictionary extends Equatable {
+  const new({this.groups = const [], this.charts = const []});
+
+  factory fromJson(Object? json) {
+    final map = _map(json);
+    return GuideDictionary(
+      groups: _list(
+        map['groups'],
+        DictionaryGroup.fromJson,
+      ).where((g) => g.id.isNotEmpty && g.items.isNotEmpty).toList(),
+      charts: _list(
+        map['charts'],
+        MeasureChart.fromJson,
+      ).where((c) => c.id.isNotEmpty && c.image.isNotEmpty).toList(),
+    );
+  }
+
+  static const empty = GuideDictionary();
+
+  final List<DictionaryGroup> groups;
+  final List<MeasureChart> charts;
+
+  bool get isEmpty => groups.isEmpty && charts.isEmpty;
+
+  DictionaryGroup? group(String id) {
+    for (final g in groups) {
+      if (g.id == id) return g;
+    }
+    return null;
+  }
+
+  MeasureChart? chart(String id) {
+    for (final c in charts) {
+      if (c.id == id) return c;
+    }
+    return null;
+  }
+
+  /// Items matching [query], with their group, for search results.
+  List<(DictionaryGroup, DictionaryItem)> search(String query) => [
+    if (query.trim().isNotEmpty)
+      for (final g in groups)
+        for (final i in g.items)
+          if (_matches(query, [i.name, i.note, g.title])) (g, i),
+  ];
+
+  @override
+  List<Object?> get props => [groups, charts];
+}
+
+class DictionaryGroup extends Equatable {
+  const new({
+    required this.id,
+    required this.title,
+    this.summary = '',
+    this.items = const [],
+  });
+
+  factory fromJson(Object? json) {
+    final map = _map(json);
+    return DictionaryGroup(
+      id: _str(map['id']),
+      title: _str(map['title']),
+      summary: _str(map['summary']),
+      items: _list(
+        map['items'],
+        DictionaryItem.fromJson,
+      ).where((i) => i.id.isNotEmpty && i.image.isNotEmpty).toList(),
+    );
+  }
+
+  final String id;
+  final String title;
+  final String summary;
+  final List<DictionaryItem> items;
+
+  @override
+  List<Object?> get props => [id, title, summary, items];
+}
+
+class DictionaryItem extends Equatable {
+  const new({
+    required this.id,
+    required this.name,
+    required this.image,
+    this.note = '',
+  });
+
+  factory fromJson(Object? json) {
+    final map = _map(json);
+    return DictionaryItem(
+      id: _str(map['id']),
+      name: _str(map['name']),
+      note: _str(map['note']),
+      image: _str(map['image']),
+    );
+  }
+
+  final String id;
+  final String name;
+  final String note;
+
+  /// File name inside `assets/guide/art/`.
+  final String image;
+
+  @override
+  List<Object?> get props => [id, name, note, image];
+}
+
+class MeasureChart extends Equatable {
+  const new({
+    required this.id,
+    required this.title,
+    required this.image,
+    this.summary = '',
+    this.points = const [],
+  });
+
+  factory fromJson(Object? json) {
+    final map = _map(json);
+    return MeasureChart(
+      id: _str(map['id']),
+      title: _str(map['title']),
+      summary: _str(map['summary']),
+      image: _str(map['image']),
+      points: [
+        for (final (i, raw) in _rawList(map['points']).indexed)
+          if (raw is Map) MeasurePoint.fromJson(raw, i + 1),
+      ].where((p) => p.name.isNotEmpty).toList(),
+    );
+  }
+
+  final String id;
+  final String title;
+  final String summary;
+  final String image;
+  final List<MeasurePoint> points;
+
+  @override
+  List<Object?> get props => [id, title, summary, image, points];
+}
+
+class MeasurePoint extends Equatable {
+  const new({required this.n, required this.name, this.how = ''});
+
+  factory fromJson(Object? json, int fallbackN) {
+    final map = _map(json);
+    return MeasurePoint(
+      n: _int(map['n'], fallbackN),
+      name: _str(map['name']),
+      how: _str(map['how']),
+    );
+  }
+
+  final int n;
+  final String name;
+  final String how;
+
+  @override
+  List<Object?> get props => [n, name, how];
 }
 
 // ---------------------------------------------------------------------------

@@ -25,8 +25,30 @@ class GuideRepository {
 
   static String pathFor(String language) => 'assets/guide/guide_$language.json';
 
+  static String dictionaryPathFor(String language) =>
+      'assets/guide/dictionary_$language.json';
+
   final AssetReader _read;
   final _cache = <String, Future<GuideContent>>{};
+  final _dictionaries = <String, Future<GuideDictionary>>{};
+
+  /// The visual dictionary for [language], falling back to English.
+  Future<GuideDictionary> dictionary(String language) =>
+      _dictionaries[language] ??= _loadDictionary(language);
+
+  Future<GuideDictionary> _loadDictionary(String language) async {
+    for (final lang in {language, 'en'}) {
+      final raw = await _read(dictionaryPathFor(lang));
+      if (raw == null || raw.trim().isEmpty) continue;
+      try {
+        final d = GuideDictionary.fromJson(jsonDecode(raw));
+        if (!d.isEmpty) return d;
+      } on FormatException {
+        continue;
+      }
+    }
+    return GuideDictionary.empty;
+  }
 
   Future<GuideContent> load(String language) =>
       _cache[language] ??= _load(language);

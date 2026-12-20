@@ -1,0 +1,743 @@
+{
+ "version": 1,
+ "groups": [
+  {
+   "id": "necklines",
+   "title": "Necklines (gala)",
+   "summary": "The neck shape is the first thing a customer notices. Cut the front neck deeper than the back and always face or pipe the edge so it does not stretch.",
+   "items": [
+    {
+     "id": "round",
+     "name": "Round neck",
+     "note": "Everyday classic for kameez and kurta; suits almost everyone. Keep front depth about 3-4 inch, back 1 inch; use a shaped facing and clip the curve before turning.",
+     "image": "dict-necklines-round.svg"
+    },
+    {
+     "id": "v",
+     "name": "V-neck",
+     "note": "Makes the neck look longer and the face slimmer; good for round faces and short necks. Stay-stitch both edges and sew the point with one stitch across so it stays sharp.",
+     "image": "dict-necklines-v.svg"
+    },
+    {
+     "id": "boat",
+     "name": "Boat neck",
+     "note": "Wide and shallow from shoulder to shoulder; elegant on slim shoulders and long necks. Shift the neck point 1-1.5 inch toward the shoulder and keep the front only 1 inch deep.",
+     "image": "dict-necklines-boat.svg"
+    },
+    {
+     "id": "square",
+     "name": "Square neck",
+     "note": "Straight lines give a neat, modern frame; good with lace or piping. Mark exact corners, stitch to the corner, pivot, and clip diagonally right into it.",
+     "image": "dict-necklines-square.svg"
+    },
+    {
+     "id": "sweetheart",
+     "name": "Sweetheart neck",
+     "note": "Two soft curves meeting in a dip at the centre; a favourite for bridal and party wear. Use a firm facing and clip the centre point; topstitch keeps the shape.",
+     "image": "dict-necklines-sweetheart.svg"
+    },
+    {
+     "id": "keyhole",
+     "name": "Keyhole neck",
+     "note": "A round neck with a small teardrop opening and a button and loop at the top. Lets a high neck pass over the head; finish the slit with the same facing.",
+     "image": "dict-necklines-keyhole.svg"
+    },
+    {
+     "id": "u",
+     "name": "U-neck",
+     "note": "Deeper than round, with straight sides; flattering on broad shoulders. Keep the sides parallel and check the depth on the customer, usually 5-7 inch.",
+     "image": "dict-necklines-u.svg"
+    },
+    {
+     "id": "band",
+     "name": "Collared / band neck",
+     "note": "Round neck with a band (ban) and patti; the standard men's kameez look. Band height 1-1.25 inch; interface the band and match its length to the neck seam exactly.",
+     "image": "dict-necklines-band.svg"
+    },
+    {
+     "id": "high",
+     "name": "High neck",
+     "note": "A stand that rises up the neck; warm and graceful for winter and formal wear. Needs a back zip or keyhole; neck round plus 1 inch ease.",
+     "image": "dict-necklines-high.svg"
+    },
+    {
+     "id": "angrakha",
+     "name": "Angrakha neck",
+     "note": "An overlapping front that crosses to one side and ties with dori; festive and traditional. Cut the over-panel wider, pipe the crossing edge and add ties at the side.",
+     "image": "dict-necklines-angrakha.svg"
+    }
+   ]
+  },
+  {
+   "id": "collars",
+   "title": "Collars",
+   "summary": "A collar sets the formality of the garment. Always interface it, trim seams in layers and press before topstitching.",
+   "items": [
+    {
+     "id": "ban",
+     "name": "Ban (band collar)",
+     "note": "Simple standing band without a fold; the everyday shalwar kameez collar. 1-1.25 inch high, curved slightly at the front ends.",
+     "image": "dict-collars-ban.svg"
+    },
+    {
+     "id": "shirt",
+     "name": "Shirt collar with stand",
+     "note": "Collar leaf on a stand, like an office shirt. Leaf 2.5-3 inch at the points; sew the leaf first, then sandwich it in the stand.",
+     "image": "dict-collars-shirt.svg"
+    },
+    {
+     "id": "sherwani",
+     "name": "Sherwani / Nehru collar",
+     "note": "Taller stiff band, 1.5-2 inch, with a closed front and buttons down the centre. Use firm canvas and keep both ends exactly level.",
+     "image": "dict-collars-sherwani.svg"
+    },
+    {
+     "id": "chinese",
+     "name": "Chinese collar",
+     "note": "Short band with a small gap at the front, often closed with knotted frog buttons. Round the front ends and keep the gap about half an inch.",
+     "image": "dict-collars-chinese.svg"
+    },
+    {
+     "id": "mandarin",
+     "name": "Mandarin collar",
+     "note": "Low band that overlaps and closes with one button, over a short placket. Neat for kurtas and casual shirts.",
+     "image": "dict-collars-mandarin.svg"
+    },
+    {
+     "id": "shawl",
+     "name": "Shawl lapel",
+     "note": "One smooth curved lapel with no notch; used on tuxedos and waistcoats. Cut the lapel in one with the front and seam it at centre back.",
+     "image": "dict-collars-shawl.svg"
+    },
+    {
+     "id": "notch",
+     "name": "Notch lapel",
+     "note": "The standard suit lapel with a V notch where collar meets lapel. Keep both notches the same height and angle; pad-stitch for a soft roll.",
+     "image": "dict-collars-notch.svg"
+    },
+    {
+     "id": "peak",
+     "name": "Peak lapel",
+     "note": "Lapel points rise upward toward the shoulder; formal and bold, for double-breasted and wedding suits. Points should not go past the collar edge.",
+     "image": "dict-collars-peak.svg"
+    },
+    {
+     "id": "peter-pan",
+     "name": "Peter Pan collar",
+     "note": "Flat collar with rounded ends lying on the shoulders; sweet on girls' and kids' wear. Cut from the bodice neckline and understitch so the seam rolls under.",
+     "image": "dict-collars-peter-pan.svg"
+    },
+    {
+     "id": "camp",
+     "name": "Camp / open collar",
+     "note": "One-piece collar that lies open in a V; relaxed summer shirts. No stand; the front facing folds back to form small lapels.",
+     "image": "dict-collars-camp.svg"
+    }
+   ]
+  },
+  {
+   "id": "sleeves",
+   "title": "Sleeves (bazu)",
+   "summary": "Sleeve shape changes the whole style. Always check bicep and armhole before cutting, and ease the cap into the armhole without tucks.",
+   "items": [
+    {
+     "id": "full",
+     "name": "Full straight sleeve",
+     "note": "To the wrist bone; the classic for men's kameez and office shirts. Wrist plus 2-3 inch ease at the opening.",
+     "image": "dict-sleeves-full.svg"
+    },
+    {
+     "id": "three-quarter",
+     "name": "3/4 sleeve",
+     "note": "Ends a little below the elbow; comfortable for ladies' daily wear. Measure from shoulder to 2-3 inch below the elbow.",
+     "image": "dict-sleeves-three-quarter.svg"
+    },
+    {
+     "id": "short",
+     "name": "Short sleeve",
+     "note": "Half way to the elbow; summer shirts and kids. Keep the hem slightly wider than the arm so it does not grip.",
+     "image": "dict-sleeves-short.svg"
+    },
+    {
+     "id": "cap",
+     "name": "Cap sleeve",
+     "note": "Just covers the shoulder point; light and young. Cut as a small half-moon and face or bind the edge.",
+     "image": "dict-sleeves-cap.svg"
+    },
+    {
+     "id": "bell",
+     "name": "Bell sleeve",
+     "note": "Fitted to the elbow then flares wide like a bell; dramatic on party kurtis. Add a separate flared frill, or slash and spread the lower half.",
+     "image": "dict-sleeves-bell.svg"
+    },
+    {
+     "id": "puff",
+     "name": "Balloon / puff sleeve",
+     "note": "Gathered at the top and at the band so it puffs out; girls' frocks and trendy tops. Add 3-4 inch width and gather both ends.",
+     "image": "dict-sleeves-puff.svg"
+    },
+    {
+     "id": "bishop",
+     "name": "Bishop sleeve",
+     "note": "Full at the lower arm and gathered into a cuff; soft and graceful. Widen the lower sleeve and add length so it blouses over the cuff.",
+     "image": "dict-sleeves-bishop.svg"
+    },
+    {
+     "id": "kimono",
+     "name": "Kimono / dolman sleeve",
+     "note": "Cut in one piece with the body, no armhole seam; loose and easy for kaftans. Reinforce the underarm curve with tape.",
+     "image": "dict-sleeves-kimono.svg"
+    },
+    {
+     "id": "raglan",
+     "name": "Raglan sleeve",
+     "note": "A diagonal seam runs from the neck to the underarm; sporty and comfortable. Mark front and back raglan lines separately.",
+     "image": "dict-sleeves-raglan.svg"
+    },
+    {
+     "id": "flared",
+     "name": "Flared sleeve",
+     "note": "Widens gradually from the shoulder to the hem, without a fitted part; flowy summer wear. Cut on a circle or add flare at the side seams.",
+     "image": "dict-sleeves-flared.svg"
+    }
+   ]
+  },
+  {
+   "id": "cuffs",
+   "title": "Cuffs",
+   "summary": "The cuff finishes the sleeve and takes a lot of wear. Interface it, keep both cuffs identical and fit to wrist plus ease.",
+   "items": [
+    {
+     "id": "band",
+     "name": "Simple band cuff",
+     "note": "A straight band with light gathers; easy for kurtas and ladies' wear. Band length = wrist + 1.5 inch.",
+     "image": "dict-cuffs-band.svg"
+    },
+    {
+     "id": "barrel",
+     "name": "Shirt barrel cuff",
+     "note": "Office shirt cuff with a sleeve placket, two pleats and a button. Cuff 2.5 inch deep; length wrist + 2 inch plus overlap.",
+     "image": "dict-cuffs-barrel.svg"
+    },
+    {
+     "id": "french",
+     "name": "French cuff",
+     "note": "Double-length cuff folded back and closed with cufflinks; for formal and wedding shirts. Cut twice the depth and make buttonholes on both ends.",
+     "image": "dict-cuffs-french.svg"
+    },
+    {
+     "id": "slit",
+     "name": "Slit cuff",
+     "note": "No band: a small slit at the sleeve end with buttons; classic men's kameez style. Face the slit and bar-tack its top.",
+     "image": "dict-cuffs-slit.svg"
+    },
+    {
+     "id": "pleated",
+     "name": "Pleated cuff",
+     "note": "Small even pleats taken into the cuff; looks tailored on ladies' shirts. Fold all pleats the same way and press before attaching.",
+     "image": "dict-cuffs-pleated.svg"
+    },
+    {
+     "id": "lace",
+     "name": "Lace / border cuff",
+     "note": "A border or lace at the sleeve end; festive look for ladies' suits. Stitch the lace on before closing the sleeve seam.",
+     "image": "dict-cuffs-lace.svg"
+    }
+   ]
+  },
+  {
+   "id": "plackets",
+   "title": "Plackets & openings",
+   "summary": "Every garment needs an opening that lets it go on easily and stays flat. Interface plackets and keep buttons evenly spaced.",
+   "items": [
+    {
+     "id": "patti",
+     "name": "Patti (half placket)",
+     "note": "The standard kameez placket, 7-9 inch long with 3-4 buttons. Width 1-1.25 inch; for men the left side laps over the right.",
+     "image": "dict-plackets-patti.svg"
+    },
+    {
+     "id": "full",
+     "name": "Full button front",
+     "note": "Opens all the way down like a shirt or kurta-coat. Buttons about 3-3.5 inch apart; the first one at the chest line.",
+     "image": "dict-plackets-full.svg"
+    },
+    {
+     "id": "hidden",
+     "name": "Hidden placket",
+     "note": "A double fold covers the buttons for a clean look; formal kurtas and sherwanis. Only the top button shows.",
+     "image": "dict-plackets-hidden.svg"
+    },
+    {
+     "id": "side",
+     "name": "Side opening / side zip",
+     "note": "A zip in the side seam keeps the front plain; fitted ladies' kameez. Use an invisible zip 7-9 inch long just below the armhole.",
+     "image": "dict-plackets-side.svg"
+    },
+    {
+     "id": "keyhole",
+     "name": "Back keyhole with loop",
+     "note": "A teardrop slit at the back neck closed with a button and loop; neat on high necks and kids. Slit 3-4 inch.",
+     "image": "dict-plackets-keyhole.svg"
+    },
+    {
+     "id": "zip",
+     "name": "Back zip",
+     "note": "Centre-back zip for fitted dresses and gowns. Sew the zip before the facing; length 14-18 inch.",
+     "image": "dict-plackets-zip.svg"
+    }
+   ]
+  },
+  {
+   "id": "hems",
+   "title": "Hems & slits (daaman, chaak)",
+   "summary": "The daaman shape and chaak decide how the kameez falls and moves. Keep both sides equal and finish slits with a strong bar tack.",
+   "items": [
+    {
+     "id": "straight",
+     "name": "Straight daaman",
+     "note": "Flat hem, the simplest and most common. Fold 1 inch twice and keep the hem parallel to the floor.",
+     "image": "dict-hems-straight.svg"
+    },
+    {
+     "id": "curved",
+     "name": "Curved / round daaman",
+     "note": "Rounded hem like a shirt; modern and slimming. Use a narrow rolled hem so the curve stays smooth.",
+     "image": "dict-hems-curved.svg"
+    },
+    {
+     "id": "chaak",
+     "name": "Side slits (chaak)",
+     "note": "Slits at both side seams for easy walking; essential on a long kameez. Usually 8-12 inch; face the slit and bar-tack the top.",
+     "image": "dict-hems-chaak.svg"
+    },
+    {
+     "id": "front-slit",
+     "name": "Front slit",
+     "note": "A centre-front slit on long kurtas and gowns; shows the shalwar or trouser. Keep it modest, often 10-14 inch, and reinforce the top.",
+     "image": "dict-hems-front-slit.svg"
+    },
+    {
+     "id": "asymmetric",
+     "name": "Asymmetric hem",
+     "note": "One side longer than the other; trendy and eye-catching. Draw the slope on the pattern and match both side seams carefully.",
+     "image": "dict-hems-asymmetric.svg"
+    },
+    {
+     "id": "kalidar",
+     "name": "Kalidar flare",
+     "note": "Many panels (kalis) widen toward the hem; full flare for anarkali and frocks. More kalis = more flare; match each seam at the waist.",
+     "image": "dict-hems-kalidar.svg"
+    },
+    {
+     "id": "tiered",
+     "name": "Tiered hem",
+     "note": "Layers joined with gathers, each wider than the one above; frocks and maxis. Each tier about 1.5 times the one above.",
+     "image": "dict-hems-tiered.svg"
+    }
+   ]
+  },
+  {
+   "id": "pockets",
+   "title": "Pockets",
+   "summary": "A pocket must be useful and look neat. Mark it from the customer's hand position and always reinforce the corners.",
+   "items": [
+    {
+     "id": "side",
+     "name": "Kameez side pocket",
+     "note": "Hidden pocket in the side seam; every men's kameez needs one. Opening 6 inch, starting 2-3 inch below the waist line.",
+     "image": "dict-pockets-side.svg"
+    },
+    {
+     "id": "patch",
+     "name": "Patch pocket",
+     "note": "Sewn on the outside; shirts, kurtas and kids. Press the shape over a card template before sewing.",
+     "image": "dict-pockets-patch.svg"
+    },
+    {
+     "id": "welt",
+     "name": "Welt pocket",
+     "note": "A slit pocket with a neat strip (welt); for waistcoats and trousers. Interface the area and cut the triangles right to the stitch line.",
+     "image": "dict-pockets-welt.svg"
+    },
+    {
+     "id": "flap",
+     "name": "Flap pocket",
+     "note": "A welt pocket covered by a flap; coats and blazers. Flap 2-2.25 inch deep and both flaps level.",
+     "image": "dict-pockets-flap.svg"
+    },
+    {
+     "id": "chest",
+     "name": "Chest pocket",
+     "note": "Angled welt on the left chest for a pocket square; suits and waistcoats. Tilt it slightly up toward the armhole.",
+     "image": "dict-pockets-chest.svg"
+    },
+    {
+     "id": "slant",
+     "name": "Slant trouser pocket",
+     "note": "Angled front pocket on pants; easy for hands. Tape the slanted edge so it does not stretch open.",
+     "image": "dict-pockets-slant.svg"
+    }
+   ]
+  },
+  {
+   "id": "bottoms",
+   "title": "Shalwar & trousers",
+   "summary": "The bottom must match the top and the customer's comfort. Confirm waist (elastic or nara), length and paincha before cutting.",
+   "items": [
+    {
+     "id": "shalwar",
+     "name": "Classic shalwar with kali",
+     "note": "Wide, comfortable shalwar with a kali panel in each leg; the everyday standard. Paincha 14-16 inch for men.",
+     "image": "dict-bottoms-shalwar.svg"
+    },
+    {
+     "id": "tulip",
+     "name": "Tulip shalwar",
+     "note": "Overlapping petal fold at the hem; stylish with short kurtis. Cut a wide lower panel and fold it like a petal.",
+     "image": "dict-bottoms-tulip.svg"
+    },
+    {
+     "id": "patiala",
+     "name": "Patiala shalwar",
+     "note": "Many deep pleats falling in folds, gathered into a cuff; very full. Needs 3.5-4 metre fabric.",
+     "image": "dict-bottoms-patiala.svg"
+    },
+    {
+     "id": "dhoti",
+     "name": "Dhoti shalwar",
+     "note": "Draped cowl folds at the front, narrow at the ankle; trendy and festive. Add extra width at the centre front and pleat it at the waist.",
+     "image": "dict-bottoms-dhoti.svg"
+    },
+    {
+     "id": "churidar",
+     "name": "Churidar",
+     "note": "Very fitted on the leg with extra length that ruches at the ankle; cut on the bias. Length about 1.5 times the leg length.",
+     "image": "dict-bottoms-churidar.svg"
+    },
+    {
+     "id": "straight",
+     "name": "Straight trouser",
+     "note": "Same width from hip to hem with a pressed crease; office and daily wear. Bottom about 7-8 inch half width.",
+     "image": "dict-bottoms-straight.svg"
+    },
+    {
+     "id": "cigarette",
+     "name": "Cigarette pant",
+     "note": "Slim, tapered and ankle length with small side slits; modern with long kurtas. Bottom 5-6 inch half width.",
+     "image": "dict-bottoms-cigarette.svg"
+    },
+    {
+     "id": "palazzo",
+     "name": "Palazzo",
+     "note": "Very wide flowing legs from the hip; comfortable and elegant. Bottom 14-18 inch half width; elastic waist.",
+     "image": "dict-bottoms-palazzo.svg"
+    },
+    {
+     "id": "sharara",
+     "name": "Sharara",
+     "note": "Fitted to the knee and then flares wide like a skirt on each leg; wedding wear. Join the flare at the knee with gathers.",
+     "image": "dict-bottoms-sharara.svg"
+    },
+    {
+     "id": "gharara",
+     "name": "Gharara",
+     "note": "Like sharara but with a decorated band (gota) at the knee joint; traditional bridal. Cover the knee seam with gota or lace.",
+     "image": "dict-bottoms-gharara.svg"
+    }
+   ]
+  },
+  {
+   "id": "seams",
+   "title": "Seams & finishes",
+   "summary": "A clean inside is the sign of a good tailor. Pick the seam by fabric: light fabric needs french seams, heavy fabric needs overlock or binding.",
+   "items": [
+    {
+     "id": "plain",
+     "name": "Plain seam",
+     "note": "Two layers stitched face to face, allowance pressed open; the basic seam. Standard allowance half to 1 inch.",
+     "image": "dict-seams-plain.svg"
+    },
+    {
+     "id": "french",
+     "name": "French seam",
+     "note": "Raw edges enclosed inside a second seam; for lawn, chiffon and sheer fabric. Sew wrong sides together first, trim, then sew again right sides together.",
+     "image": "dict-seams-french.svg"
+    },
+    {
+     "id": "flat-felled",
+     "name": "Flat-felled seam",
+     "note": "Edges folded over each other and stitched twice; very strong, for shirts and jeans. Trim one side, wrap the other over it and topstitch.",
+     "image": "dict-seams-flat-felled.svg"
+    },
+    {
+     "id": "overlock",
+     "name": "Overlock / serged edge",
+     "note": "Thread loops wrap the raw edge to stop fraying; the fastest finish for most suits. Test tension on a scrap first.",
+     "image": "dict-seams-overlock.svg"
+    },
+    {
+     "id": "bias",
+     "name": "Bias binding",
+     "note": "A bias strip wraps the edge; for necklines, armholes and unlined coats. Cut strips at 45 degrees, 1.25-1.5 inch wide.",
+     "image": "dict-seams-bias.svg"
+    },
+    {
+     "id": "piping",
+     "name": "Piping",
+     "note": "A corded bias strip set into a seam for a raised decorative edge; necklines, daaman and cuffs. Use a zipper foot to sew close to the cord.",
+     "image": "dict-seams-piping.svg"
+    }
+   ]
+  }
+ ],
+ "charts": [
+  {
+   "id": "men",
+   "title": "Men: shalwar kameez & shirt",
+   "summary": "Measure over a light shirt, tape snug but not tight. Write numbers in inches and note the customer's fit preference.",
+   "image": "measure-men.svg",
+   "points": [
+    {
+     "n": 1,
+     "name": "Neck (gala)",
+     "how": "Round the base of the neck; keep one finger inside. Band = neck + 0.5 inch."
+    },
+    {
+     "n": 2,
+     "name": "Shoulder (teera)",
+     "how": "Across the back, from one shoulder bone to the other."
+    },
+    {
+     "n": 3,
+     "name": "Chest (chhati)",
+     "how": "Fullest part, under the arms, tape level at the back. Add 4-6 inch ease for kameez."
+    },
+    {
+     "n": 4,
+     "name": "Waist (kamar)",
+     "how": "Round the natural waist or over the navel. Add 3-5 inch ease for kameez."
+    },
+    {
+     "n": 5,
+     "name": "Hip / seat (ghera)",
+     "how": "Round the fullest part of the seat. Add 4-6 inch ease; more for a loose kurta."
+    },
+    {
+     "n": 6,
+     "name": "Armhole (moorha)",
+     "how": "Round the arm at the shoulder joint, under the armpit. Add 1.5-2 inch for movement."
+    },
+    {
+     "n": 7,
+     "name": "Sleeve length (bazu)",
+     "how": "From the shoulder point down to the wrist bone with the arm hanging relaxed."
+    },
+    {
+     "n": 8,
+     "name": "Bicep (dola)",
+     "how": "Round the fullest part of the upper arm. Add 2-3 inch ease."
+    },
+    {
+     "n": 9,
+     "name": "Wrist / cuff (kalai)",
+     "how": "Round the wrist bone. Cuff = wrist + 2-2.5 inch."
+    },
+    {
+     "n": 10,
+     "name": "Kameez length",
+     "how": "From the shoulder near the neck down to where the customer wants it, usually knee level."
+    },
+    {
+     "n": 11,
+     "name": "Shalwar / trouser length",
+     "how": "From the waist down to the ankle; add 1.5-2 inch for the nara or waistband."
+    },
+    {
+     "n": 12,
+     "name": "Thigh (raan)",
+     "how": "Round the top of the thigh, just under the crotch."
+    },
+    {
+     "n": 13,
+     "name": "Knee (goda)",
+     "how": "Round the knee with the leg straight."
+    },
+    {
+     "n": 14,
+     "name": "Bottom (paincha)",
+     "how": "Width of the leg opening; ask the customer's choice, often 14-16 inch round for shalwar."
+    }
+   ]
+  },
+  {
+   "id": "women",
+   "title": "Women: suit & kameez",
+   "summary": "Measure over a well-fitting garment. Ask about lining, sleeve style and neck depth before you finish.",
+   "image": "measure-women.svg",
+   "points": [
+    {
+     "n": 1,
+     "name": "Neck (gala)",
+     "how": "Round the base of the neck, one finger ease."
+    },
+    {
+     "n": 2,
+     "name": "Shoulder (teera)",
+     "how": "Across the back, shoulder point to shoulder point."
+    },
+    {
+     "n": 3,
+     "name": "Bust (chhati)",
+     "how": "Round the fullest part of the bust, tape level at the back. Add 3-4 inch ease."
+    },
+    {
+     "n": 4,
+     "name": "Waist (kamar)",
+     "how": "Round the narrowest part of the waist. Add 2-3 inch ease."
+    },
+    {
+     "n": 5,
+     "name": "Hip (ghera)",
+     "how": "Round the fullest part of the hips. Add 3-4 inch ease."
+    },
+    {
+     "n": 6,
+     "name": "Armhole (moorha)",
+     "how": "Round the arm at the shoulder joint. Add 1-1.5 inch."
+    },
+    {
+     "n": 7,
+     "name": "Sleeve length",
+     "how": "From the shoulder point to the length she wants: wrist, 3/4 or elbow."
+    },
+    {
+     "n": 8,
+     "name": "Bicep (dola)",
+     "how": "Round the upper arm at its fullest. Add 1.5-2 inch ease."
+    },
+    {
+     "n": 9,
+     "name": "Wrist / sleeve opening",
+     "how": "Round the wrist or where the sleeve ends; add 1.5-2 inch."
+    },
+    {
+     "n": 10,
+     "name": "Front neck depth",
+     "how": "From the neck base at centre front down to where the neckline should end. Confirm with the customer."
+    },
+    {
+     "n": 11,
+     "name": "Kameez length",
+     "how": "From the shoulder near the neck down to the desired hem."
+    },
+    {
+     "n": 12,
+     "name": "Shalwar / trouser length",
+     "how": "From the waist to the ankle or the desired length."
+    },
+    {
+     "n": 13,
+     "name": "Bottom (paincha)",
+     "how": "Width of the leg opening as per the style."
+    }
+   ]
+  },
+  {
+   "id": "kids",
+   "title": "Kids",
+   "summary": "Children grow fast: add 1-2 inch extra in length and keep a deep hem so it can be let down later.",
+   "image": "measure-kids.svg",
+   "points": [
+    {
+     "n": 1,
+     "name": "Neck (gala)",
+     "how": "Round the neck base with two fingers inside for comfort."
+    },
+    {
+     "n": 2,
+     "name": "Shoulder (teera)",
+     "how": "Across the back, shoulder to shoulder."
+    },
+    {
+     "n": 3,
+     "name": "Chest (chhati)",
+     "how": "Round the chest under the arms. Add 3-4 inch ease for play."
+    },
+    {
+     "n": 4,
+     "name": "Waist (kamar)",
+     "how": "Round the tummy; an elastic waist is easiest for kids."
+    },
+    {
+     "n": 5,
+     "name": "Sleeve length",
+     "how": "Shoulder point to wrist; add half an inch to grow."
+    },
+    {
+     "n": 6,
+     "name": "Kameez / frock length",
+     "how": "From the shoulder to the desired length; keep a 2 inch hem."
+    },
+    {
+     "n": 7,
+     "name": "Shalwar / pant length",
+     "how": "Waist to ankle, plus 1 inch to grow."
+    },
+    {
+     "n": 8,
+     "name": "Bottom (paincha)",
+     "how": "Leg opening; keep it easy to pull over the foot."
+    }
+   ]
+  },
+  {
+   "id": "pant",
+   "title": "Pant / trouser",
+   "summary": "Measure over the trouser the customer usually wears, with shoes on for the final length.",
+   "image": "measure-pant.svg",
+   "points": [
+    {
+     "n": 1,
+     "name": "Waist (kamar)",
+     "how": "Where the trouser will sit, tape snug. Add 1 inch ease."
+    },
+    {
+     "n": 2,
+     "name": "Hip / seat",
+     "how": "Round the fullest part of the seat. Add 2-3 inch ease."
+    },
+    {
+     "n": 3,
+     "name": "Thigh (raan)",
+     "how": "Round the top of the thigh. Add 2-3 inch ease."
+    },
+    {
+     "n": 4,
+     "name": "Knee (goda)",
+     "how": "Round the knee; for a straight cut add 3-4 inch ease."
+    },
+    {
+     "n": 5,
+     "name": "Bottom (paincha)",
+     "how": "Leg opening, measured round; formal pant often 15-17 inch, slim 13-14 inch."
+    },
+    {
+     "n": 6,
+     "name": "Outseam / length",
+     "how": "From the waist down the side to the floor or the heel of the shoe."
+    },
+    {
+     "n": 7,
+     "name": "Inseam",
+     "how": "From the crotch down the inside leg to the ankle."
+    },
+    {
+     "n": 8,
+     "name": "Rise (crotch depth)",
+     "how": "Outseam minus inseam, or seat the customer on a chair and measure waist to seat. A wrong rise makes an uncomfortable pant."
+    }
+   ]
+  }
+ ]
+}

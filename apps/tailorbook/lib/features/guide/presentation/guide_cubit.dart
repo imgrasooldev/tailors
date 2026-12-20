@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../data/guide_art.dart';
 import '../data/guide_repository.dart';
 import '../domain/guide_content.dart';
 
@@ -20,6 +21,8 @@ class GuideState extends Equatable {
     this.category,
     this.query = '',
     this.audience,
+    this.dictionary = GuideDictionary.empty,
+    this.art,
   });
 
   final GuideStatus status;
@@ -34,6 +37,25 @@ class GuideState extends Equatable {
 
   /// Designs tab filter; null = everyone.
   final TrendAudience? audience;
+
+  /// Necklines, collars, sleeves… and measuring charts.
+  final GuideDictionary dictionary;
+
+  /// Finds drawings by file name; null until the asset list is read.
+  final GuideArt? art;
+
+  String? flatFor(String trendId) => art?.flatFor(trendId);
+
+  String? coverFor(String lessonId) => art?.coverFor(lessonId);
+
+  String? stepFor(String lessonId, int n) => art?.stepFor(lessonId, n);
+
+  /// Path of a dictionary / chart drawing, if bundled.
+  String? artFile(String name) => art?.file(name);
+
+  /// Dictionary items matching the search box.
+  List<(DictionaryGroup, DictionaryItem)> get dictionaryMatches =>
+      dictionary.search(query);
 
   int get doneCount => content.lessons.where((l) => done.contains(l.id)).length;
 
@@ -76,6 +98,8 @@ class GuideState extends Equatable {
     String? Function()? category,
     String? query,
     TrendAudience? Function()? audience,
+    GuideDictionary? dictionary,
+    GuideArt? art,
   }) => GuideState(
     status: status ?? this.status,
     content: content ?? this.content,
@@ -85,6 +109,8 @@ class GuideState extends Equatable {
     category: category == null ? this.category : category(),
     query: query ?? this.query,
     audience: audience == null ? this.audience : audience(),
+    dictionary: dictionary ?? this.dictionary,
+    art: art ?? this.art,
   );
 
   @override
@@ -97,23 +123,41 @@ class GuideState extends Equatable {
     category,
     query,
     audience,
+    dictionary,
+    art,
   ];
 }
 
 /// Guide home, lesson and trend pages all read this: the content for the
 /// app language plus the tailor's progress.
 class GuideCubit extends Cubit<GuideState> {
-  new(this._repository, this._progress, {GuideTab tab = GuideTab.lessons})
-    : super(GuideState(tab: tab));
+  new(
+    this._repository,
+    this._progress, {
+    this._art,
+    GuideTab tab = GuideTab.lessons,
+  }) : super(GuideState(tab: tab));
 
   final GuideRepository _repository;
   final GuideProgress _progress;
+  final GuideArt? _art;
   StreamSubscription<GuideProgressState>? _sub;
 
   Future<void> start(String language) async {
-    final content = await _repository.load(language);
+    final (content, dictionary, _) = await (
+      _repository.load(language),
+      _repository.dictionary(language),
+      _art?.load() ?? Future<void>.value(),
+    ).wait;
     if (isClosed) return;
-    emit(state.copyWith(status: GuideStatus.ready, content: content));
+    emit(
+      state.copyWith(
+        status: GuideStatus.ready,
+        content: content,
+        dictionary: dictionary,
+        art: _art,
+      ),
+    );
     await _sub?.cancel();
     _sub = _progress.watch().listen((p) {
       if (!isClosed) emit(state.copyWith(done: p.done, saved: p.saved));

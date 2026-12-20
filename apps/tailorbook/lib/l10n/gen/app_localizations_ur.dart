@@ -1885,6 +1885,63 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String guideArtCounter(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get guideShowCustomer => 'گاہک کو دکھائیں';
+
+  @override
+  String get guideDictionaryTitle => 'تصویری لغت';
+
+  @override
+  String get guideDictionaryHint =>
+      'گلے، کالر، بازو… گاہک کو دکھا کر ڈیزائن چنوائیں';
+
+  @override
+  String guideDictionaryMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتائج',
+      one: '1 نتیجہ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String guideItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ڈیزائن',
+      one: '1 ڈیزائن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideChartsTitle => 'ناپ کے چارٹ';
+
+  @override
+  String get guideChartsHint => 'فیتہ کہاں رکھنا ہے، ایک ایک کر کے';
+
+  @override
+  String guidePointsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ناپ',
+      one: '1 ناپ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideChartPoints => 'ناپ کی جگہیں';
+
+  @override
   String get measureTitle => 'ناپ';
 
   @override

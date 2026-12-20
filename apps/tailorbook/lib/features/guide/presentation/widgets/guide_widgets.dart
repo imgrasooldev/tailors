@@ -9,6 +9,7 @@ import '../../../../core/presentation/widgets/form_widgets.dart';
 import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../domain/guide_content.dart';
+import 'art_plate.dart';
 
 /// Icon for a lesson category id (content-defined, so unknown ids get a book).
 IconData guideCategoryIcon(String id) {
@@ -241,13 +242,36 @@ class GuideCallout extends StatelessWidget {
 /// Numbered vertical timeline of steps: circle, connecting line, title,
 /// body and an optional tip.
 class StepTimeline extends StatelessWidget {
-  const new(this.steps, {super.key});
+  const new(this.steps, {this.images = const [], this.title = '', super.key});
 
   final List<GuideStep> steps;
+
+  /// Drawing per step (same order; null or missing = none).
+  final List<String?> images;
+
+  /// Lesson title, shown in the zoom viewer.
+  final String title;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    // One gallery per lesson, so the viewer can swipe through its steps.
+    final gallery = <ArtImage>[];
+    final galleryIndex = <int, int>{};
+    for (var i = 0; i < steps.length && i < images.length; i++) {
+      final path = images[i];
+      if (path == null) continue;
+      galleryIndex[i] = gallery.length;
+      gallery.add(
+        ArtImage(
+          path,
+          title: steps[i].title.isNotEmpty
+              ? '${i + 1}. ${steps[i].title}'
+              : title,
+          caption: steps[i].imageCaption,
+        ),
+      );
+    }
     return Column(
       children: [
         for (var i = 0; i < steps.length; i++)
@@ -293,7 +317,18 @@ class StepTimeline extends StatelessWidget {
                       top: 4,
                       bottom: i < steps.length - 1 ? Space.lg : 0,
                     ),
-                    child: _StepBody(step: steps[i]),
+                    child: _StepBody(
+                      step: steps[i],
+                      art: galleryIndex[i] == null
+                          ? null
+                          : ArtPlate(
+                              key: Key('step-art-${i + 1}'),
+                              image: gallery[galleryIndex[i]!],
+                              gallery: gallery,
+                              index: galleryIndex[i]!,
+                              aspectRatio: 4 / 3,
+                            ),
+                    ),
                   ),
                 ),
               ],
@@ -305,9 +340,10 @@ class StepTimeline extends StatelessWidget {
 }
 
 class _StepBody extends StatelessWidget {
-  const new({required this.step});
+  const new({required this.step, this.art});
 
   final GuideStep step;
+  final Widget? art;
 
   @override
   Widget build(BuildContext context) {
@@ -336,6 +372,7 @@ class _StepBody extends StatelessWidget {
                   ),
                 ),
           ),
+        if (art != null) ...[const SizedBox(height: Space.sm), art!],
         if (step.tip.isNotEmpty) ...[
           const SizedBox(height: Space.sm),
           GuideCallout(text: step.tip),
@@ -537,12 +574,16 @@ class LessonCard extends StatelessWidget {
     required this.lesson,
     required this.done,
     this.saved = false,
+    this.cover,
     super.key,
   });
 
   final GuideLesson lesson;
   final bool done;
   final bool saved;
+
+  /// Asset path of the lesson's cover drawing, if there is one.
+  final String? cover;
 
   @override
   Widget build(BuildContext context) {
@@ -559,11 +600,26 @@ class LessonCard extends StatelessWidget {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  FormIconBadge(
-                    guideCategoryIcon(lesson.category),
-                    size: 46,
-                    color: done ? p.success : c.primary,
-                  ),
+                  if (cover case final path?)
+                    Container(
+                      width: 76,
+                      height: 60,
+                      padding: const EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                        color: plateColor,
+                        borderRadius: BorderRadius.circular(Corners.sm),
+                        border: Border.all(
+                          color: c.outlineVariant.withValues(alpha: 0.6),
+                        ),
+                      ),
+                      child: ArtSvg(path),
+                    )
+                  else
+                    FormIconBadge(
+                      guideCategoryIcon(lesson.category),
+                      size: 46,
+                      color: done ? p.success : c.primary,
+                    ),
                   if (done)
                     PositionedDirectional(
                       end: -4,

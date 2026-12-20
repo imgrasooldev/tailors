@@ -89,7 +89,8 @@
       "proTips": [
         "Keep a small notebook rule: one place for every tool, back after use. It saves minutes on every order.",
         "Write the needle size on a strip of tape on the machine so the karigar changes it for each fabric."
-      ]
+      ],
+      "coverCaption": "1 measuring tape · 2 tailor's chalk · 3 shears · 4 L-square and hip-curve ruler · 5 steam iron."
     },
     {
       "id": "measure-shalwar-kameez",
@@ -118,27 +119,33 @@
         },
         {
           "title": "Length",
-          "body": "Kameez length: from the highest point of the shoulder (near the neck) down to where they want the hem. Show them on their own leg so there is no argument later."
+          "body": "Kameez length: from the highest point of the shoulder (near the neck) down to where they want the hem. Show them on their own leg so there is no argument later.",
+          "imageCaption": "1 From the shoulder beside the neck straight down to the kameez length."
         },
         {
           "title": "Shoulder and chest",
-          "body": "Shoulder: from one shoulder bone to the other across the back. Chest: around the fullest part, under the arms, tape level at the back. Keep one finger under the tape."
+          "body": "Shoulder: from one shoulder bone to the other across the back. Chest: around the fullest part, under the arms, tape level at the back. Keep one finger under the tape.",
+          "imageCaption": "1 Shoulder tip to shoulder tip across the back. 2 Chest at its fullest, tape level all round (dotted = back)."
         },
         {
           "title": "Waist and hip (daaman)",
-          "body": "Waist: around the natural waist. Hip/daaman: around the fullest part of the hips. For a straight shirt the daaman must be at least hip + 3 inches or the slits will open."
+          "body": "Waist: around the natural waist. Hip/daaman: around the fullest part of the hips. For a straight shirt the daaman must be at least hip + 3 inches or the slits will open.",
+          "imageCaption": "1 Waist at the narrowest point. 2 Hip at the fullest point; this sets the daaman width."
         },
         {
           "title": "Sleeve, cuff and armhole",
-          "body": "Sleeve: from the shoulder point down to the wrist (or the length they want). Armhole (moori/teera): around the arm where it joins the body. Cuff/bicep only if a fitted sleeve is wanted."
+          "body": "Sleeve: from the shoulder point down to the wrist (or the length they want). Armhole (moori/teera): around the arm where it joins the body. Cuff/bicep only if a fitted sleeve is wanted.",
+          "imageCaption": "1 Sleeve from shoulder tip to wrist. 2 Cuff round the wrist. 3 Armhole loose round the arm joint."
         },
         {
           "title": "Neck (gala)",
-          "body": "Measure around the base of the neck. For collars add 1/2 inch so the top button closes comfortably."
+          "body": "Measure around the base of the neck. For collars add 1/2 inch so the top button closes comfortably.",
+          "imageCaption": "1 Round the base of the neck with one finger inside the tape."
         },
         {
           "title": "Shalwar",
-          "body": "Shalwar length from the waist to the ankle. Paincha (bottom opening) as they like, usually 7–9 inches for men, 6–8 for women. Ask about the aasan (seat room): standard or extra for sitting on the floor."
+          "body": "Shalwar length from the waist to the ankle. Paincha (bottom opening) as they like, usually 7–9 inches for men, 6–8 for women. Ask about the aasan (seat room): standard or extra for sitting on the floor.",
+          "imageCaption": "1 Shalwar length from the waist to the ankle. 2 Paincha (bottom opening)."
         },
         {
           "title": "Read back and save",
@@ -153,7 +160,8 @@
       "proTips": [
         "Measure twice the measurements that matter most: chest, length, shoulder.",
         "Take a phone photo of the customer's favourite old kameez laid flat; copying a loved fit avoids most complaints."
-      ]
+      ],
+      "coverCaption": "1 length · 2 shoulder · 3 chest · 4 waist · 5 hip (daaman) · 6 sleeve · 7 neck · 8 shalwar length."
     },
     {
       "id": "measure-pant-shirt",
@@ -176,15 +184,18 @@
       "steps": [
         {
           "title": "Shirt neck",
-          "body": "Measure around the neck where the collar sits, with one finger inside. Shirt collars are made to neck + 1/2 inch."
+          "body": "Measure around the neck where the collar sits, with one finger inside. Shirt collars are made to neck + 1/2 inch.",
+          "imageCaption": "1 Collar size: round the neck where the collar sits, one finger inside."
         },
         {
           "title": "Shirt chest, waist, length",
-          "body": "Chest at the fullest part; waist at the navel. Length from the shoulder near the neck to the hem: tucked-in shirts 30–32 inches for an average man, untucked shirts 2–3 inches shorter."
+          "body": "Chest at the fullest part; waist at the navel. Length from the shoulder near the neck to the hem: tucked-in shirts 30–32 inches for an average man, untucked shirts 2–3 inches shorter.",
+          "imageCaption": "1 Chest · 2 waist · 3 shirt length from neck point to below the seat."
         },
         {
           "title": "Shoulder and sleeve",
-          "body": "Shoulder bone to shoulder bone across the back. Sleeve from shoulder point to the wrist bone plus 1/2 inch so the cuff shows under a coat."
+          "body": "Shoulder bone to shoulder bone across the back. Sleeve from shoulder point to the wrist bone plus 1/2 inch so the cuff shows under a coat.",
+          "imageCaption": "1 Shoulder · 2 sleeve to the wrist bone · 3 cuff round the wrist (add ease for a watch)."
         },
         {
           "title": "Cuff",
@@ -192,15 +203,18 @@
         },
         {
           "title": "Trouser waist and hip",
-          "body": "Waist where they wear the belt (not always the natural waist). Hip around the fullest part of the seat."
+          "body": "Waist where they wear the belt (not always the natural waist). Hip around the fullest part of the seat.",
+          "imageCaption": "1 Trouser waist where the belt sits. 2 Hip at the fullest point of the seat."
         },
         {
           "title": "Rise and length",
-          "body": "Front rise: from the waist down between the legs to the back waist, or seat the customer and measure waist to chair for depth. Outseam: waist to the floor in shoes, minus 1 inch."
+          "body": "Front rise: from the waist down between the legs to the back waist, or seat the customer and measure waist to chair for depth. Outseam: waist to the floor in shoes, minus 1 inch.",
+          "imageCaption": "1 Rise: waist down to the crotch. 2 Outside length: waist to the heel or the floor."
         },
         {
           "title": "Thigh, knee, bottom",
-          "body": "Thigh at the fullest top part, knee around the knee, bottom opening as they like: 7–8 inches slim, 8.5–9.5 regular, 10+ wide."
+          "body": "Thigh at the fullest top part, knee around the knee, bottom opening as they like: 7–8 inches slim, 8.5–9.5 regular, 10+ wide.",
+          "imageCaption": "1 Thigh at the top of the leg · 2 knee · 3 bottom opening."
         }
       ],
       "mistakes": [
@@ -211,7 +225,8 @@
       "proTips": [
         "Ask: 'Which brand's shirt fits you best?' and measure that shirt flat — chest across ×2, length, sleeve.",
         "For a pot belly, measure the waist over the belly and the waist below it; pleats or a lower rise will be needed."
-      ]
+      ],
+      "coverCaption": "Shirt: 1 neck · 2 chest · 3 length · 4 sleeve. Trouser: 5 waist · 6 hip · 7 length · 8 thigh."
     },
     {
       "id": "measure-suit",
@@ -239,19 +254,23 @@
         },
         {
           "title": "Chest and over-arm",
-          "body": "Chest under the arms, tape level. Add 4 inches for a regular coat, 3 for a slim coat, 5 for a relaxed coat. Note the over-arm (around chest and both arms) for broad men."
+          "body": "Chest under the arms, tape level. Add 4 inches for a regular coat, 3 for a slim coat, 5 for a relaxed coat. Note the over-arm (around chest and both arms) for broad men.",
+          "imageCaption": "1 Chest under the arms. 2 Over-arm: round the chest with the arms down; a check on the chest size."
         },
         {
           "title": "Shoulder and back",
-          "body": "Shoulder point to shoulder point across the back. Note sloping or square shoulders and if one is lower; padding must be adjusted."
+          "body": "Shoulder point to shoulder point across the back. Note sloping or square shoulders and if one is lower; padding must be adjusted.",
+          "imageCaption": "Back view. 1 Shoulder tip to tip. 2 Across back between the armholes."
         },
         {
           "title": "Coat length",
-          "body": "From the base of the collar at the back down to where the coat covers the seat. A quick check: half the height from neck to floor."
+          "body": "From the base of the collar at the back down to where the coat covers the seat. A quick check: half the height from neck to floor.",
+          "imageCaption": "1 From the collar seam at the back neck down to cover the seat."
         },
         {
           "title": "Sleeve",
-          "body": "From shoulder point to the wrist bone. The coat sleeve should show 1/4–1/2 inch of shirt cuff."
+          "body": "From shoulder point to the wrist bone. The coat sleeve should show 1/4–1/2 inch of shirt cuff.",
+          "imageCaption": "1 From the shoulder tip to show about 1/2 inch of shirt cuff."
         },
         {
           "title": "Waist and stance",
@@ -270,7 +289,8 @@
       "proTips": [
         "Always book a basted (kacha) trial for suits and sherwanis; shoulders are fixed there, not after finishing.",
         "Write posture notes (one shoulder low, stooping) in the order; the karigar cannot see the customer."
-      ]
+      ],
+      "coverCaption": "Over a shirt: 1 over-arm · 2 chest · 3 shoulder · 4 coat length · 5 sleeve · 6 waist."
     },
     {
       "id": "fabric-prep-shrinkage",
@@ -294,7 +314,8 @@
       "steps": [
         {
           "title": "Test first",
-          "body": "Cut a 10 × 10 inch piece, wash and dry it like the customer will, then measure. If it is 9.5 inches, the cloth shrinks 5%."
+          "body": "Cut a 10 × 10 inch piece, wash and dry it like the customer will, then measure. If it is 9.5 inches, the cloth shrinks 5%.",
+          "imageCaption": "1 Before washing: 10 × 10 inches. 2 After washing: measure both ways."
         },
         {
           "title": "Cotton, lawn and khaddar",
@@ -310,7 +331,8 @@
         },
         {
           "title": "Straighten the grain",
-          "body": "After shrinking, fold selvedge to selvedge. If the ends do not lie flat, pull on the bias diagonally until they do, then press."
+          "body": "After shrinking, fold selvedge to selvedge. If the ends do not lie flat, pull on the bias diagonally until they do, then press.",
+          "imageCaption": "1 Pull one cross thread to find the true cross grain. 2 Pull the cloth on the opposite bias until edges and the pulled-thread line are square."
         }
       ],
       "mistakes": [
@@ -321,7 +343,8 @@
       "proTips": [
         "Tell the customer you pre-shrink: it explains why you need the cloth a day earlier and shows care.",
         "Add 1 inch extra length on kameez in cloth that shrinks a lot if the customer did not allow pre-washing."
-      ]
+      ],
+      "coverCaption": "Shrink test: 1 mark a 10 × 10 inch square, wash and dry it. 2 Measure again; the loss in each direction is the shrinkage to allow for."
     },
     {
       "id": "cutting-layout-grain",
@@ -350,23 +373,28 @@
         },
         {
           "title": "Fold correctly",
-          "body": "Fold the cloth right sides together, selvedge on selvedge. Smooth it so there are no ripples before marking."
+          "body": "Fold the cloth right sides together, selvedge on selvedge. Smooth it so there are no ripples before marking.",
+          "imageCaption": "Fold right sides together along the length. 1 Fold edge = centre front / back. 2 Both selvedges lie exactly together."
         },
         {
           "title": "Plan before chalk",
-          "body": "Place the biggest pieces first (back, front), then sleeves, then small pieces (collar, cuffs, pockets, facings). Turn all pieces the same way for velvet, corduroy and one-way prints."
+          "body": "Place the biggest pieces first (back, front), then sleeves, then small pieces (collar, cuffs, pockets, facings). Turn all pieces the same way for velvet, corduroy and one-way prints.",
+          "imageCaption": "Plan all pieces before chalking. 1 Front and 2 back on the fold · 3 sleeve · 4 collar and small pieces in the gaps. Arrows = grain."
         },
         {
           "title": "Add allowances",
-          "body": "Mark the stitching line, then add seam allowance: 3/8–1/2 inch on side seams, 1/4–3/8 inch on necklines and collars, 1–1.5 inch at hems. Add 1 inch at side seams of a kameez if the customer may gain weight."
+          "body": "Mark the stitching line, then add seam allowance: 3/8–1/2 inch on side seams, 1/4–3/8 inch on necklines and collars, 1–1.5 inch at hems. Add 1 inch at side seams of a kameez if the customer may gain weight.",
+          "imageCaption": "Solid line = stitching line, dotted = cutting line. 1 Seam allowance about 3/8–1/2 inch. 2 Hem allowance 1–1 1/2 inches. 3 No allowance on the fold."
         },
         {
           "title": "Match prints and checks",
-          "body": "For checks and stripes, line up the side seams and centre front at the same stripe. Cut the second piece by laying it on the first, not by measuring again."
+          "body": "For checks and stripes, line up the side seams and centre front at the same stripe. Cut the second piece by laying it on the first, not by measuring again.",
+          "imageCaption": "Stripes and checks must meet at the seam: line up the same stripe on both pieces before cutting the second one."
         },
         {
           "title": "Notch and mark",
-          "body": "Cut small 1/8 inch notches at centre front, shoulder, sleeve centre and slit points. Mark darts and pocket positions with chalk on the wrong side."
+          "body": "Cut small 1/8 inch notches at centre front, shoulder, sleeve centre and slit points. Mark darts and pocket positions with chalk on the wrong side.",
+          "imageCaption": "1 Single notch: centre or shoulder point. 2 Double notch: back of sleeve and armhole. 3 Chalk cross: pocket or dart position."
         },
         {
           "title": "Cut cleanly",
@@ -381,7 +409,8 @@
       "proTips": [
         "Keep the leftover strip after cutting: it is the matching piping, button loops or patch for repair later.",
         "Write the order number on each cut bundle with chalk before handing it to the karigar."
-      ]
+      ],
+      "coverCaption": "1 Lengthwise grain (warp), parallel to the selvedge: most pieces run this way. 2 Cross grain (weft). 3 Bias at 45°: stretches most. 4 Selvedge, the finished edge."
     },
     {
       "id": "draft-basic-kameez",
@@ -406,35 +435,43 @@
       "steps": [
         {
           "title": "Fold and length",
-          "body": "Fold the cloth in half lengthwise (centre front on the fold). Mark the full length from the top plus 1.5 inch hem."
+          "body": "Fold the cloth in half lengthwise (centre front on the fold). Mark the full length from the top plus 1.5 inch hem.",
+          "imageCaption": "Fold the cloth, then mark 1 the full length from the top down the fold."
         },
         {
           "title": "Shoulder line",
-          "body": "From the fold, mark half the shoulder measurement across. Drop the shoulder end 1 inch (normal slope) — 1.25 for sloping shoulders, 0.75 for square."
+          "body": "From the fold, mark half the shoulder measurement across. Drop the shoulder end 1 inch (normal slope) — 1.25 for sloping shoulders, 0.75 for square.",
+          "imageCaption": "1 Half shoulder out from the fold. 2 Drop the shoulder tip about 1 to 1 1/4 inches for the slope."
         },
         {
           "title": "Armhole depth",
-          "body": "Armhole depth from the shoulder: half the armhole measurement plus 1 inch for ease is a safe start (for example 18 inch armhole → 10 inch depth)."
+          "body": "Armhole depth from the shoulder: half the armhole measurement plus 1 inch for ease is a safe start (for example 18 inch armhole → 10 inch depth).",
+          "imageCaption": "1 Armhole depth: from the shoulder line down to the chest line (about chest/4 minus 1/2 inch for most adults)."
         },
         {
           "title": "Chest line",
-          "body": "At the armhole depth mark a quarter of the chest plus ease: (chest + 4) ÷ 4 for regular men's fit, (chest + 3) ÷ 4 for a ladies' straight shirt. Add seam allowance 1/2 inch."
+          "body": "At the armhole depth mark a quarter of the chest plus ease: (chest + 4) ÷ 4 for regular men's fit, (chest + 3) ÷ 4 for a ladies' straight shirt. Add seam allowance 1/2 inch.",
+          "imageCaption": "1 On the chest line mark chest/4 plus ease (1 to 1 1/2 inches for a regular fit)."
         },
         {
           "title": "Waist and daaman",
-          "body": "Mark waist at a quarter of waist + ease, and hem at a quarter of daaman (at least hip + 3 inches). Join chest–waist–hem with a smooth line; mark the slit (chaak) start at hip level."
+          "body": "Mark waist at a quarter of waist + ease, and hem at a quarter of daaman (at least hip + 3 inches). Join chest–waist–hem with a smooth line; mark the slit (chaak) start at hip level.",
+          "imageCaption": "1 Waist/4 plus ease. 2 Hip/4 plus ease, then flare to the daaman. 3 Mark the slit (chaak) start on the side seam."
         },
         {
           "title": "Neck",
-          "body": "Back neck: 3 inch wide, 1 inch deep. Front neck: same width, depth as the design (round 4–5 inch, V 7–9 inch). Keep the back piece's neck shallow."
+          "body": "Back neck: 3 inch wide, 1 inch deep. Front neck: same width, depth as the design (round 4–5 inch, V 7–9 inch). Keep the back piece's neck shallow.",
+          "imageCaption": "1 Neck width. 2 Front neck depth (solid); the back neck (dotted) is only about 1 inch deep."
         },
         {
           "title": "Armhole curve",
-          "body": "Draw the armhole curve from shoulder to chest point: front curve deeper (scooped 1/2 inch more) than the back."
+          "body": "Draw the armhole curve from shoulder to chest point: front curve deeper (scooped 1/2 inch more) than the back.",
+          "imageCaption": "1 Front armhole curves deeper. 2 Back armhole (dotted) is flatter; both meet at the chest line."
         },
         {
           "title": "Sleeve",
-          "body": "Sleeve length from the shoulder; cap height about 1/3 of the armhole depth; bicep = half the armhole + 1 inch; taper to the wrist opening."
+          "body": "Sleeve length from the shoulder; cap height about 1/3 of the armhole depth; bicep = half the armhole + 1 inch; taper to the wrist opening.",
+          "imageCaption": "Sleeve on the fold: 1 sleeve length · 2 cap height · 3 half bicep plus ease · 4 half cuff. The cap curve must equal the armhole length."
         },
         {
           "title": "Check before cutting",
@@ -449,7 +486,8 @@
       "proTips": [
         "Keep your proven block in cardboard for each regular customer.",
         "Every new design (A-line, angrakha, straight long shirt) is this block with changes; do not start from zero."
-      ]
+      ],
+      "coverCaption": "Front half on the fold (dash-dot). 1 length · 2 shoulder · 3 chest/4 + ease · 4 armhole depth · 5 daaman and slit · 6 neck. Dotted curves = back neck and back armhole. Right: sleeve."
     },
     {
       "id": "cut-shalwar-kali-aasan",
@@ -471,27 +509,33 @@
       "steps": [
         {
           "title": "Cloth needed",
-          "body": "An adult men's shalwar takes about 2.5–3 metres of 36–44 inch cloth; women's 2–2.5 metres. Kids: 1–1.5 metres."
+          "body": "An adult men's shalwar takes about 2.5–3 metres of 36–44 inch cloth; women's 2–2.5 metres. Kids: 1–1.5 metres.",
+          "imageCaption": "Typical cloth layout: 1 two legs · 2 two kalis cut diagonally from one rectangle · 3 aasan square folded on the bias · 4 about 2 1/2 metres of 44-inch cloth for an adult."
         },
         {
           "title": "Legs (panchay)",
-          "body": "Cut two leg pieces the length of the shalwar plus 2 inches for the nifa (waist casing) and 1 inch for the hem. The width at the top is the full width of the cloth folded; narrow the bottom to the paincha measurement."
+          "body": "Cut two leg pieces the length of the shalwar plus 2 inches for the nifa (waist casing) and 1 inch for the hem. The width at the top is the full width of the cloth folded; narrow the bottom to the paincha measurement.",
+          "imageCaption": "Leg (panchay): 1 top width · 2 paincha width at the bottom · 3 length from waist to ankle plus nifa and hem."
         },
         {
           "title": "Kali",
-          "body": "Cut two long triangular kalis from the leftover strip. They are sewn on the outer side of each leg to add width at the hip and taper to the ankle."
+          "body": "Cut two long triangular kalis from the leftover strip. They are sewn on the outer side of each leg to add width at the hip and taper to the ankle.",
+          "imageCaption": "Kali: a long triangle. 1 Wide end at the hem side gives the flare. 2 Length equals the leg length. Right: two kalis come from one rectangle cut on the diagonal."
         },
         {
           "title": "Aasan",
-          "body": "Cut a square (about 12 × 12 inch for men, 10 × 10 for women, 7 × 7 for kids). Fold on the diagonal; it is set into the crotch so the wearer can sit cross-legged without strain."
+          "body": "Cut a square (about 12 × 12 inch for men, 10 × 10 for women, 7 × 7 for kids). Fold on the diagonal; it is set into the crotch so the wearer can sit cross-legged without strain.",
+          "imageCaption": "Aasan: 1 a square, usually 10 to 12 inches. Corners A go to the inside leg seams, corners B to the front and back centre."
         },
         {
           "title": "Assemble",
-          "body": "Join kali to leg, then join the two legs through the aasan: one triangle front, one back. Sew with 3/8 inch seams and finish with overlock."
+          "body": "Join kali to leg, then join the two legs through the aasan: one triangle front, one back. Sew with 3/8 inch seams and finish with overlock.",
+          "imageCaption": "Assemble: sew each kali (K) to the side of its leg, join the legs to the aasan (A) point to point, then sew the inside leg seams."
         },
         {
           "title": "Nifa and paincha",
-          "body": "Fold the waist 1.25 inch twice to make the nifa, leave a 1 inch opening for the azarband (drawstring) or elastic. Hem the paincha with a 1 inch fold; add a lining strip for stiff paincha."
+          "body": "Fold the waist 1.25 inch twice to make the nifa, leave a 1 inch opening for the azarband (drawstring) or elastic. Hem the paincha with a 1 inch fold; add a lining strip for stiff paincha.",
+          "imageCaption": "1 Nifa: fold the top over about 1 1/2 inches, stitch, leave an opening for the nara. 2 Paincha: double-fold hem, about 1 inch."
         }
       ],
       "mistakes": [
@@ -502,7 +546,8 @@
       "proTips": [
         "For a modern straight shalwar or trouser-shalwar, skip the kali and taper the leg; keep a small aasan for comfort.",
         "Press all crotch seams open before joining; a flat aasan sits better and lasts longer."
-      ]
+      ],
+      "coverCaption": "Shalwar laid flat: 1 nifa (waist casing) with nara · 2 leg (panchay) · 3 kali panel at the side · 4 aasan (crotch square) · 5 paincha."
     },
     {
       "id": "draft-trouser-block",
@@ -526,31 +571,38 @@
       "steps": [
         {
           "title": "Base lines",
-          "body": "Draw a vertical grain line. Mark the waist line at top, the crotch line at rise depth (seated rise + 1/2 inch ease), hip line 2/3 down from waist to crotch, knee halfway from crotch to hem plus 2 inches, hem at full length."
+          "body": "Draw a vertical grain line. Mark the waist line at top, the crotch line at rise depth (seated rise + 1/2 inch ease), hip line 2/3 down from waist to crotch, knee halfway from crotch to hem plus 2 inches, hem at full length.",
+          "imageCaption": "Base lines: 1 waist · 2 hip · 3 crotch (rise) · 4 knee · 5 hem."
         },
         {
           "title": "Front width",
-          "body": "Front hip = hip ÷ 4 − 1/2 inch (+ 1/2 inch ease). Front crotch extension = hip ÷ 16 (about 2.5 inches for a 40 inch hip)."
+          "body": "Front hip = hip ÷ 4 − 1/2 inch (+ 1/2 inch ease). Front crotch extension = hip ÷ 16 (about 2.5 inches for a 40 inch hip).",
+          "imageCaption": "Front: 1 hip/4 minus about 1/2 inch. 2 Front crotch extension about hip/16."
         },
         {
           "title": "Back width",
-          "body": "Back hip = hip ÷ 4 + 1/2 inch (+ 1/2 inch ease). Back crotch extension = hip ÷ 8 (about 5 inches). Raise the centre back at the waist by 1 inch and slant it outwards 1 inch."
+          "body": "Back hip = hip ÷ 4 + 1/2 inch (+ 1/2 inch ease). Back crotch extension = hip ÷ 8 (about 5 inches). Raise the centre back at the waist by 1 inch and slant it outwards 1 inch.",
+          "imageCaption": "Back: 1 hip/4 plus about 1/2 inch. 2 Back crotch extension about hip/8, longer than the front."
         },
         {
           "title": "Waist and darts",
-          "body": "Front waist = waist ÷ 4 + 1/4; back waist = waist ÷ 4 + 1/4 plus a 1 inch dart. For pleated trousers add 1–1.25 inch per pleat to the front waist."
+          "body": "Front waist = waist ÷ 4 + 1/4; back waist = waist ÷ 4 + 1/4 plus a 1 inch dart. For pleated trousers add 1–1.25 inch per pleat to the front waist.",
+          "imageCaption": "1 Front dart or pleat. 2 Back darts take in the extra waist. Raise the centre back about 1/2 to 1 inch."
         },
         {
           "title": "Leg shape",
-          "body": "Knee and hem: front = (bottom − 1) ÷ 2, back = (bottom + 1) ÷ 2, measured each side of the crease line. Draw smooth inseam and outseam."
+          "body": "Knee and hem: front = (bottom − 1) ÷ 2, back = (bottom + 1) ÷ 2, measured each side of the crease line. Draw smooth inseam and outseam.",
+          "imageCaption": "Shape the legs equally either side of the crease line: 1 front, 2 back (back about 1 inch wider at knee and hem)."
         },
         {
           "title": "Crotch curves",
-          "body": "Curve the front crotch shallow and the back crotch deeper. Walk both curves: total crotch length should equal the customer's full rise + 1 inch."
+          "body": "Curve the front crotch shallow and the back crotch deeper. Walk both curves: total crotch length should equal the customer's full rise + 1 inch.",
+          "imageCaption": "Curve the crotch smoothly: 1 front shallow curve, 2 back deeper curve."
         },
         {
           "title": "Add allowances",
-          "body": "Add 3/8 inch at crotch, 1 inch at outseam and inseam (for future letting out), 1.5 inch at the hem, 3/8 inch at the waist."
+          "body": "Add 3/8 inch at crotch, 1 inch at outseam and inseam (for future letting out), 1.5 inch at the hem, 3/8 inch at the waist.",
+          "imageCaption": "Add allowances (dotted): 1 seams 1/2 inch, extra 1 inch at the back seam for alterations. 2 Hem 1 1/2 inches."
         }
       ],
       "mistakes": [
@@ -561,7 +613,8 @@
       "proTips": [
         "Mark the crease line from the draft on the cloth with thread tacks; pressing follows it exactly.",
         "Cut a test pant in cheap cloth for a new regular customer; every next order is then quick and exact."
-      ]
+      ],
+      "coverCaption": "Trouser block: F front and B back. The back is wider, with a longer crotch extension and a raised, tilted centre back."
     },
     {
       "id": "seams-and-finishes",
@@ -585,20 +638,24 @@
       "steps": [
         {
           "title": "Overlock (most kameez and trousers)",
-          "body": "Sew the seam at 3/8–1/2 inch, then overlock both edges together (or separately for trousers so the seam can be pressed open and let out later)."
+          "body": "Sew the seam at 3/8–1/2 inch, then overlock both edges together (or separately for trousers so the seam can be pressed open and let out later).",
+          "imageCaption": "Stitch the seam, then overlock both allowances together (1) and press them to one side."
         },
         {
           "title": "French seam (lawn, chiffon, kids wear)",
           "body": "Sew wrong sides together at 1/4 inch. Trim to 1/8 inch, press, fold right sides together and sew again at 1/4 inch. The raw edge is fully hidden — perfect for sheer fabric.",
-          "tip": "Total allowance needed: about 1/2 inch."
+          "tip": "Total allowance needed: about 1/2 inch.",
+          "imageCaption": "1 Wrong sides together, stitch 1/4 inch. 2 Trim to 1/8 inch, turn, press and stitch again at 1/4 inch: the raw edges are locked inside."
         },
         {
           "title": "Flat-felled (shirts, jeans)",
-          "body": "Sew right sides together at 5/8 inch. Trim one side to 1/8 inch, fold the wider side over it, press flat and top-stitch close to the fold. Strong and neat on both sides."
+          "body": "Sew right sides together at 5/8 inch. Trim one side to 1/8 inch, fold the wider side over it, press flat and top-stitch close to the fold. Strong and neat on both sides.",
+          "imageCaption": "One allowance wraps the other and both are stitched flat: 1 and 2 are the two rows of stitching seen on the right side."
         },
         {
           "title": "Bound seam (unlined coats, silk)",
-          "body": "Wrap the raw edges in a 1 inch bias strip. Looks expensive and stops fraying in thick fabrics."
+          "body": "Wrap the raw edges in a 1 inch bias strip. Looks expensive and stops fraying in thick fabrics.",
+          "imageCaption": "1 A bias strip wraps the raw edges for a clean inside in unlined coats and silk."
         },
         {
           "title": "Press every seam",
@@ -613,7 +670,8 @@
       "proTips": [
         "A French-seamed lawn kameez can be sold as 'premium finish' for Rs 150–300 more.",
         "Keep thread matched to fabric: one cone of each main colour saves time later."
-      ]
+      ],
+      "coverCaption": "Seams seen from the side (two cloth colours): 1 overlocked · 2 French · 3 flat-felled · 4 bound. Circles = stitching, zig-zag = overlock thread."
     },
     {
       "id": "band-mandarin-collar",
@@ -638,23 +696,28 @@
       "steps": [
         {
           "title": "Measure the neckline",
-          "body": "Measure the finished neckline seam of the kameez (front + back) with the tape on its edge. This is the collar length."
+          "body": "Measure the finished neckline seam of the kameez (front + back) with the tape on its edge. This is the collar length.",
+          "imageCaption": "1 Measure the neckline on the cut pieces, front and back, along the stitching line. 2 That total is the collar length."
         },
         {
           "title": "Draft",
-          "body": "Draw a rectangle: collar length × height (1.25 inch mandarin, 1.5–2 inch ban/sherwani). Raise the front end 1/4–1/2 inch and round it so the collar curves around the neck."
+          "body": "Draw a rectangle: collar length × height (1.25 inch mandarin, 1.5–2 inch ban/sherwani). Raise the front end 1/4–1/2 inch and round it so the collar curves around the neck.",
+          "imageCaption": "Half collar on the fold: 1 half neckline · 2 height 1 1/4 inches (mandarin) or 1 1/2 to 2 (ban) · 3 front: raise the end 1/4 to 1/2 inch and round the corner (mandarin)."
         },
         {
           "title": "Cut and fuse",
-          "body": "Cut two pieces (outer and inner) with 3/8 inch seam allowance. Fuse the outer piece; for a stiffer sherwani collar fuse both."
+          "body": "Cut two pieces (outer and inner) with 3/8 inch seam allowance. Fuse the outer piece; for a stiffer sherwani collar fuse both.",
+          "imageCaption": "Cut two pieces: 1 outer collar with fusing (interfacing) · 2 inner collar without fusing."
         },
         {
           "title": "Sew the collar",
-          "body": "Place right sides together, sew the top edge and ends. Trim to 1/8 inch, clip the curves, turn and press with a sharp edge."
+          "body": "Place right sides together, sew the top edge and ends. Trim to 1/8 inch, clip the curves, turn and press with a sharp edge.",
+          "imageCaption": "Right sides together: 1 stitch the ends and top edge. 2 Leave the neck edge open; trim, turn and press."
         },
         {
           "title": "Attach",
-          "body": "Match the collar centre back to the neck centre back and the front ends to the placket edges. Sew the outer collar to the neckline, then fold in the inner collar and top-stitch or hand-finish."
+          "body": "Match the collar centre back to the neck centre back and the front ends to the placket edges. Sew the outer collar to the neckline, then fold in the inner collar and top-stitch or hand-finish.",
+          "imageCaption": "1 Sew the outer collar to the neckline matching centre back and fronts. 2 Fold the inner collar over the seam and top-stitch or hand-finish."
         },
         {
           "title": "Check",
@@ -669,7 +732,8 @@
       "proTips": [
         "Top-stitch 1/8 inch from the edge for a crisp, ready-made look.",
         "For a sherwani collar add a hidden hook and eye at the front; it keeps the collar closed in photos."
-      ]
+      ],
+      "coverCaption": "1 Band (ban) collar standing up from the neckline · 2 front placket. A mandarin collar is the same band with rounded front ends."
     },
     {
       "id": "shirt-collar-with-stand",
@@ -692,7 +756,8 @@
       "steps": [
         {
           "title": "Sizes",
-          "body": "Stand: neck + 1/2 inch long (plus button overlap 1.25 inch), 1.25–1.5 inch high. Collar (fall): same length to the stand's centre-front marks, 1.75 inch at the back, points 2.75–3 inch long."
+          "body": "Stand: neck + 1/2 inch long (plus button overlap 1.25 inch), 1.25–1.5 inch high. Collar (fall): same length to the stand's centre-front marks, 1.75 inch at the back, points 2.75–3 inch long.",
+          "imageCaption": "1 Collar length = neck size. 2 Collar point about 2 3/4 to 3 inches. 3 Stand = neck + 1/2 inch plus 1 1/4 inch button overlap; 1 1/4 to 1 1/2 inches high."
         },
         {
           "title": "Fuse",
@@ -700,23 +765,28 @@
         },
         {
           "title": "Make the collar",
-          "body": "Sew the two collar pieces right sides together leaving the neck edge open. At each point, take one or two diagonal stitches across instead of a sharp turn — the point turns out cleaner."
+          "body": "Sew the two collar pieces right sides together leaving the neck edge open. At each point, take one or two diagonal stitches across instead of a sharp turn — the point turns out cleaner.",
+          "imageCaption": "1 Stitch the two collar layers around the ends and top. 2 Leave the bottom open. 3 Trim the corners close before turning."
         },
         {
           "title": "Turn and press",
-          "body": "Trim seams to 1/8 inch, cut the corners, turn, push the points with a point turner, and press with the seam rolled slightly to the under side. Top-stitch 1/4 inch from the edge."
+          "body": "Trim seams to 1/8 inch, cut the corners, turn, push the points with a point turner, and press with the seam rolled slightly to the under side. Top-stitch 1/4 inch from the edge.",
+          "imageCaption": "1 Push the points out gently and press from the under side so the seam rolls under; edge-stitch 1/8 inch."
         },
         {
           "title": "Sandwich in the stand",
-          "body": "Place the collar between the two stand pieces, right sides facing the collar, and sew along the top edge of the stand. Turn and press."
+          "body": "Place the collar between the two stand pieces, right sides facing the collar, and sew along the top edge of the stand. Turn and press.",
+          "imageCaption": "Sandwich: 1 outer stand · 2 finished collar · 3 inner stand. Match centres and ends, stitch along the top of the stand."
         },
         {
           "title": "Attach to shirt",
-          "body": "Sew the inner stand to the inside of the neckline (centre back to centre back, ends to the placket edges). Fold the outer stand over, press the 3/8 inch under, and top-stitch close to the edge all around the stand."
+          "body": "Sew the inner stand to the inside of the neckline (centre back to centre back, ends to the placket edges). Fold the outer stand over, press the 3/8 inch under, and top-stitch close to the edge all around the stand.",
+          "imageCaption": "1 Sew the outer stand to the shirt neckline, then fold the inner stand down and edge-stitch it, catching the seam."
         },
         {
           "title": "Buttonhole",
-          "body": "Make a horizontal buttonhole on the stand and a matching button. Check the collar points are mirror-equal."
+          "body": "Make a horizontal buttonhole on the stand and a matching button. Check the collar points are mirror-equal.",
+          "imageCaption": "1 Horizontal buttonhole on the stand. 2 Button on the other end, sewn with a short thread shank."
         }
       ],
       "mistakes": [
@@ -727,7 +797,8 @@
       "proTips": [
         "Keep stand and collar patterns in card for sizes 14.5 to 18 — saves drafting each time.",
         "Offer removable collar stays: small detail, big 'branded shirt' feel."
-      ]
+      ],
+      "coverCaption": "1 Collar (fall) with pointed ends · 2 collar stand that holds the button. The collar is sewn between the two stand pieces."
     },
     {
       "id": "front-placket-patti",
@@ -752,27 +823,33 @@
       "steps": [
         {
           "title": "Mark",
-          "body": "Mark the placket length on the centre front (kurta 9–12 inch, shirt full length). Placket width 1–1.25 inch for men, 3/4–1 inch for women."
+          "body": "Mark the placket length on the centre front (kurta 9–12 inch, shirt full length). Placket width 1–1.25 inch for men, 3/4–1 inch for women.",
+          "imageCaption": "Chalk a box on the centre front: 1 width 1 to 1 1/4 inches for men (3/4 to 1 for women) · 2 length 9 to 12 inches for a kurta. Centre line = cut line."
         },
         {
           "title": "Cut strips",
-          "body": "Cut two strips: length + 1 inch, width (2 × placket + 1/2 inch). Fuse half the width of each strip."
+          "body": "Cut two strips: length + 1 inch, width (2 × placket + 1/2 inch). Fuse half the width of each strip.",
+          "imageCaption": "Cut two strips on the straight grain, each length + 1 inch and twice the placket width + 1/2 inch: 1 over-placket (buttonholes) · 2 under-placket. Fuse half of each (shaded)."
         },
         {
           "title": "Slit and sew",
-          "body": "Cut the slit on the centre line, stopping 1/2 inch from the bottom, then clip diagonally into the corners. Sew one strip to each side, right sides together, 1/4 inch seam."
+          "body": "Cut the slit on the centre line, stopping 1/2 inch from the bottom, then clip diagonally into the corners. Sew one strip to each side, right sides together, 1/4 inch seam.",
+          "imageCaption": "1 Sew a strip to each side of the box. 2 Cut down the centre and clip a small Y into the bottom corners, up to the stitching but not through it."
         },
         {
           "title": "Fold and finish",
-          "body": "Fold the strips to the inside, press, and top-stitch close to the edge. Lay the right-hand placket over the left (for men; women's can be reversed)."
+          "body": "Fold the strips to the inside, press, and top-stitch close to the edge. Lay the right-hand placket over the left (for men; women's can be reversed).",
+          "imageCaption": "Inside view: 1 fold each strip to the inside, turn the raw edge under and edge-stitch so the inside is clean."
         },
         {
           "title": "Box the bottom",
-          "body": "Tuck the triangle at the bottom inside and stitch a neat box or a triangle across both plackets through all layers."
+          "body": "Tuck the triangle at the bottom inside and stitch a neat box or a triangle across both plackets through all layers.",
+          "imageCaption": "1 Lay the over-placket on top, then stitch a box with a cross through all layers at the bottom."
         },
         {
           "title": "Buttons",
-          "body": "Mark buttonholes 2.5–3 inch apart, the first one 1/2 inch below the neck seam. For a hidden placket, make the buttonholes on an inner layer only."
+          "body": "Mark buttonholes 2.5–3 inch apart, the first one 1/2 inch below the neck seam. For a hidden placket, make the buttonholes on an inner layer only.",
+          "imageCaption": "1 Vertical buttonholes on the over-placket. 2 Mark through them and sew the buttons on the under-placket."
         }
       ],
       "mistakes": [
@@ -783,7 +860,8 @@
       "proTips": [
         "A contrast piping inside the placket edge is a cheap way to make a kurta look designer.",
         "Hidden plackets are trending in men's kurta — offer them for formal orders."
-      ]
+      ],
+      "coverCaption": "Finished patti: 1 over-placket with buttons · 2 boxed bottom (square with a cross) holding both layers."
     },
     {
       "id": "kameez-side-pockets",
@@ -805,23 +883,28 @@
       "steps": [
         {
           "title": "Position",
-          "body": "Mark the pocket opening on the side seam: start about 2 inches below the waist line, opening 6–7 inches long. Put the phone pocket on the right side."
+          "body": "Mark the pocket opening on the side seam: start about 2 inches below the waist line, opening 6–7 inches long. Put the phone pocket on the right side.",
+          "imageCaption": "1 Opening about 6 to 7 inches long · 2 its top starts about 2 inches below the waist line so the hand reaches in easily."
         },
         {
           "title": "Cut pocket bags",
-          "body": "Cut four pocket bags (two per side) in matching cloth or strong lining, 7 inch wide × 10 inch long, rounded at the bottom."
+          "body": "Cut four pocket bags (two per side) in matching cloth or strong lining, 7 inch wide × 10 inch long, rounded at the bottom.",
+          "imageCaption": "Cut two pairs of bags (1 for the front, 2 for the back) from lining or self cloth, about 7 inches wide and 10 inches long."
         },
         {
           "title": "Attach bags",
-          "body": "Sew one bag to the front and one to the back at the marked opening, 3/8 inch from the edge. Press the bags out."
+          "body": "Sew one bag to the front and one to the back at the marked opening, 3/8 inch from the edge. Press the bags out.",
+          "imageCaption": "1 Sew one bag to the front and one to the back along the opening, 3/8 inch from the edge; press the bags out."
         },
         {
           "title": "Close the side seam",
-          "body": "Sew the side seam above and below the opening, then pivot and sew around the pocket bags. Overlock everything together."
+          "body": "Sew the side seam above and below the opening, then pivot and sew around the pocket bags. Overlock everything together.",
+          "imageCaption": "1 Sew the side seam down to the opening, pivot and stitch round the bag, then continue down the side seam in one line."
         },
         {
           "title": "Secure",
-          "body": "Bar-tack (short back-and-forth stitch) at the top and bottom of the opening so it does not tear."
+          "body": "Bar-tack (short back-and-forth stitch) at the top and bottom of the opening so it does not tear.",
+          "imageCaption": "1 Bar-tack (short dense zig-zag) at both ends of the opening so the pocket does not tear."
         }
       ],
       "mistakes": [
@@ -832,7 +915,8 @@
       "proTips": [
         "For lawn kameez, use the same cloth for bags; lining shows through thin fabric.",
         "Ask about a zip pocket inside the waistcoat or kurta for wallets — small extra charge, happy customer."
-      ]
+      ],
+      "coverCaption": "Front piece seen from inside: 1 pocket opening left in the side seam · 2 pocket bag stitched round to the back piece."
     },
     {
       "id": "invisible-zip",
@@ -860,19 +944,23 @@
         },
         {
           "title": "Open the coils",
-          "body": "Unzip and press the coils open with a cool iron so they lie flat."
+          "body": "Unzip and press the coils open with a cool iron so they lie flat.",
+          "imageCaption": "1 Open the zip and press the coils flat with a cool iron from the back, so the needle can stitch close to them."
         },
         {
           "title": "First side",
-          "body": "Place the zip face down on the right side of the fabric, coil on the seam line. With the invisible foot, sew as close to the coil as possible, stopping 1/2 inch from the zip pull."
+          "body": "Place the zip face down on the right side of the fabric, coil on the seam line. With the invisible foot, sew as close to the coil as possible, stopping 1/2 inch from the zip pull.",
+          "imageCaption": "1 Zip face down on the right side, coil on the seam line; stitch close to the coil with an invisible-zip foot. 2 Stop at the bottom stop."
         },
         {
           "title": "Second side",
-          "body": "Close the zip, mark the second side to match waistlines and prints, open it and sew the same way."
+          "body": "Close the zip, mark the second side to match waistlines and prints, open it and sew the same way.",
+          "imageCaption": "1 Sew the other side the same way; check the zip is not twisted and the top edges are level."
         },
         {
           "title": "Close the seam",
-          "body": "Switch to a normal zip foot, close the seam below the zip starting 1/8 inch above and outside the last stitch."
+          "body": "Switch to a normal zip foot, close the seam below the zip starting 1/8 inch above and outside the last stitch.",
+          "imageCaption": "1 With a normal zip foot, close the seam starting 1/8 inch above and just outside the end of the zip stitching."
         },
         {
           "title": "Finish",
@@ -887,7 +975,8 @@
       "proTips": [
         "Keep invisible zips in 8, 12, 16 and 22 inch in common colours.",
         "On heavy embroidery, use a regular lapped zip — invisible zips can split under weight."
-      ]
+      ],
+      "coverCaption": "From the right side: 1 the zip is hidden in the seam, only the pull shows · 2 the seam below continues normally."
     },
     {
       "id": "hem-daaman-slits",
@@ -916,15 +1005,18 @@
         },
         {
           "title": "Slit height",
-          "body": "Slits start at the hip line or 1–2 inches above it. Long straight shirts need longer slits (12–14 inch) to walk freely."
+          "body": "Slits start at the hip line or 1–2 inches above it. Long straight shirts need longer slits (12–14 inch) to walk freely.",
+          "imageCaption": "1 The slit starts at the hip line (dotted) or 1 to 2 inches above it; longer shirts need longer slits."
         },
         {
           "title": "Face the slit",
-          "body": "Cut 1.5 inch facing strips. Sew them to the slit edges, turn inside, and top-stitch. Make a small box or triangle stitch at the top of the slit."
+          "body": "Cut 1.5 inch facing strips. Sew them to the slit edges, turn inside, and top-stitch. Make a small box or triangle stitch at the top of the slit.",
+          "imageCaption": "1 Face the slit with a strip (or turn the allowance twice) and stitch a small box across the top so it never tears."
         },
         {
           "title": "Hem",
-          "body": "Fold 1/4 inch then 1 inch and stitch. On a round daaman use a narrow 1/4 inch double-fold hem or a bias facing so the curve does not ripple."
+          "body": "Fold 1/4 inch then 1 inch and stitch. On a round daaman use a narrow 1/4 inch double-fold hem or a bias facing so the curve does not ripple.",
+          "imageCaption": "Double-fold hem seen from the side: 1 about 1 inch for a kameez · 2 stitch close to the inner fold (or hand-hem for formal wear)."
         },
         {
           "title": "Press",
@@ -939,7 +1031,8 @@
       "proTips": [
         "A lace or piping on the daaman matches 2027 lawn trends and costs little.",
         "Hang the finished kameez for a few hours before the final hem on bias-cut or chiffon pieces."
-      ]
+      ],
+      "coverCaption": "Half kameez, side seam on the right: 1 straight daaman · 2 gently curved daaman · 3 round (shirt-tail) daaman. The short line marks where the slit (chaak) starts."
     },
     {
       "id": "mens-kurta-shalwar",
@@ -962,7 +1055,8 @@
       "steps": [
         {
           "title": "Cut",
-          "body": "From the kameez block: length 40–42 inches (or as asked), straight daaman, chest = chest + 5 inch ease. Cut front, back, 2 sleeves, 2 collar pieces, 2 placket strips, 4 pocket bags."
+          "body": "From the kameez block: length 40–42 inches (or as asked), straight daaman, chest = chest + 5 inch ease. Cut front, back, 2 sleeves, 2 collar pieces, 2 placket strips, 4 pocket bags.",
+          "imageCaption": "Pieces: 1 front on the fold · 2 back on the fold · 3 two sleeves · 4 two collar pieces · 5 two placket strips."
         },
         {
           "title": "Placket first",
@@ -978,11 +1072,13 @@
         },
         {
           "title": "Sleeves",
-          "body": "Set the sleeve flat: match the sleeve centre notch to the shoulder seam and ease the cap. Overlock."
+          "body": "Set the sleeve flat: match the sleeve centre notch to the shoulder seam and ease the cap. Overlock.",
+          "imageCaption": "1 Set the sleeves flat: sew each sleeve cap into the open armhole before closing the sides, easing the cap to fit."
         },
         {
           "title": "Sides and pockets",
-          "body": "Attach pocket bags, then sew sleeve underarm and side seam in one line down to the slit point. Overlock."
+          "body": "Attach pocket bags, then sew sleeve underarm and side seam in one line down to the slit point. Overlock.",
+          "imageCaption": "1 In one line, sew from the cuff along the underarm and down the side to the slit mark. 2 Leave the pocket opening if you add a side pocket."
         },
         {
           "title": "Slits, cuffs and hem",
@@ -1001,7 +1097,8 @@
       "proTips": [
         "Offer three lengths: short kurta (34–36 in), regular (40–42), long (44–46). Note it in the order.",
         "A matching shalwar or straight trouser makes it a 'suit' — easier to price as a set."
-      ]
+      ],
+      "coverCaption": "Men's kurta with shalwar: 1 ban collar · 2 front placket · 3 side slit (chaak)."
     },
     {
       "id": "office-dress-shirt",
@@ -1022,7 +1119,8 @@
       "steps": [
         {
           "title": "Cut pieces",
-          "body": "Front ×2 (with 1.25 inch button stand), back ×1, yoke ×2 (outer and inner), sleeves ×2, collar ×2, stand ×2, cuffs ×4, sleeve plackets ×2 (and ×2 underlaps). Ease: chest + 4–5 inch regular, + 3 slim fit."
+          "body": "Front ×2 (with 1.25 inch button stand), back ×1, yoke ×2 (outer and inner), sleeves ×2, collar ×2, stand ×2, cuffs ×4, sleeve plackets ×2 (and ×2 underlaps). Ease: chest + 4–5 inch regular, + 3 slim fit.",
+          "imageCaption": "Pieces: 1 two fronts · 2 back on the fold · 3 two yokes · 4 two sleeves · 5 collar ×2 · 6 stand ×2 · 7 cuffs ×4 · 8 sleeve plackets."
         },
         {
           "title": "Front stands and pocket",
@@ -1030,7 +1128,8 @@
         },
         {
           "title": "Back and yoke (burrito)",
-          "body": "Add a box pleat or two side pleats at centre back for movement. Place the back between the two yokes and sew; then roll the fronts inside, sew the front shoulders between the yokes, and pull out — all yoke seams are hidden."
+          "body": "Add a box pleat or two side pleats at centre back for movement. Place the back between the two yokes and sew; then roll the fronts inside, sew the front shoulders between the yokes, and pull out — all yoke seams are hidden.",
+          "imageCaption": "Burrito yoke: 1 back sewn between the two yokes · 2 back · 3 roll the fronts inside, sew the yoke shoulders over them, then pull everything out through the neck for clean seams."
         },
         {
           "title": "Collar",
@@ -1038,7 +1137,8 @@
         },
         {
           "title": "Sleeve plackets",
-          "body": "Cut a 5–6 inch slit on the back half of the sleeve, attach the underlap and the tower placket, and stitch the box with a cross at the top."
+          "body": "Cut a 5–6 inch slit on the back half of the sleeve, attach the underlap and the tower placket, and stitch the box with a cross at the top.",
+          "imageCaption": "1 Tower placket: cut the slit, bind the back edge, then sew the pointed placket over the front edge with a box. 2 Two small pleats at the cuff edge."
         },
         {
           "title": "Set sleeves",
@@ -1050,7 +1150,8 @@
         },
         {
           "title": "Cuffs",
-          "body": "Make cuffs (wrist + 2 inch long, 2.5 inch deep, fused). Pleat the sleeve end into the cuff (two 1/2 inch pleats) and top-stitch."
+          "body": "Make cuffs (wrist + 2 inch long, 2.5 inch deep, fused). Pleat the sleeve end into the cuff (two 1/2 inch pleats) and top-stitch.",
+          "imageCaption": "Cuff: 1 buttonhole · 2 button · 3 fused outer cuff; stitch the ends and bottom, turn, then sandwich the sleeve edge and edge-stitch."
         },
         {
           "title": "Hem, buttons, press",
@@ -1065,7 +1166,8 @@
       "proTips": [
         "Sell a 'fitting shirt' service: fix one perfect shirt, then repeat it in 3–5 colours.",
         "Mother-of-pearl style buttons and a split yoke are cheap upgrades customers notice."
-      ]
+      ],
+      "coverCaption": "Dress shirt: 1 collar on a stand · 2 front placket · 3 chest pocket · 4 buttoned cuff."
     },
     {
       "id": "casual-shirt",
@@ -1097,7 +1199,8 @@
         },
         {
           "title": "Camp collar",
-          "body": "One-piece collar without stand (3 inch wide at back). Sew collar, turn, press; sandwich between body and facing at the front and stitch the back neck with a bias strip."
+          "body": "One-piece collar without stand (3 inch wide at back). Sew collar, turn, press; sandwich between body and facing at the front and stitch the back neck with a bias strip.",
+          "imageCaption": "1 One-piece camp collar, stitched and turned. 2 Front facings fold back over the collar ends so the collar lies open neatly."
         },
         {
           "title": "Sleeves",
@@ -1116,7 +1219,8 @@
       "proTips": [
         "Camp collar shirts in linen-look cotton are a strong summer 2027 seller for young men.",
         "Offer matching shorts or trousers as a co-ord set."
-      ]
+      ],
+      "coverCaption": "Casual shirt: 1 camp collar lying open, no stand · 2 straight hem worn outside."
     },
     {
       "id": "dress-pant-fly-zip",
@@ -1144,19 +1248,23 @@
         },
         {
           "title": "Darts, pleats, crease",
-          "body": "Sew back darts (1 inch, 4–5 inch long). Fold front pleats (1–1.25 inch) facing towards the pocket. Thread-tack the crease line."
+          "body": "Sew back darts (1 inch, 4–5 inch long). Fold front pleats (1–1.25 inch) facing towards the pocket. Thread-tack the crease line.",
+          "imageCaption": "Front: 1 dart or 2 pleat folded towards the side seam; 3 the crease line runs from the pleat straight to the hem, on the grain."
         },
         {
           "title": "Front pockets",
-          "body": "Slant pocket opening 6.5–7 inch, starting 1.25 inch in from the side seam. Face the opening, attach the bag, stay-stitch the opening on the edge."
+          "body": "Slant pocket opening 6.5–7 inch, starting 1.25 inch in from the side seam. Face the opening, attach the bag, stay-stitch the opening on the edge.",
+          "imageCaption": "1 Slant pocket opening faced and top-stitched · 2 pocket bag hanging inside, caught into the waistband and side seam."
         },
         {
           "title": "Back welt pocket",
-          "body": "Mark a 5.5 inch opening 2.5–3 inch below the waist. Make a single or double welt (jetted) pocket and close the bag."
+          "body": "Mark a 5.5 inch opening 2.5–3 inch below the waist. Make a single or double welt (jetted) pocket and close the bag.",
+          "imageCaption": "1 Double-welt (jetted) back pocket: two lips sewn on a chalked box, centre cut with small triangles at the ends (2), folded through and stitched."
         },
         {
           "title": "Fly zip",
-          "body": "Sew the crotch from the inseam to the fly mark. Attach the zip to the fly facing on the left front; top-stitch the J-curve 1.25–1.5 inch from centre front. Attach the other zip tape to the fly shield and right front."
+          "body": "Sew the crotch from the inseam to the fly mark. Attach the zip to the fly facing on the left front; top-stitch the J-curve 1.25–1.5 inch from centre front. Attach the other zip tape to the fly shield and right front.",
+          "imageCaption": "1 Zip sewn to the fly facing; the J-shaped top-stitching shows on the left front. 2 The fly shield sits behind on the right side."
         },
         {
           "title": "Side seams and inseams",
@@ -1164,7 +1272,8 @@
         },
         {
           "title": "Waistband",
-          "body": "Attach the waistband with interlining; at the centre back leave a split (extra 1 inch allowance) for future alterations. Add belt loops (7) and hook-and-bar."
+          "body": "Attach the waistband with interlining; at the centre back leave a split (extra 1 inch allowance) for future alterations. Add belt loops (7) and hook-and-bar.",
+          "imageCaption": "Waistband: 1 fused outer half · 2 inner half folded down along the line · 3 extension for the hook or button."
         },
         {
           "title": "Hem and press",
@@ -1179,7 +1288,8 @@
       "proTips": [
         "A clean trouser is 50% pressing: steam the crease with a damp cloth and let it cool before moving.",
         "Ask if they want side adjusters instead of belt loops — a premium look many customers like."
-      ]
+      ],
+      "coverCaption": "Dress pant: 1 waistband with belt loops · 2 fly front · 3 slant front pocket · 4 pressed crease."
     },
     {
       "id": "ladies-cigarette-pant",
@@ -1211,11 +1321,13 @@
         },
         {
           "title": "Front flat belt",
-          "body": "Cut the front waistband 1.5 inch finished width, fused, to half the front waist."
+          "body": "Cut the front waistband 1.5 inch finished width, fused, to half the front waist.",
+          "imageCaption": "Front flat belt: 1 fused, 1 1/2 inches finished width · 2 length = half the front waist plus seams."
         },
         {
           "title": "Back elastic",
-          "body": "Back waistband: a casing of 1.5 inch with elastic cut to 3/4 of the back waist measurement, stitched at both side seams."
+          "body": "Back waistband: a casing of 1.5 inch with elastic cut to 3/4 of the back waist measurement, stitched at both side seams.",
+          "imageCaption": "Back elastic: 1 front stays flat · 2 the elastic runs only between the side seams at the back, so the front looks tailored."
         },
         {
           "title": "Closure",
@@ -1238,7 +1350,8 @@
       "proTips": [
         "Matching straight trousers are the default with 2027 straight long shirts — offer them with every lawn suit.",
         "Pearl or lace trim at the hem adds Rs 100–200 value with very little work."
-      ]
+      ],
+      "coverCaption": "Cigarette pant: 1 flat front waistband · 2 elastic at the back half only (gathers). Slim, straight legs to the ankle."
     },
     {
       "id": "mens-waistcoat",
@@ -1264,11 +1377,13 @@
         },
         {
           "title": "Cut",
-          "body": "Two fronts (outer fabric + fusing), two backs (lining or same fabric), front facings, full lining for front and back."
+          "body": "Two fronts (outer fabric + fusing), two backs (lining or same fabric), front facings, full lining for front and back.",
+          "imageCaption": "1 Two fronts in the main cloth (fused) · 2 back, often in lining cloth. Cut the same shapes again in lining."
         },
         {
           "title": "Darts and pockets",
-          "body": "Sew a front dart (3/4 inch) from the waist upwards. Make two lower welt pockets (4.5 inch) and an optional chest welt (4 inch)."
+          "body": "Sew a front dart (3/4 inch) from the waist upwards. Make two lower welt pockets (4.5 inch) and an optional chest welt (4 inch).",
+          "imageCaption": "1 Welt pockets, set before lining. 2 Sew the darts first and press them toward the centre."
         },
         {
           "title": "Neck style",
@@ -1276,7 +1391,8 @@
         },
         {
           "title": "Line it (bag method)",
-          "body": "Sew the lining to the outer pieces around the neck, front edges, hem and armholes, leaving the side seams open. Turn through the shoulder."
+          "body": "Sew the lining to the outer pieces around the neck, front edges, hem and armholes, leaving the side seams open. Turn through the shoulder.",
+          "imageCaption": "Bag method: 1 outer and 2 lining sewn right sides together round the neck, fronts, hem and armholes; turn out through the shoulders or the side."
         },
         {
           "title": "Close sides",
@@ -1295,7 +1411,8 @@
       "proTips": [
         "Embroidered or jamawar waistcoats sell well for mehndi and Eid — keep 3–4 sample fabrics to show.",
         "Make a matching kids waistcoat for 'father & son' orders."
-      ]
+      ],
+      "coverCaption": "Waistcoat (sadri): 1 V neck with button stand · 2 welt pockets · 3 pointed front hem. Dotted = darts for shape."
     },
     {
       "id": "a-line-frock",
@@ -1322,11 +1439,13 @@
         },
         {
           "title": "Mark the flare",
-          "body": "From the chest line down, slash and spread: for a gentle A-line add 4–6 inches at each side seam at the hem; for a fuller frock add panels (kalis) — 8 or 12 panels each 3–6 inch at the top widening to 10–14 inch at the hem."
+          "body": "From the chest line down, slash and spread: for a gentle A-line add 4–6 inches at each side seam at the hem; for a fuller frock add panels (kalis) — 8 or 12 panels each 3–6 inch at the top widening to 10–14 inch at the hem.",
+          "imageCaption": "1 From the underarm, swing the side seam out to add flare at the hem (shaded). 2 For more flare, slash these lines from the hem and spread."
         },
         {
           "title": "Yoke option",
-          "body": "For a yoke frock, cut the bodice above the chest (5–7 inch below shoulder) and gather or pleat the skirt part onto it."
+          "body": "For a yoke frock, cut the bodice above the chest (5–7 inch below shoulder) and gather or pleat the skirt part onto it.",
+          "imageCaption": "1 Yoke option: cut across above the bust; gather or pleat the lower part into the yoke."
         },
         {
           "title": "Lining",
@@ -1349,7 +1468,8 @@
       "proTips": [
         "Mark panel numbers with chalk; a 12-panel frock is easy to mix up.",
         "Long A-line frocks with straight trousers remain a dependable formal option for 2027."
-      ]
+      ],
+      "coverCaption": "A-line frock / long kurti: 1 fitted at the chest · 2 flares out evenly from under the arm to the hem."
     },
     {
       "id": "kids-frock",
@@ -1373,15 +1493,18 @@
         },
         {
           "title": "Bodice",
-          "body": "Cut bodice front and back (back in two halves for buttons) and the same in lining. Ease: chest + 3 inches."
+          "body": "Cut bodice front and back (back in two halves for buttons) and the same in lining. Ease: chest + 3 inches.",
+          "imageCaption": "1 Bodice: a short kameez block ending at the waist, with chest + 3 inches ease."
         },
         {
           "title": "Skirt",
-          "body": "Skirt width = 2 to 2.5 × the waist for a gathered skirt. For tiers: tier 1 = 1.5 × waist, tier 2 = 1.5 × tier 1."
+          "body": "Skirt width = 2 to 2.5 × the waist for a gathered skirt. For tiers: tier 1 = 1.5 × waist, tier 2 = 1.5 × tier 1.",
+          "imageCaption": "Skirt: a rectangle. 1 width 2 to 2 1/2 times the waist · 2 length from waist to hem plus allowances."
         },
         {
           "title": "Gather",
-          "body": "Two rows of long stitches at the top of the skirt, pull evenly, match quarter points to the bodice."
+          "body": "Two rows of long stitches at the top of the skirt, pull evenly, match quarter points to the bodice.",
+          "imageCaption": "1 Two rows of long stitches inside the seam allowance. 2 Pull the bobbin threads from both ends to gather evenly to the bodice width."
         },
         {
           "title": "Line the bodice",
@@ -1400,7 +1523,8 @@
       "proTips": [
         "Keep a cotton lining always — mothers notice comfort first.",
         "Mother-daughter matching frocks are an easy upsell for Eid and weddings."
-      ]
+      ],
+      "coverCaption": "Kids frock: 1 lined bodice · 2 gathered skirt · 3 optional tier."
     },
     {
       "id": "kids-shalwar-kameez",
@@ -1420,7 +1544,8 @@
       "steps": [
         {
           "title": "Measure and size up",
-          "body": "Chest, length, shoulder, sleeve, shalwar length. Add 2 inches chest ease and keep 1.5 inch extra hem and 1 inch extra sleeve to let down later."
+          "body": "Chest, length, shoulder, sleeve, shalwar length. Add 2 inches chest ease and keep 1.5 inch extra hem and 1 inch extra sleeve to let down later.",
+          "imageCaption": "Room to grow: 1 keep 1 1/2 inches extra in the hem · 2 keep 1 inch extra at the sleeve end, both to let down later; add 2 inches chest ease."
         },
         {
           "title": "Kameez",
@@ -1447,7 +1572,8 @@
       "proTips": [
         "Father-son matching kurta and waistcoat sets are among the easiest upsells for Eid.",
         "Price kids suits by age band (2–4, 5–8, 9–12) so quoting is fast."
-      ]
+      ],
+      "coverCaption": "Kids shalwar kameez: the same cut as adults, sized from the child's measurements with room to grow."
     },
     {
       "id": "fitting-session-fixes",
@@ -1476,23 +1602,28 @@
         },
         {
           "title": "Gaping neckline",
-          "body": "Pinch out the gap at the shoulder seam (take 1/4–1/2 inch from the front neck side of the shoulder) — not at the neck edge."
+          "body": "Pinch out the gap at the shoulder seam (take 1/4–1/2 inch from the front neck side of the shoulder) — not at the neck edge.",
+          "imageCaption": "Gaping neck: 1 take 1/4 to 1/2 inch from the front neck end of the shoulder seam, not from the neckline itself."
         },
         {
           "title": "Tight or pulling armhole",
-          "body": "Lower the armhole 1/2 inch at the underarm and let out the side seam 1/4 inch each side if allowance exists."
+          "body": "Lower the armhole 1/2 inch at the underarm and let out the side seam 1/4 inch each side if allowance exists.",
+          "imageCaption": "Tight armhole: 1 lower it 1/2 inch at the underarm · 2 let out the side seam 1/4 inch each side if allowance is there."
         },
         {
           "title": "Sleeve twisting",
-          "body": "Unpick the cap, rotate the sleeve 1/4–1/2 inch forward or back until it hangs straight from the shoulder, and re-set."
+          "body": "Unpick the cap, rotate the sleeve 1/4–1/2 inch forward or back until it hangs straight from the shoulder, and re-set.",
+          "imageCaption": "Twisting sleeve: 1 unpick the cap, turn the sleeve 1/4 to 1/2 inch forward or back until it hangs straight, re-sew."
         },
         {
           "title": "Buttons pulling at the chest",
-          "body": "Let out the side seams (that's why you leave 1 inch). For ladies, a small side bust dart (3/4 inch) removes drag lines."
+          "body": "Let out the side seams (that's why you leave 1 inch). For ladies, a small side bust dart (3/4 inch) removes drag lines.",
+          "imageCaption": "Buttons pulling: 1 let out the side seams (that is why you leave 1 inch). For ladies a small side bust dart helps."
         },
         {
           "title": "Horizontal folds at the back",
-          "body": "The back is too long between shoulders and waist — take a tuck at the back yoke or shoulder."
+          "body": "The back is too long between shoulders and waist — take a tuck at the back yoke or shoulder.",
+          "imageCaption": "Back view, horizontal folds: 1 the back is too long between shoulder and waist; take a small tuck at the yoke or shoulder."
         },
         {
           "title": "Mark and confirm",
@@ -1507,7 +1638,8 @@
       "proTips": [
         "Book the trial 3–5 days before delivery — enough time to fix, and the customer feels cared for.",
         "Photograph the trial marks: the karigar sees exactly what to change."
-      ]
+      ],
+      "coverCaption": "Check in this order, top down: 1 shoulders · 2 neck · 3 chest · 4 armhole · 5 sleeve · 6 waist · 7 length."
     },
     {
       "id": "alterations-in-out",
@@ -1535,19 +1667,23 @@
         },
         {
           "title": "Taking in a kameez",
-          "body": "Turn inside out, pin evenly on both sides, mark a smooth new line from the armhole down to the hem, sew, overlock, and trim."
+          "body": "Turn inside out, pin evenly on both sides, mark a smooth new line from the armhole down to the hem, sew, overlock, and trim.",
+          "imageCaption": "Taking in a kameez: 1 chalk a smooth new line from the armhole (2) down to the hem, the same on both sides; sew, overlock, press."
         },
         {
           "title": "Trouser waist",
-          "body": "Take in or let out at the centre back seam (up to 1.5 inch total). Re-sew the waistband split and the back crotch curve smoothly."
+          "body": "Take in or let out at the centre back seam (up to 1.5 inch total). Re-sew the waistband split and the back crotch curve smoothly.",
+          "imageCaption": "Trouser waist: 1 take in or let out at the centre back seam, up to 1 1/2 inch in total · 2 re-sew the waistband split."
         },
         {
           "title": "Shortening",
-          "body": "Mark the new hem with the customer in shoes. Keep the original hem finish (blind stitch, original hem on jeans)."
+          "body": "Mark the new hem with the customer in shoes. Keep the original hem finish (blind stitch, original hem on jeans).",
+          "imageCaption": "Shortening: 1 mark the new hem with the customer in shoes; keep the original hem finish."
         },
         {
           "title": "Sleeves",
-          "body": "Shorten from the cuff end for shirts (remove cuff, cut, re-attach) and from the hem for kameez."
+          "body": "Shorten from the cuff end for shirts (remove cuff, cut, re-attach) and from the hem for kameez.",
+          "imageCaption": "Shirt sleeve: 1 remove the cuff · 2 cut to the new line and re-attach the cuff. For a kameez, shorten from the hem."
         },
         {
           "title": "Press like new",
@@ -1562,7 +1698,8 @@
       "proTips": [
         "Keep a printed rate list for alterations — it stops bargaining.",
         "Alterations bring new customers; do them fast and they come back for full orders."
-      ]
+      ],
+      "coverCaption": "1 Take in: a new seam line inside the old one. 2 Let out: use the spare allowance (shaded) — only what is there minus 1/4 inch."
     },
     {
       "id": "pressing-finishing",
@@ -1614,7 +1751,8 @@
       "proTips": [
         "A simple branded hanger or cover with your shop name works like free advertising.",
         "Check buttons by pulling once — a loose button found by the customer costs your reputation."
-      ]
+      ],
+      "coverCaption": "1 Iron at the right heat for the cloth · 2 steam. Press in order: collar, cuffs, sleeves, shoulders, body."
     },
     {
       "id": "pricing-express",
@@ -1658,7 +1796,8 @@
       "proTips": [
         "Show a printed rate card at the counter: it builds trust and cuts bargaining.",
         "Offer an 'Eid booking' discount for orders placed 4+ weeks early to spread your workload."
-      ]
+      ],
+      "coverCaption": "Price = 1 materials + 2 labour + 3 shop costs + 4 profit. 5 Express orders add a rush charge on top."
     },
     {
       "id": "delivery-capacity",
@@ -1706,7 +1845,8 @@
       "proTips": [
         "Use WhatsApp 'ready for pickup' messages — collected pieces free your racks and your mind.",
         "Hire extra karigars on piece rate for the last 3 weeks before Eid instead of overpromising."
-      ]
+      ],
+      "coverCaption": "Bars = suits due each day. 1 dashed line = what your workshop can finish in a day · 2 a day over the line: give a later date or add help."
     },
     {
       "id": "handling-complaints",
@@ -1750,7 +1890,8 @@
       "proTips": [
         "Taking a photo of the design and writing notes at booking prevents most complaints.",
         "A small discount on the next order after a mistake keeps the customer coming back."
-      ]
+      ],
+      "coverCaption": "A calm cycle: 1 listen first · 2 check the order record · 3 offer a fix · 4 set a date · 5 follow up."
     }
   ],
   "trends": [

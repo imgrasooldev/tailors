@@ -10,6 +10,7 @@ import '../../../../core/presentation/widgets/tailor_widgets.dart';
 import '../../../../l10n/l10n.dart';
 import '../../domain/guide_content.dart';
 import '../guide_cubit.dart';
+import '../widgets/art_plate.dart';
 import '../widgets/guide_widgets.dart';
 
 /// One stitching lesson: tools, numbered steps, mistakes and pro tips.
@@ -59,6 +60,19 @@ class LessonPage extends StatelessWidget {
             lesson: lesson,
             category: state.content.category(lesson.category),
           ),
+          if (state.coverFor(lesson.id) case final cover?) ...[
+            Space.gapMd,
+            ArtPlate(
+              key: const Key('lesson-cover'),
+              image: ArtImage(
+                cover,
+                title: lesson.title,
+                caption: lesson.coverCaption,
+              ),
+              aspectRatio: 4 / 3,
+              padding: Space.md,
+            ),
+          ],
           if (lesson.tools.isNotEmpty) ...[
             Space.gapMd,
             GuideSectionCard(
@@ -87,7 +101,14 @@ class LessonPage extends StatelessWidget {
               title: context.l10n.guideStepsTitle,
               subtitle: context.l10n.guideStepCount(lesson.steps.length),
               icon: Icons.format_list_numbered,
-              child: StepTimeline(lesson.steps),
+              child: StepTimeline(
+                lesson.steps,
+                title: lesson.title,
+                images: [
+                  for (var i = 1; i <= lesson.steps.length; i++)
+                    state.stepFor(lesson.id, i),
+                ],
+              ),
             ),
           ],
           if (lesson.mistakes.isNotEmpty) ...[

@@ -33,3 +33,4 @@ google-services.json
 flutter_*.log
 **/test/goldens/failures/
 apps/tailorbook/test/screens/out/
+apps/tailorbook/test/art/out/

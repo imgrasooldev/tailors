@@ -831,6 +831,47 @@
       }
     }
   },
+  "guideArtCounter": "{index} / {total}",
+  "@guideArtCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guideShowCustomer": "Show to customer",
+  "guideDictionaryTitle": "Visual dictionary",
+  "guideDictionaryHint": "Necklines, collars, sleeves… show customers to choose",
+  "guideDictionaryMatches": "{count, plural, =1{1 match} other{{count} matches}}",
+  "@guideDictionaryMatches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideItemsCount": "{count, plural, =1{1 style} other{{count} styles}}",
+  "@guideItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideChartsTitle": "Measuring charts",
+  "guideChartsHint": "Where to place the tape, point by point",
+  "guidePointsCount": "{count, plural, =1{1 point} other{{count} points}}",
+  "@guidePointsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideChartPoints": "Measuring points",
   "measureTitle": "Measurements",
   "measureSaved": "Measurements saved",
   "measureSave": "Save measurements",
