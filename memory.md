@@ -4,7 +4,7 @@ Aakhri update: 2026-12-19 (v2). Ye repo ab **TailorBook** app hai (branch `feat/
 
 ## TailorBook kya hai
 - Darzi (tailor) ke liye **mukammal offline** app: koi server/website nahi. `env/*.json` sab `DATA_MODE=offline`. Release Android manifest se INTERNET permission hata di gayi (`tools:node="remove"`).
-- Package / bundle id: `com.tailorbook.app`. Sirf Android + iOS (web/desktop folders delete).
+- Package / bundle id: `com.tailorbook.diary` (Play Console; Kotlin namespace `com.tailorbook.app` hi hai). Sirf Android + iOS (web/desktop folders delete).
 - Owner ki zaban Roman Urdu; app English + Urdu (RTL).
 
 ## Dhaancha (app)

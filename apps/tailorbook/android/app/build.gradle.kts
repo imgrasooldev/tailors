@@ -47,7 +47,7 @@ android {
     defaultConfig {
         // Play Store package name. It can never change after the first
         // upload — pick your own reverse domain before publishing.
-        applicationId = "com.tailorbook.app"
+        applicationId = "com.tailorbook.diary"
         applicationIdSuffix = dartDefines["APP_ID_SUFFIX"].orEmpty()
         resValue("string", "app_name", dartDefines["APP_NAME"] ?: "TailorBook")
         minSdk = flutter.minSdkVersion

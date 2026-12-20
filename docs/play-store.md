@@ -8,7 +8,7 @@ type into Play Console.
 ## 1. Before the first upload (one time)
 
 1. **Package name.** `applicationId` in
-   `apps/tailorbook/android/app/build.gradle.kts` is `com.tailorbook.app`.
+   `apps/tailorbook/android/app/build.gradle.kts` is `com.tailorbook.diary`.
    It can never change after the first upload. If you own a domain, use it
    (e.g. `pk.yourshop.tailorbook`), and also change `namespace` and the
    Kotlin package folder of `MainActivity.kt`.
